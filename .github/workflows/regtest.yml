@@ -38,7 +38,7 @@ jobs:
 
       - name: Run tests via test.py
         run: |
-          # Numpy 1.24 gets slightly diff answers: https://github.com/numpy/numpy/issues/23289
-          export NPY_DISABLE_CPU_FEATURES="AVX512_SKX"
+          # Disable AVX-512 to avoid rounding differences in lm_atm-bubble (NumPy 2.4+).
+          export NPY_DISABLE_CPU_FEATURES="X86_V4"
           ./pyro/test.py --nproc 0
 
