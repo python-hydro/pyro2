@@ -59,11 +59,11 @@ def cons_to_prim(U, gamma, ivars, myg):
                                   out=np.zeros_like(U[:, :, ivars.iymom]),
                                   where=(U[:, :, ivars.idens] != 0.0))
 
-    e = np.divide(U[:, :, ivars.iener] - 0.5 * q[:, :, ivars.irho] *
-                  (q[:, :, ivars.iu]**2 + q[:, :, ivars.iv]**2),
-                  q[:, :, ivars.irho],
-                  out=np.zeros_like(U[:, :, ivars.iener]),
-                  where=(U[:, :, ivars.idens] != 0.0))
+    e = myg.scratch_array()
+    np.divide(U[:, :, ivars.iener] - 0.5 * q[:, :, ivars.irho] *
+              (q[:, :, ivars.iu]**2 + q[:, :, ivars.iv]**2),
+              q[:, :, ivars.irho], out=e,
+              where=(U[:, :, ivars.idens] != 0.0))
 
     e_min = e.v().min()
     rho_min = q.v(n=ivars.irho).min()

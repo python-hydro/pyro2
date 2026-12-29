@@ -672,7 +672,7 @@ def estimate_wave_speed(rho_l, u_l, p_l, c_l,
         S_r = u_r + c_r
     else:
         # shock
-        S_r = u_r + c_r * np.sqrt(1.0 + ((gamma + 1.0) / (2.0 / gamma)) *
+        S_r = u_r + c_r * np.sqrt(1.0 + ((gamma + 1.0) / (2.0 * gamma)) *
                                   (pstar / p_r - 1.0))
 
     return S_l, S_r
