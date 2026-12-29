@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>pyro.compressible.riemann &#8212; pyro 4.5.0.post18+gadaf5c59b documentation</title>
+    <title>pyro.compressible.riemann &#8212; pyro 4.5.1.post1+g478aebfc6 documentation</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../../_static/documentation_options.js?v=f4f09803"></script>
+    <script src="../../../_static/documentation_options.js?v=a6ae5bfe"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -454,12 +454,12 @@
                  <span class="n">idens</span><span class="p">,</span> <span class="n">ixmom</span><span class="p">,</span> <span class="n">iymom</span><span class="p">,</span> <span class="n">iener</span><span class="p">,</span> <span class="n">irhoX</span><span class="p">,</span> <span class="n">nspec</span><span class="p">,</span>
                  <span class="n">lower_solid</span><span class="p">,</span> <span class="n">upper_solid</span><span class="p">,</span>
                  <span class="n">gamma</span><span class="p">,</span> <span class="n">U_l</span><span class="p">,</span> <span class="n">U_r</span><span class="p">):</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""</span>
 <span class="sd">    Solve riemann shock tube problem for a general equation of</span>
 <span class="sd">    state using the method of Colella, Glaz, and Ferguson.  See</span>
 <span class="sd">    Almgren et al. 2010 (the CASTRO paper) for details.</span>
 
-<span class="sd">    The Riemann problem for the Euler&#39;s equation produces 4 regions,</span>
+<span class="sd">    The Riemann problem for the Euler's equation produces 4 regions,</span>
 <span class="sd">    separated by the three characteristics (u - cs, u, u + cs)::</span>
 
 
@@ -504,7 +504,7 @@
 <span class="sd">    -------</span>
 <span class="sd">    out : ndarray</span>
 <span class="sd">        Conserved states.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="c1"># pylint: disable=unused-variable</span>
 
@@ -762,7 +762,7 @@
                  <span class="n">irho</span><span class="p">,</span> <span class="n">iu</span><span class="p">,</span> <span class="n">iv</span><span class="p">,</span> <span class="n">ip</span><span class="p">,</span> <span class="n">iX</span><span class="p">,</span> <span class="n">nspec</span><span class="p">,</span>
                  <span class="n">lower_solid</span><span class="p">,</span> <span class="n">upper_solid</span><span class="p">,</span>
                  <span class="n">gamma</span><span class="p">,</span> <span class="n">q_l</span><span class="p">,</span> <span class="n">q_r</span><span class="p">):</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""</span>
 <span class="sd">    this is like riemann_cgf, except that it works on a primitive</span>
 <span class="sd">    variable input state and returns the primitive variable interface</span>
 <span class="sd">    state</span>
@@ -771,7 +771,7 @@
 <span class="sd">    state using the method of Colella, Glaz, and Ferguson.  See</span>
 <span class="sd">    Almgren et al. 2010 (the CASTRO paper) for details.</span>
 
-<span class="sd">    The Riemann problem for the Euler&#39;s equation produces 4 regions,</span>
+<span class="sd">    The Riemann problem for the Euler's equation produces 4 regions,</span>
 <span class="sd">    separated by the three characteristics :math:`(u - cs, u, u + cs)`::</span>
 
 
@@ -815,7 +815,7 @@
 <span class="sd">    -------</span>
 <span class="sd">    out : ndarray</span>
 <span class="sd">        Primitive flux</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">qx</span><span class="p">,</span> <span class="n">qy</span><span class="p">,</span> <span class="n">nvar</span> <span class="o">=</span> <span class="n">q_l</span><span class="o">.</span><span class="n">shape</span>
 
@@ -1122,7 +1122,7 @@
         <span class="n">S_r</span> <span class="o">=</span> <span class="n">u_r</span> <span class="o">+</span> <span class="n">c_r</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="c1"># shock</span>
-        <span class="n">S_r</span> <span class="o">=</span> <span class="n">u_r</span> <span class="o">+</span> <span class="n">c_r</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">+</span> <span class="p">((</span><span class="n">gamma</span> <span class="o">+</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">/</span> <span class="n">gamma</span><span class="p">))</span> <span class="o">*</span>
+        <span class="n">S_r</span> <span class="o">=</span> <span class="n">u_r</span> <span class="o">+</span> <span class="n">c_r</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">+</span> <span class="p">((</span><span class="n">gamma</span> <span class="o">+</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">gamma</span><span class="p">))</span> <span class="o">*</span>
                                   <span class="p">(</span><span class="n">pstar</span> <span class="o">/</span> <span class="n">p_r</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">))</span>
 
     <span class="k">return</span> <span class="n">S_l</span><span class="p">,</span> <span class="n">S_r</span></div>
@@ -1136,9 +1136,9 @@
                  <span class="n">idens</span><span class="p">,</span> <span class="n">ixmom</span><span class="p">,</span> <span class="n">iymom</span><span class="p">,</span> <span class="n">iener</span><span class="p">,</span> <span class="n">irhoX</span><span class="p">,</span> <span class="n">nspec</span><span class="p">,</span>
                  <span class="n">lower_solid</span><span class="p">,</span> <span class="n">upper_solid</span><span class="p">,</span>  <span class="c1"># pylint: disable=unused-argument</span>
                  <span class="n">gamma</span><span class="p">,</span> <span class="n">U_l</span><span class="p">,</span> <span class="n">U_r</span><span class="p">):</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""</span>
 <span class="sd">    This is the HLLC Riemann solver.  The implementation follows</span>
-<span class="sd">    directly out of Toro&#39;s book.  Note: this does not handle the</span>
+<span class="sd">    directly out of Toro's book.  Note: this does not handle the</span>
 <span class="sd">    transonic rarefaction.</span>
 
 <span class="sd">    Parameters</span>
@@ -1163,7 +1163,7 @@
 <span class="sd">    -------</span>
 <span class="sd">    out : ndarray</span>
 <span class="sd">        Conserved flux</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="c1"># Only Cartesian2d is supported in HLLC</span>
     <span class="n">coord_type</span> <span class="o">=</span> <span class="mi">0</span>
@@ -1321,7 +1321,7 @@
                           <span class="n">idens</span><span class="p">,</span> <span class="n">ixmom</span><span class="p">,</span> <span class="n">iymom</span><span class="p">,</span> <span class="n">iener</span><span class="p">,</span> <span class="n">irhoX</span><span class="p">,</span> <span class="n">nspec</span><span class="p">,</span>
                           <span class="n">lower_solid</span><span class="p">,</span> <span class="n">upper_solid</span><span class="p">,</span>  <span class="c1"># pylint: disable=unused-argument</span>
                           <span class="n">gamma</span><span class="p">,</span> <span class="n">U_l</span><span class="p">,</span> <span class="n">U_r</span><span class="p">):</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""</span>
 <span class="sd">    This is the HLLC Riemann solver based on Toro (2009) alternate formulation</span>
 <span class="sd">    (Eqs. 10.43 and 10.44) and the low Mach number asymptotic fix of</span>
 <span class="sd">    Minoshima &amp; Miyoshi (2021).  It is also based on the Quokka implementation.</span>
@@ -1348,7 +1348,7 @@
 <span class="sd">    -------</span>
 <span class="sd">    out : ndarray</span>
 <span class="sd">        Conserved flux</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="c1"># Only Cartesian2d is supported in HLLC</span>
     <span class="n">coord_type</span> <span class="o">=</span> <span class="mi">0</span>
@@ -1481,7 +1481,7 @@
 <a class="viewcode-back" href="../../../pyro.compressible.html#pyro.compressible.riemann.riemann_flux">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">riemann_flux</span><span class="p">(</span><span class="n">idir</span><span class="p">,</span> <span class="n">U_l</span><span class="p">,</span> <span class="n">U_r</span><span class="p">,</span> <span class="n">my_data</span><span class="p">,</span> <span class="n">rp</span><span class="p">,</span> <span class="n">ivars</span><span class="p">,</span>
                  <span class="n">lower_solid</span><span class="p">,</span> <span class="n">upper_solid</span><span class="p">,</span> <span class="n">tc</span><span class="p">,</span> <span class="n">return_cons</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    This is the general interface that constructs the unsplit fluxes through</span>
 <span class="sd">    the idir (1 for x, 2 for y) interfaces using the left and right</span>
 <span class="sd">    conserved states by using the riemann solver.</span>
@@ -1503,7 +1503,7 @@
 <span class="sd">    tc : TimerCollection object</span>
 <span class="sd">        The timers we are using to profile</span>
 <span class="sd">    return_cons: Boolean</span>
-<span class="sd">        If we don&#39;t use HLLC Riemann solver, do we also return conserved states?</span>
+<span class="sd">        If we don't use HLLC Riemann solver, do we also return conserved states?</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -1513,22 +1513,22 @@
 <span class="sd">    Optionally:</span>
 <span class="sd">    U: ndarray</span>
 <span class="sd">        Conserved states in x or y direction</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
-    <span class="n">tm_riem</span> <span class="o">=</span> <span class="n">tc</span><span class="o">.</span><span class="n">timer</span><span class="p">(</span><span class="s2">&quot;riemann&quot;</span><span class="p">)</span>
+    <span class="n">tm_riem</span> <span class="o">=</span> <span class="n">tc</span><span class="o">.</span><span class="n">timer</span><span class="p">(</span><span class="s2">"riemann"</span><span class="p">)</span>
     <span class="n">tm_riem</span><span class="o">.</span><span class="n">begin</span><span class="p">()</span>
 
     <span class="n">myg</span> <span class="o">=</span> <span class="n">my_data</span><span class="o">.</span><span class="n">grid</span>
 
-    <span class="n">riemann_method</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;compressible.riemann&quot;</span><span class="p">)</span>
-    <span class="n">gamma</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;eos.gamma&quot;</span><span class="p">)</span>
+    <span class="n">riemann_method</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"compressible.riemann"</span><span class="p">)</span>
+    <span class="n">gamma</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"eos.gamma"</span><span class="p">)</span>
 
-    <span class="n">riemann_solvers</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;HLLC&quot;</span><span class="p">:</span> <span class="n">riemann_hllc</span><span class="p">,</span>
-                       <span class="s2">&quot;HLLC_lm&quot;</span><span class="p">:</span> <span class="n">riemann_hllc_lowspeed</span><span class="p">,</span>
-                       <span class="s2">&quot;CGF&quot;</span><span class="p">:</span> <span class="n">riemann_cgf</span><span class="p">}</span>
+    <span class="n">riemann_solvers</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"HLLC"</span><span class="p">:</span> <span class="n">riemann_hllc</span><span class="p">,</span>
+                       <span class="s2">"HLLC_lm"</span><span class="p">:</span> <span class="n">riemann_hllc_lowspeed</span><span class="p">,</span>
+                       <span class="s2">"CGF"</span><span class="p">:</span> <span class="n">riemann_cgf</span><span class="p">}</span>
 
     <span class="k">if</span> <span class="n">riemann_method</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">riemann_solvers</span><span class="p">:</span>
-        <span class="n">msg</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s2">&quot;ERROR: Riemann solver undefined&quot;</span><span class="p">)</span>
+        <span class="n">msg</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s2">"ERROR: Riemann solver undefined"</span><span class="p">)</span>
 
     <span class="n">riemannFunc</span> <span class="o">=</span> <span class="n">riemann_solvers</span><span class="p">[</span><span class="n">riemann_method</span><span class="p">]</span>
 
@@ -1541,7 +1541,7 @@
                      <span class="n">gamma</span><span class="p">,</span> <span class="n">U_l</span><span class="p">,</span> <span class="n">U_r</span><span class="p">)</span>
 
     <span class="c1"># If riemann_method is not HLLC, then construct flux using conserved states</span>
-    <span class="k">if</span> <span class="n">riemann_method</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;HLLC&quot;</span><span class="p">,</span> <span class="s2">&quot;HLLC_lm&quot;</span><span class="p">]:</span>
+    <span class="k">if</span> <span class="n">riemann_method</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"HLLC"</span><span class="p">,</span> <span class="s2">"HLLC_lm"</span><span class="p">]:</span>
         <span class="n">_f</span> <span class="o">=</span> <span class="n">consFlux</span><span class="p">(</span><span class="n">idir</span><span class="p">,</span> <span class="n">myg</span><span class="o">.</span><span class="n">coord_type</span><span class="p">,</span> <span class="n">gamma</span><span class="p">,</span>
                       <span class="n">ivars</span><span class="o">.</span><span class="n">idens</span><span class="p">,</span> <span class="n">ivars</span><span class="o">.</span><span class="n">ixmom</span><span class="p">,</span> <span class="n">ivars</span><span class="o">.</span><span class="n">iymom</span><span class="p">,</span>
                       <span class="n">ivars</span><span class="o">.</span><span class="n">iener</span><span class="p">,</span> <span class="n">ivars</span><span class="o">.</span><span class="n">irhox</span><span class="p">,</span> <span class="n">ivars</span><span class="o">.</span><span class="n">naux</span><span class="p">,</span>
@@ -1553,7 +1553,7 @@
     <span class="n">F</span> <span class="o">=</span> <span class="n">ai</span><span class="o">.</span><span class="n">ArrayIndexer</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="n">_f</span><span class="p">,</span> <span class="n">grid</span><span class="o">=</span><span class="n">myg</span><span class="p">)</span>
     <span class="n">tm_riem</span><span class="o">.</span><span class="n">end</span><span class="p">()</span>
 
-    <span class="k">if</span> <span class="n">riemann_method</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;HLLC&quot;</span><span class="p">,</span> <span class="s2">&quot;HLLC_lm&quot;</span><span class="p">]</span> <span class="ow">and</span> <span class="n">return_cons</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">riemann_method</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"HLLC"</span><span class="p">,</span> <span class="s2">"HLLC_lm"</span><span class="p">]</span> <span class="ow">and</span> <span class="n">return_cons</span><span class="p">:</span>
         <span class="n">U</span> <span class="o">=</span> <span class="n">ai</span><span class="o">.</span><span class="n">ArrayIndexer</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="n">_u</span><span class="p">,</span> <span class="n">grid</span><span class="o">=</span><span class="n">myg</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">F</span><span class="p">,</span> <span class="n">U</span>
 
@@ -1567,7 +1567,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">consFlux</span><span class="p">(</span><span class="n">idir</span><span class="p">,</span> <span class="n">coord_type</span><span class="p">,</span> <span class="n">gamma</span><span class="p">,</span>
              <span class="n">idens</span><span class="p">,</span> <span class="n">ixmom</span><span class="p">,</span> <span class="n">iymom</span><span class="p">,</span> <span class="n">iener</span><span class="p">,</span> <span class="n">irhoX</span><span class="p">,</span> <span class="n">nspec</span><span class="p">,</span>
              <span class="n">U_state</span><span class="p">):</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""</span>
 <span class="sd">    Calculate the conservative flux.</span>
 
 <span class="sd">    Parameters</span>
@@ -1588,7 +1588,7 @@
 <span class="sd">    -------</span>
 <span class="sd">    out : ndarray</span>
 <span class="sd">        Conserved flux</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">F</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">U_state</span><span class="p">)</span>
 

@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>pyro.mesh.fourth_order &#8212; pyro 4.5.0.post18+gadaf5c59b documentation</title>
+    <title>pyro.mesh.fourth_order &#8212; pyro 4.5.1.post1+g478aebfc6 documentation</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../../_static/documentation_options.js?v=f4f09803"></script>
+    <script src="../../../_static/documentation_options.js?v=a6ae5bfe"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -440,7 +440,7 @@
                 <article class="bd-article">
                   
   <h1>Source code for pyro.mesh.fourth_order</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Reconstruction routines for 4th order finite-volume methods&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Reconstruction routines for 4th order finite-volume methods"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">numba</span><span class="w"> </span><span class="kn">import</span> <span class="n">njit</span>
@@ -450,7 +450,7 @@
 <a class="viewcode-back" href="../../../pyro.mesh.html#pyro.mesh.fourth_order.states">[docs]</a>
 <span class="nd">@njit</span><span class="p">(</span><span class="n">cache</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">states</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">ng</span><span class="p">,</span> <span class="n">idir</span><span class="p">):</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""</span>
 <span class="sd">    Predict the cell-centered state to the edges in one-dimension using the</span>
 <span class="sd">    reconstructed, limited slopes. We use a fourth-order Godunov method.</span>
 
@@ -473,7 +473,7 @@
 <span class="sd">    -------</span>
 <span class="sd">    out : ndarray, ndarray</span>
 <span class="sd">        The state predicted to the left and right edges.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># pylint: disable=too-many-nested-blocks</span>
 
     <span class="n">qx</span><span class="p">,</span> <span class="n">qy</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">shape</span>
@@ -581,7 +581,7 @@
                                     <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">rho</span><span class="p">)</span> <span class="o">*</span> <span class="n">dafm</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">+</span> <span class="n">rho</span> <span class="o">*</span> <span class="n">dafp</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span>
 
                 <span class="k">else</span><span class="p">:</span>
-                    <span class="c1"># if Eqs. 24 or 25 didn&#39;t hold we still may need to limit</span>
+                    <span class="c1"># if Eqs. 24 or 25 didn't hold we still may need to limit</span>
                     <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">dafm</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span> <span class="o">&gt;=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="nb">abs</span><span class="p">(</span><span class="n">dafp</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]):</span>
                         <span class="n">ar</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">-</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">dafp</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span>
 
@@ -670,7 +670,7 @@
                                     <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">rho</span><span class="p">)</span> <span class="o">*</span> <span class="n">dafm</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">+</span> <span class="n">rho</span> <span class="o">*</span> <span class="n">dafp</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span>
 
                 <span class="k">else</span><span class="p">:</span>
-                    <span class="c1"># if Eqs. 24 or 25 didn&#39;t hold we still may need to limit</span>
+                    <span class="c1"># if Eqs. 24 or 25 didn't hold we still may need to limit</span>
                     <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">dafm</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span> <span class="o">&gt;=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="nb">abs</span><span class="p">(</span><span class="n">dafp</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]):</span>
                         <span class="n">ar</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">-</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">dafp</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span>
 
@@ -685,7 +685,7 @@
 <a class="viewcode-back" href="../../../pyro.mesh.html#pyro.mesh.fourth_order.states_nolimit">[docs]</a>
 <span class="nd">@njit</span><span class="p">(</span><span class="n">cache</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">states_nolimit</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">qx</span><span class="p">,</span> <span class="n">qy</span><span class="p">,</span> <span class="n">ng</span><span class="p">,</span> <span class="n">idir</span><span class="p">):</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""</span>
 <span class="sd">    Predict the cell-centered state to the edges in one-dimension using the</span>
 <span class="sd">    reconstructed slopes (and without slope limiting). We use a fourth-order</span>
 <span class="sd">    Godunov method.</span>
@@ -709,7 +709,7 @@
 <span class="sd">    -------</span>
 <span class="sd">    out : ndarray, ndarray</span>
 <span class="sd">        The state predicted to the left and right edges.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">a_int</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">qx</span><span class="p">,</span> <span class="n">qy</span><span class="p">))</span>
     <span class="n">al</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">qx</span><span class="p">,</span> <span class="n">qy</span><span class="p">))</span>

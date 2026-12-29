@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>pyro.pyro_sim &#8212; pyro 4.5.0.post18+gadaf5c59b documentation</title>
+    <title>pyro.pyro_sim &#8212; pyro 4.5.1.post1+g478aebfc6 documentation</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../_static/documentation_options.js?v=f4f09803"></script>
+    <script src="../../_static/documentation_options.js?v=a6ae5bfe"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -454,34 +454,34 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyro.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">compare</span><span class="p">,</span> <span class="n">msg</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyro.util.runparams</span><span class="w"> </span><span class="kn">import</span> <span class="n">RuntimeParameters</span><span class="p">,</span> <span class="n">_get_val</span>
 
-<span class="n">valid_solvers</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;advection&quot;</span><span class="p">,</span>
-                 <span class="s2">&quot;advection_nonuniform&quot;</span><span class="p">,</span>
-                 <span class="s2">&quot;advection_rk&quot;</span><span class="p">,</span>
-                 <span class="s2">&quot;advection_fv4&quot;</span><span class="p">,</span>
-                 <span class="s2">&quot;advection_weno&quot;</span><span class="p">,</span>
-                 <span class="s2">&quot;burgers&quot;</span><span class="p">,</span>
-                 <span class="s2">&quot;burgers_viscous&quot;</span><span class="p">,</span>
-                 <span class="s2">&quot;compressible&quot;</span><span class="p">,</span>
-                 <span class="s2">&quot;compressible_rk&quot;</span><span class="p">,</span>
-                 <span class="s2">&quot;compressible_fv4&quot;</span><span class="p">,</span>
-                 <span class="s2">&quot;compressible_sdc&quot;</span><span class="p">,</span>
-                 <span class="s2">&quot;compressible_react&quot;</span><span class="p">,</span>
-                 <span class="s2">&quot;diffusion&quot;</span><span class="p">,</span>
-                 <span class="s2">&quot;incompressible&quot;</span><span class="p">,</span>
-                 <span class="s2">&quot;incompressible_viscous&quot;</span><span class="p">,</span>
-                 <span class="s2">&quot;lm_atm&quot;</span><span class="p">,</span>
-                 <span class="s2">&quot;swe&quot;</span><span class="p">]</span>
+<span class="n">valid_solvers</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"advection"</span><span class="p">,</span>
+                 <span class="s2">"advection_nonuniform"</span><span class="p">,</span>
+                 <span class="s2">"advection_rk"</span><span class="p">,</span>
+                 <span class="s2">"advection_fv4"</span><span class="p">,</span>
+                 <span class="s2">"advection_weno"</span><span class="p">,</span>
+                 <span class="s2">"burgers"</span><span class="p">,</span>
+                 <span class="s2">"burgers_viscous"</span><span class="p">,</span>
+                 <span class="s2">"compressible"</span><span class="p">,</span>
+                 <span class="s2">"compressible_rk"</span><span class="p">,</span>
+                 <span class="s2">"compressible_fv4"</span><span class="p">,</span>
+                 <span class="s2">"compressible_sdc"</span><span class="p">,</span>
+                 <span class="s2">"compressible_react"</span><span class="p">,</span>
+                 <span class="s2">"diffusion"</span><span class="p">,</span>
+                 <span class="s2">"incompressible"</span><span class="p">,</span>
+                 <span class="s2">"incompressible_viscous"</span><span class="p">,</span>
+                 <span class="s2">"lm_atm"</span><span class="p">,</span>
+                 <span class="s2">"swe"</span><span class="p">]</span>
 
 
 <div class="viewcode-block" id="Pyro">
 <a class="viewcode-back" href="../../pyro.html#pyro.pyro_sim.Pyro">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Pyro</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    The main driver to run pyro.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">solver_name</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">from_commandline</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Constructor</span>
 
 <span class="sd">        Parameters</span>
@@ -491,23 +491,23 @@
 <span class="sd">        from_commandline : bool</span>
 <span class="sd">            True if we are running from the commandline -- this enables</span>
 <span class="sd">            runtime vis by default.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="k">if</span> <span class="n">from_commandline</span><span class="p">:</span>
-            <span class="n">msg</span><span class="o">.</span><span class="n">bold</span><span class="p">(</span><span class="s1">&#39;pyro ...&#39;</span><span class="p">)</span>
+            <span class="n">msg</span><span class="o">.</span><span class="n">bold</span><span class="p">(</span><span class="s1">'pyro ...'</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">solver_name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">valid_solvers</span><span class="p">:</span>
-            <span class="n">msg</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;ERROR: </span><span class="si">{</span><span class="n">solver_name</span><span class="si">}</span><span class="s2"> is not a valid solver&quot;</span><span class="p">)</span>
+            <span class="n">msg</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ERROR: </span><span class="si">{</span><span class="n">solver_name</span><span class="si">}</span><span class="s2"> is not a valid solver"</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">from_commandline</span> <span class="o">=</span> <span class="n">from_commandline</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">pyro_home</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">realpath</span><span class="p">(</span><span class="vm">__file__</span><span class="p">))</span> <span class="o">+</span> <span class="s1">&#39;/&#39;</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">solver_name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;pyro.&quot;</span><span class="p">):</span>
-            <span class="n">solver_import</span> <span class="o">=</span> <span class="s2">&quot;pyro.&quot;</span> <span class="o">+</span> <span class="n">solver_name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pyro_home</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">realpath</span><span class="p">(</span><span class="vm">__file__</span><span class="p">))</span> <span class="o">+</span> <span class="s1">'/'</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">solver_name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"pyro."</span><span class="p">):</span>
+            <span class="n">solver_import</span> <span class="o">=</span> <span class="s2">"pyro."</span> <span class="o">+</span> <span class="n">solver_name</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">solver_import</span> <span class="o">=</span> <span class="n">solver_name</span>
 
-        <span class="c1"># import desired solver under &quot;solver&quot; namespace</span>
+        <span class="c1"># import desired solver under "solver" namespace</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">solver</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="n">solver_import</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">solver_name</span> <span class="o">=</span> <span class="n">solver_name</span>
 
@@ -525,8 +525,8 @@
 
         <span class="c1"># parameter defaults</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">rp</span> <span class="o">=</span> <span class="n">RuntimeParameters</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">load_params</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pyro_home</span> <span class="o">+</span> <span class="s2">&quot;_defaults&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">load_params</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pyro_home</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">solver_name</span> <span class="o">+</span> <span class="s2">&quot;/_defaults&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">load_params</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pyro_home</span> <span class="o">+</span> <span class="s2">"_defaults"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">load_params</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pyro_home</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">solver_name</span> <span class="o">+</span> <span class="s2">"/_defaults"</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">tc</span> <span class="o">=</span> <span class="n">profile</span><span class="o">.</span><span class="n">TimerCollection</span><span class="p">()</span>
 
@@ -535,7 +535,7 @@
 <div class="viewcode-block" id="Pyro.add_problem">
 <a class="viewcode-back" href="../../pyro.html#pyro.pyro_sim.Pyro.add_problem">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">add_problem</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">problem_func</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">problem_params</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Add a problem setup for this solver.</span>
+<span class="w">        </span><span class="sd">"""Add a problem setup for this solver.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -545,7 +545,7 @@
 <span class="sd">            The function to initialize the state data</span>
 <span class="sd">        problem_params : dict</span>
 <span class="sd">            A dictionary of runtime parameters needed for the problem setup</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="k">if</span> <span class="n">problem_params</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">problem_params</span> <span class="o">=</span> <span class="p">{}</span>
@@ -555,7 +555,7 @@
 <div class="viewcode-block" id="Pyro.initialize_problem">
 <a class="viewcode-back" href="../../pyro.html#pyro.pyro_sim.Pyro.initialize_problem">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">initialize_problem</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">problem_name</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">inputs_file</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">inputs_dict</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Initialize the specific problem</span>
 
 <span class="sd">        Parameters</span>
@@ -563,10 +563,10 @@
 <span class="sd">        problem_name : str</span>
 <span class="sd">            Name of the problem</span>
 <span class="sd">        inputs_file : str</span>
-<span class="sd">            Filename containing problem&#39;s runtime parameters</span>
+<span class="sd">            Filename containing problem's runtime parameters</span>
 <span class="sd">        inputs_dict : dict</span>
 <span class="sd">            Dictionary containing extra runtime parameters</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># pylint: disable=attribute-defined-outside-init</span>
 
         <span class="k">if</span> <span class="n">problem_name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">custom_problems</span><span class="p">:</span>
@@ -577,7 +577,7 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">problem_source</span> <span class="o">=</span> <span class="kc">None</span>
 
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">problem</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;pyro.</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">solver_name</span><span class="si">}</span><span class="s2">.problems.</span><span class="si">{</span><span class="n">problem_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">problem</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="sa">f</span><span class="s2">"pyro.</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">solver_name</span><span class="si">}</span><span class="s2">.problems.</span><span class="si">{</span><span class="n">problem_name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">problem_name</span> <span class="o">=</span> <span class="n">problem_name</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">problem_func</span> <span class="o">=</span> <span class="n">problem</span><span class="o">.</span><span class="n">init_data</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">problem_params</span> <span class="o">=</span> <span class="n">problem</span><span class="o">.</span><span class="n">PROBLEM_PARAMS</span>
@@ -597,19 +597,19 @@
         <span class="c1"># now read in the inputs file</span>
         <span class="k">if</span> <span class="n">inputs_file</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">inputs_file</span><span class="p">):</span>
-                <span class="c1"># check if the param file lives in the solver&#39;s problems directory</span>
-                <span class="n">inputs_file</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pyro_home</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">solver_name</span> <span class="o">+</span> <span class="s2">&quot;/problems/&quot;</span> <span class="o">+</span> <span class="n">inputs_file</span>
+                <span class="c1"># check if the param file lives in the solver's problems directory</span>
+                <span class="n">inputs_file</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pyro_home</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">solver_name</span> <span class="o">+</span> <span class="s2">"/problems/"</span> <span class="o">+</span> <span class="n">inputs_file</span>
                 <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">inputs_file</span><span class="p">):</span>
-                    <span class="n">msg</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s2">&quot;ERROR: inputs file does not exist&quot;</span><span class="p">)</span>
+                    <span class="n">msg</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s2">"ERROR: inputs file does not exist"</span><span class="p">)</span>
 
             <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">load_params</span><span class="p">(</span><span class="n">inputs_file</span><span class="p">,</span> <span class="n">no_new</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 
         <span class="c1"># manually override the I/O, dovis, and verbose defaults</span>
         <span class="c1"># for Jupyter, we want runtime vis disabled by default</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">from_commandline</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">set_param</span><span class="p">(</span><span class="s2">&quot;vis.dovis&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">set_param</span><span class="p">(</span><span class="s2">&quot;driver.verbose&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">set_param</span><span class="p">(</span><span class="s2">&quot;io.do_io&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">set_param</span><span class="p">(</span><span class="s2">"vis.dovis"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">set_param</span><span class="p">(</span><span class="s2">"driver.verbose"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">set_param</span><span class="p">(</span><span class="s2">"io.do_io"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">inputs_dict</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">inputs_dict</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
@@ -618,8 +618,8 @@
         <span class="c1"># write out the inputs.auto</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">print_paramfile</span><span class="p">()</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;driver.verbose&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">dovis</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;vis.dovis&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"driver.verbose"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dovis</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"vis.dovis"</span><span class="p">)</span>
 
         <span class="c1"># -------------------------------------------------------------------------</span>
         <span class="c1"># initialization</span>
@@ -647,38 +647,38 @@
 <div class="viewcode-block" id="Pyro.run_sim">
 <a class="viewcode-back" href="../../pyro.html#pyro.pyro_sim.Pyro.run_sim">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">run_sim</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Evolve entire simulation</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_initialized</span><span class="p">:</span>
-            <span class="n">msg</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s2">&quot;ERROR: problem has not been initialized&quot;</span><span class="p">)</span>
+            <span class="n">msg</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s2">"ERROR: problem has not been initialized"</span><span class="p">)</span>
 
-        <span class="n">tm_main</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">tc</span><span class="o">.</span><span class="n">timer</span><span class="p">(</span><span class="s2">&quot;main&quot;</span><span class="p">)</span>
+        <span class="n">tm_main</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">tc</span><span class="o">.</span><span class="n">timer</span><span class="p">(</span><span class="s2">"main"</span><span class="p">)</span>
         <span class="n">tm_main</span><span class="o">.</span><span class="n">begin</span><span class="p">()</span>
 
         <span class="c1"># output the 0th data</span>
-        <span class="n">basename</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;io.basename&quot;</span><span class="p">)</span>
-        <span class="n">do_io</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;io.do_io&quot;</span><span class="p">)</span>
+        <span class="n">basename</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"io.basename"</span><span class="p">)</span>
+        <span class="n">do_io</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"io.do_io"</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">do_io</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">sim</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">basename</span><span class="si">}{</span><span class="bp">self</span><span class="o">.</span><span class="n">sim</span><span class="o">.</span><span class="n">n</span><span class="si">:</span><span class="s2">04d</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">sim</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">basename</span><span class="si">}{</span><span class="bp">self</span><span class="o">.</span><span class="n">sim</span><span class="o">.</span><span class="n">n</span><span class="si">:</span><span class="s2">04d</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">dovis</span><span class="p">:</span>
-            <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">num</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="s1">&#39;w&#39;</span><span class="p">)</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">num</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="s1">'w'</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">sim</span><span class="o">.</span><span class="n">dovis</span><span class="p">()</span>
 
         <span class="k">while</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">sim</span><span class="o">.</span><span class="n">finished</span><span class="p">():</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">single_step</span><span class="p">()</span>
 
         <span class="c1"># final output</span>
-        <span class="n">force_final_output</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;io.force_final_output&quot;</span><span class="p">)</span>
+        <span class="n">force_final_output</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"io.force_final_output"</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">do_io</span> <span class="ow">or</span> <span class="n">force_final_output</span><span class="p">:</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-                <span class="n">msg</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">&quot;outputting...&quot;</span><span class="p">)</span>
-            <span class="n">basename</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;io.basename&quot;</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">sim</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">basename</span><span class="si">}{</span><span class="bp">self</span><span class="o">.</span><span class="n">sim</span><span class="o">.</span><span class="n">n</span><span class="si">:</span><span class="s2">04d</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="n">msg</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"outputting..."</span><span class="p">)</span>
+            <span class="n">basename</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"io.basename"</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">sim</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">basename</span><span class="si">}{</span><span class="bp">self</span><span class="o">.</span><span class="n">sim</span><span class="o">.</span><span class="n">n</span><span class="si">:</span><span class="s2">04d</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="n">tm_main</span><span class="o">.</span><span class="n">end</span><span class="p">()</span>
         <span class="c1"># -------------------------------------------------------------------------</span>
@@ -694,12 +694,12 @@
 <div class="viewcode-block" id="Pyro.single_step">
 <a class="viewcode-back" href="../../pyro.html#pyro.pyro_sim.Pyro.single_step">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">single_step</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Do a single step</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_initialized</span><span class="p">:</span>
-            <span class="n">msg</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s2">&quot;ERROR: problem has not been initialized&quot;</span><span class="p">)</span>
+            <span class="n">msg</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s2">"ERROR: problem has not been initialized"</span><span class="p">)</span>
 
         <span class="c1"># fill boundary conditions</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">sim</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">fill_BC_all</span><span class="p">()</span>
@@ -711,56 +711,56 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">sim</span><span class="o">.</span><span class="n">evolve</span><span class="p">()</span>
 
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">%5d</span><span class="s2"> </span><span class="si">%10.5f</span><span class="s2"> </span><span class="si">%10.5f</span><span class="s2">&quot;</span> <span class="o">%</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="si">%5d</span><span class="s2"> </span><span class="si">%10.5f</span><span class="s2"> </span><span class="si">%10.5f</span><span class="s2">"</span> <span class="o">%</span>
                   <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">sim</span><span class="o">.</span><span class="n">n</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">sim</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">t</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">sim</span><span class="o">.</span><span class="n">dt</span><span class="p">))</span>
 
         <span class="c1"># output</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">sim</span><span class="o">.</span><span class="n">do_output</span><span class="p">():</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-                <span class="n">msg</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">&quot;outputting...&quot;</span><span class="p">)</span>
-            <span class="n">basename</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;io.basename&quot;</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">sim</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">basename</span><span class="si">}{</span><span class="bp">self</span><span class="o">.</span><span class="n">sim</span><span class="o">.</span><span class="n">n</span><span class="si">:</span><span class="s2">04d</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="n">msg</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"outputting..."</span><span class="p">)</span>
+            <span class="n">basename</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"io.basename"</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">sim</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">basename</span><span class="si">}{</span><span class="bp">self</span><span class="o">.</span><span class="n">sim</span><span class="o">.</span><span class="n">n</span><span class="si">:</span><span class="s2">04d</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="c1"># visualization</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">dovis</span><span class="p">:</span>
-            <span class="n">tm_vis</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">tc</span><span class="o">.</span><span class="n">timer</span><span class="p">(</span><span class="s2">&quot;vis&quot;</span><span class="p">)</span>
+            <span class="n">tm_vis</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">tc</span><span class="o">.</span><span class="n">timer</span><span class="p">(</span><span class="s2">"vis"</span><span class="p">)</span>
             <span class="n">tm_vis</span><span class="o">.</span><span class="n">begin</span><span class="p">()</span>
 
             <span class="bp">self</span><span class="o">.</span><span class="n">sim</span><span class="o">.</span><span class="n">dovis</span><span class="p">()</span>
-            <span class="n">store</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;vis.store_images&quot;</span><span class="p">)</span>
+            <span class="n">store</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"vis.store_images"</span><span class="p">)</span>
 
             <span class="k">if</span> <span class="n">store</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
-                <span class="n">basename</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;io.basename&quot;</span><span class="p">)</span>
-                <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">basename</span><span class="si">}{</span><span class="bp">self</span><span class="o">.</span><span class="n">sim</span><span class="o">.</span><span class="n">n</span><span class="si">:</span><span class="s2">04d</span><span class="si">}</span><span class="s2">.png&quot;</span><span class="p">)</span>
+                <span class="n">basename</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"io.basename"</span><span class="p">)</span>
+                <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">basename</span><span class="si">}{</span><span class="bp">self</span><span class="o">.</span><span class="n">sim</span><span class="o">.</span><span class="n">n</span><span class="si">:</span><span class="s2">04d</span><span class="si">}</span><span class="s2">.png"</span><span class="p">)</span>
 
             <span class="n">tm_vis</span><span class="o">.</span><span class="n">end</span><span class="p">()</span></div>
 
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="n">s</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;Pyro(&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">solver_name</span><span class="si">}</span><span class="s2">&#39;)&quot;</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Pyro('</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">solver_name</span><span class="si">}</span><span class="s2">')"</span>
         <span class="k">return</span> <span class="n">s</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="n">s</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;Solver = </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">solver_name</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Solver = </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">solver_name</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_initialized</span><span class="p">:</span>
-            <span class="n">s</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot;Problem = </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">sim</span><span class="o">.</span><span class="n">problem_name</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span>
-            <span class="n">s</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot;Simulation time = </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">sim</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">t</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span>
-            <span class="n">s</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot;Simulation step number = </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">sim</span><span class="o">.</span><span class="n">n</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span>
-        <span class="n">s</span> <span class="o">+=</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Runtime Parameters&quot;</span>
-        <span class="n">s</span> <span class="o">+=</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">------------------</span><span class="se">\n</span><span class="s2">&quot;</span>
+            <span class="n">s</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">"Problem = </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">sim</span><span class="o">.</span><span class="n">problem_name</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
+            <span class="n">s</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">"Simulation time = </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">sim</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">t</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
+            <span class="n">s</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">"Simulation step number = </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">sim</span><span class="o">.</span><span class="n">n</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="n">s</span> <span class="o">+=</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">Runtime Parameters"</span>
+        <span class="n">s</span> <span class="o">+=</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">------------------</span><span class="se">\n</span><span class="s2">"</span>
         <span class="n">s</span> <span class="o">+=</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">s</span>
 
 <div class="viewcode-block" id="Pyro.get_var">
 <a class="viewcode-back" href="../../pyro.html#pyro.pyro_sim.Pyro.get_var">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_var</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">v</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Alias for the data&#39;s get_var routine, returns the</span>
+<span class="w">        </span><span class="sd">"""Alias for the data's get_var routine, returns the</span>
 <span class="sd">        simulation data given the variable name v.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_initialized</span><span class="p">:</span>
-            <span class="n">msg</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s2">&quot;ERROR: problem has not been initialized&quot;</span><span class="p">)</span>
+            <span class="n">msg</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s2">"ERROR: problem has not been initialized"</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">sim</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="n">v</span><span class="p">)</span></div>
 
@@ -768,12 +768,12 @@
 <div class="viewcode-block" id="Pyro.get_grid">
 <a class="viewcode-back" href="../../pyro.html#pyro.pyro_sim.Pyro.get_grid">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_grid</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the underlying grid object for the simulation</span>
+<span class="w">        </span><span class="sd">"""Return the underlying grid object for the simulation</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_initialized</span><span class="p">:</span>
-            <span class="n">msg</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s2">&quot;ERROR: problem has not been initialized&quot;</span><span class="p">)</span>
+            <span class="n">msg</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s2">"ERROR: problem has not been initialized"</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">sim</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">grid</span></div>
 
@@ -781,7 +781,7 @@
 <div class="viewcode-block" id="Pyro.get_sim">
 <a class="viewcode-back" href="../../pyro.html#pyro.pyro_sim.Pyro.get_sim">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_sim</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the Simulation object&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Return the Simulation object"""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">sim</span></div>
 </div>
 
@@ -790,14 +790,14 @@
 <div class="viewcode-block" id="PyroBenchmark">
 <a class="viewcode-back" href="../../pyro.html#pyro.pyro_sim.PyroBenchmark">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">PyroBenchmark</span><span class="p">(</span><span class="n">Pyro</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;A subclass of Pyro for benchmarking. Inherits everything from</span>
+<span class="w">    </span><span class="sd">"""A subclass of Pyro for benchmarking. Inherits everything from</span>
 <span class="sd">    pyro, but adds benchmarking routines.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">solver_name</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span>
                  <span class="n">comp_bench</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">reset_bench_on_fail</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">make_bench</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Constructor</span>
 
 <span class="sd">        Parameters</span>
@@ -810,7 +810,7 @@
 <span class="sd">            Do we reset the benchmark on fail?</span>
 <span class="sd">        make_bench : bool</span>
 <span class="sd">            Are we storing a benchmark?</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">solver_name</span><span class="p">)</span>
 
@@ -821,9 +821,9 @@
 <div class="viewcode-block" id="PyroBenchmark.run_sim">
 <a class="viewcode-back" href="../../pyro.html#pyro.pyro_sim.PyroBenchmark.run_sim">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">run_sim</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1.e-12</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Evolve entire simulation and compare to benchmark at the end.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">run_sim</span><span class="p">()</span>
 
@@ -843,24 +843,24 @@
 <div class="viewcode-block" id="PyroBenchmark.compare_to_benchmark">
 <a class="viewcode-back" href="../../pyro.html#pyro.pyro_sim.PyroBenchmark.compare_to_benchmark">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">compare_to_benchmark</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rtol</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot; Are we comparing to a benchmark? &quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">""" Are we comparing to a benchmark? """</span>
 
-        <span class="n">basename</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;io.basename&quot;</span><span class="p">)</span>
-        <span class="n">compare_file</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="si">{}{}</span><span class="s2">/tests/</span><span class="si">{}{:04d}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+        <span class="n">basename</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"io.basename"</span><span class="p">)</span>
+        <span class="n">compare_file</span> <span class="o">=</span> <span class="s2">"</span><span class="si">{}{}</span><span class="s2">/tests/</span><span class="si">{}{:04d}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">pyro_home</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">solver_name</span><span class="p">,</span> <span class="n">basename</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">sim</span><span class="o">.</span><span class="n">n</span><span class="p">)</span>
-        <span class="n">msg</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;comparing to: </span><span class="si">{</span><span class="n">compare_file</span><span class="si">}</span><span class="s2"> &quot;</span><span class="p">)</span>
+        <span class="n">msg</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"comparing to: </span><span class="si">{</span><span class="n">compare_file</span><span class="si">}</span><span class="s2"> "</span><span class="p">)</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">sim_bench</span> <span class="o">=</span> <span class="n">io</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">compare_file</span><span class="p">)</span>
         <span class="k">except</span> <span class="ne">OSError</span><span class="p">:</span>
-            <span class="n">msg</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">&quot;ERROR opening compare file&quot;</span><span class="p">)</span>
-            <span class="k">return</span> <span class="s2">&quot;ERROR opening compare file&quot;</span>
+            <span class="n">msg</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"ERROR opening compare file"</span><span class="p">)</span>
+            <span class="k">return</span> <span class="s2">"ERROR opening compare file"</span>
 
         <span class="n">result</span> <span class="o">=</span> <span class="n">compare</span><span class="o">.</span><span class="n">compare</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">sim</span><span class="o">.</span><span class="n">cc_data</span><span class="p">,</span> <span class="n">sim_bench</span><span class="o">.</span><span class="n">cc_data</span><span class="p">,</span> <span class="n">rtol</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">result</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="n">msg</span><span class="o">.</span><span class="n">success</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;results match benchmark to within relative tolerance of </span><span class="si">{</span><span class="n">rtol</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">msg</span><span class="o">.</span><span class="n">success</span><span class="p">(</span><span class="sa">f</span><span class="s2">"results match benchmark to within relative tolerance of </span><span class="si">{</span><span class="n">rtol</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">msg</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">&quot;ERROR: &quot;</span> <span class="o">+</span> <span class="n">compare</span><span class="o">.</span><span class="n">errors</span><span class="p">[</span><span class="n">result</span><span class="p">]</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">msg</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"ERROR: "</span> <span class="o">+</span> <span class="n">compare</span><span class="o">.</span><span class="n">errors</span><span class="p">[</span><span class="n">result</span><span class="p">]</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="n">result</span></div>
 
@@ -868,19 +868,19 @@
 <div class="viewcode-block" id="PyroBenchmark.store_as_benchmark">
 <a class="viewcode-back" href="../../pyro.html#pyro.pyro_sim.PyroBenchmark.store_as_benchmark">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">store_as_benchmark</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot; Are we storing a benchmark? &quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">""" Are we storing a benchmark? """</span>
 
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pyro_home</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">solver_name</span> <span class="o">+</span> <span class="s2">&quot;/tests/&quot;</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pyro_home</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">solver_name</span> <span class="o">+</span> <span class="s2">"/tests/"</span><span class="p">):</span>
             <span class="k">try</span><span class="p">:</span>
-                <span class="n">os</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pyro_home</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">solver_name</span> <span class="o">+</span> <span class="s2">&quot;/tests/&quot;</span><span class="p">)</span>
+                <span class="n">os</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pyro_home</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">solver_name</span> <span class="o">+</span> <span class="s2">"/tests/"</span><span class="p">)</span>
             <span class="k">except</span> <span class="p">(</span><span class="ne">FileNotFoundError</span><span class="p">,</span> <span class="ne">PermissionError</span><span class="p">):</span>
                 <span class="n">msg</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span>
-                    <span class="s2">&quot;ERROR: unable to create the solver&#39;s tests/ directory&quot;</span><span class="p">)</span>
+                    <span class="s2">"ERROR: unable to create the solver's tests/ directory"</span><span class="p">)</span>
 
-        <span class="n">basename</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;io.basename&quot;</span><span class="p">)</span>
-        <span class="n">bench_file</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pyro_home</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">solver_name</span> <span class="o">+</span> <span class="s2">&quot;/tests/&quot;</span> <span class="o">+</span> \
-            <span class="n">basename</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="si">%4.4d</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">sim</span><span class="o">.</span><span class="n">n</span><span class="p">)</span>
-        <span class="n">msg</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;storing new benchmark: </span><span class="si">{</span><span class="n">bench_file</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">basename</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"io.basename"</span><span class="p">)</span>
+        <span class="n">bench_file</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pyro_home</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">solver_name</span> <span class="o">+</span> <span class="s2">"/tests/"</span> <span class="o">+</span> \
+            <span class="n">basename</span> <span class="o">+</span> <span class="s2">"</span><span class="si">%4.4d</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">sim</span><span class="o">.</span><span class="n">n</span><span class="p">)</span>
+        <span class="n">msg</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"storing new benchmark: </span><span class="si">{</span><span class="n">bench_file</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">sim</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">bench_file</span><span class="p">)</span></div>
 </div>
 
@@ -889,27 +889,27 @@
 <div class="viewcode-block" id="parse_args">
 <a class="viewcode-back" href="../../pyro.html#pyro.pyro_sim.parse_args">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">parse_args</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Parse the runtime parameters&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Parse the runtime parameters"""</span>
 
     <span class="n">p</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">()</span>
 
-    <span class="n">p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;--make_benchmark&quot;</span><span class="p">,</span>
-                   <span class="n">help</span><span class="o">=</span><span class="s2">&quot;create a new benchmark file for regression testing&quot;</span><span class="p">,</span>
-                   <span class="n">action</span><span class="o">=</span><span class="s2">&quot;store_true&quot;</span><span class="p">)</span>
-    <span class="n">p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;--compare_benchmark&quot;</span><span class="p">,</span>
-                   <span class="n">help</span><span class="o">=</span><span class="s2">&quot;compare the end result to the stored benchmark&quot;</span><span class="p">,</span>
-                   <span class="n">action</span><span class="o">=</span><span class="s2">&quot;store_true&quot;</span><span class="p">)</span>
+    <span class="n">p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--make_benchmark"</span><span class="p">,</span>
+                   <span class="n">help</span><span class="o">=</span><span class="s2">"create a new benchmark file for regression testing"</span><span class="p">,</span>
+                   <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">)</span>
+    <span class="n">p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--compare_benchmark"</span><span class="p">,</span>
+                   <span class="n">help</span><span class="o">=</span><span class="s2">"compare the end result to the stored benchmark"</span><span class="p">,</span>
+                   <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">)</span>
 
-    <span class="n">p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;solver&quot;</span><span class="p">,</span> <span class="n">metavar</span><span class="o">=</span><span class="s2">&quot;solver-name&quot;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">,</span> <span class="n">nargs</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-                   <span class="n">help</span><span class="o">=</span><span class="s2">&quot;name of the solver to use&quot;</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="n">valid_solvers</span><span class="p">)</span>
-    <span class="n">p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;problem&quot;</span><span class="p">,</span> <span class="n">metavar</span><span class="o">=</span><span class="s2">&quot;problem-name&quot;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">,</span> <span class="n">nargs</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-                   <span class="n">help</span><span class="o">=</span><span class="s2">&quot;name of the problem to run&quot;</span><span class="p">)</span>
-    <span class="n">p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;param&quot;</span><span class="p">,</span> <span class="n">metavar</span><span class="o">=</span><span class="s2">&quot;inputs-file&quot;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">,</span> <span class="n">nargs</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-                   <span class="n">help</span><span class="o">=</span><span class="s2">&quot;name of the inputs file&quot;</span><span class="p">)</span>
+    <span class="n">p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"solver"</span><span class="p">,</span> <span class="n">metavar</span><span class="o">=</span><span class="s2">"solver-name"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">,</span> <span class="n">nargs</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+                   <span class="n">help</span><span class="o">=</span><span class="s2">"name of the solver to use"</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="n">valid_solvers</span><span class="p">)</span>
+    <span class="n">p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"problem"</span><span class="p">,</span> <span class="n">metavar</span><span class="o">=</span><span class="s2">"problem-name"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">,</span> <span class="n">nargs</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+                   <span class="n">help</span><span class="o">=</span><span class="s2">"name of the problem to run"</span><span class="p">)</span>
+    <span class="n">p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"param"</span><span class="p">,</span> <span class="n">metavar</span><span class="o">=</span><span class="s2">"inputs-file"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">,</span> <span class="n">nargs</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+                   <span class="n">help</span><span class="o">=</span><span class="s2">"name of the inputs file"</span><span class="p">)</span>
 
-    <span class="n">p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;other&quot;</span><span class="p">,</span> <span class="n">metavar</span><span class="o">=</span><span class="s2">&quot;runtime-parameters&quot;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">,</span> <span class="n">nargs</span><span class="o">=</span><span class="s2">&quot;*&quot;</span><span class="p">,</span>
-                   <span class="n">help</span><span class="o">=</span><span class="s2">&quot;additional runtime parameters that override the inputs file &quot;</span>
-                   <span class="s2">&quot;in the format section.option=value&quot;</span><span class="p">)</span>
+    <span class="n">p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"other"</span><span class="p">,</span> <span class="n">metavar</span><span class="o">=</span><span class="s2">"runtime-parameters"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">,</span> <span class="n">nargs</span><span class="o">=</span><span class="s2">"*"</span><span class="p">,</span>
+                   <span class="n">help</span><span class="o">=</span><span class="s2">"additional runtime parameters that override the inputs file "</span>
+                   <span class="s2">"in the format section.option=value"</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">p</span><span class="o">.</span><span class="n">parse_args</span><span class="p">()</span></div>
 
@@ -929,7 +929,7 @@
 
     <span class="n">other</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="k">for</span> <span class="n">param_string</span> <span class="ow">in</span> <span class="n">args</span><span class="o">.</span><span class="n">other</span><span class="p">:</span>
-        <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="o">=</span> <span class="n">param_string</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;=&quot;</span><span class="p">)</span>
+        <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="o">=</span> <span class="n">param_string</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"="</span><span class="p">)</span>
         <span class="n">other</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">_get_val</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
 
     <span class="nb">print</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
@@ -940,7 +940,7 @@
 
 
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">main</span><span class="p">()</span>
 </pre></div>
 

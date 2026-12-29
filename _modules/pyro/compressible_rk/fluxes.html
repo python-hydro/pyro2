@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>pyro.compressible_rk.fluxes &#8212; pyro 4.5.0.post18+gadaf5c59b documentation</title>
+    <title>pyro.compressible_rk.fluxes &#8212; pyro 4.5.1.post1+g478aebfc6 documentation</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../../_static/documentation_options.js?v=f4f09803"></script>
+    <script src="../../../_static/documentation_options.js?v=a6ae5bfe"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -440,7 +440,7 @@
                 <article class="bd-article">
                   
   <h1>Source code for pyro.compressible_rk.fluxes</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""</span>
 <span class="sd">This is a 2nd-order PLM method for a method-of-lines integration</span>
 <span class="sd">(i.e., no characteristic tracing).</span>
 
@@ -459,7 +459,7 @@
 <span class="sd">   U          = U   + 0.5 dx  --</span>
 <span class="sd">    i+1/2,j,L    i,j          dx</span>
 
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">pyro.compressible</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">comp</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pyro.compressible.unsplit_fluxes</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">flx</span>
@@ -470,7 +470,7 @@
 <div class="viewcode-block" id="fluxes">
 <a class="viewcode-back" href="../../../pyro.compressible_rk.html#pyro.compressible_rk.fluxes.fluxes">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">fluxes</span><span class="p">(</span><span class="n">my_data</span><span class="p">,</span> <span class="n">rp</span><span class="p">,</span> <span class="n">ivars</span><span class="p">,</span> <span class="n">solid</span><span class="p">,</span> <span class="n">tc</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    unsplitFluxes returns the fluxes through the x and y interfaces by</span>
 <span class="sd">    doing an unsplit reconstruction of the interface values and then</span>
 <span class="sd">    solving the Riemann problem through all the interfaces at once</span>
@@ -495,14 +495,14 @@
 <span class="sd">    out : ndarray, ndarray</span>
 <span class="sd">        The fluxes on the x- and y-interfaces</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
-    <span class="n">tm_flux</span> <span class="o">=</span> <span class="n">tc</span><span class="o">.</span><span class="n">timer</span><span class="p">(</span><span class="s2">&quot;unsplitFluxes&quot;</span><span class="p">)</span>
+    <span class="n">tm_flux</span> <span class="o">=</span> <span class="n">tc</span><span class="o">.</span><span class="n">timer</span><span class="p">(</span><span class="s2">"unsplitFluxes"</span><span class="p">)</span>
     <span class="n">tm_flux</span><span class="o">.</span><span class="n">begin</span><span class="p">()</span>
 
     <span class="n">myg</span> <span class="o">=</span> <span class="n">my_data</span><span class="o">.</span><span class="n">grid</span>
 
-    <span class="n">gamma</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;eos.gamma&quot;</span><span class="p">)</span>
+    <span class="n">gamma</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"eos.gamma"</span><span class="p">)</span>
 
     <span class="c1"># =========================================================================</span>
     <span class="c1"># compute the primitive variables</span>
@@ -516,7 +516,7 @@
     <span class="c1"># =========================================================================</span>
 
     <span class="c1"># there is a single flattening coefficient (xi) for all directions</span>
-    <span class="n">use_flattening</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;compressible.use_flattening&quot;</span><span class="p">)</span>
+    <span class="n">use_flattening</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"compressible.use_flattening"</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">use_flattening</span><span class="p">:</span>
         <span class="n">xi_x</span> <span class="o">=</span> <span class="n">reconstruction</span><span class="o">.</span><span class="n">flatten</span><span class="p">(</span><span class="n">myg</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">ivars</span><span class="p">,</span> <span class="n">rp</span><span class="p">)</span>
@@ -527,10 +527,10 @@
         <span class="n">xi</span> <span class="o">=</span> <span class="mf">1.0</span>
 
     <span class="c1"># monotonized central differences in x-direction</span>
-    <span class="n">tm_limit</span> <span class="o">=</span> <span class="n">tc</span><span class="o">.</span><span class="n">timer</span><span class="p">(</span><span class="s2">&quot;limiting&quot;</span><span class="p">)</span>
+    <span class="n">tm_limit</span> <span class="o">=</span> <span class="n">tc</span><span class="o">.</span><span class="n">timer</span><span class="p">(</span><span class="s2">"limiting"</span><span class="p">)</span>
     <span class="n">tm_limit</span><span class="o">.</span><span class="n">begin</span><span class="p">()</span>
 
-    <span class="n">limiter</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;compressible.limiter&quot;</span><span class="p">)</span>
+    <span class="n">limiter</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"compressible.limiter"</span><span class="p">)</span>
 
     <span class="n">ldx</span> <span class="o">=</span> <span class="n">myg</span><span class="o">.</span><span class="n">scratch_array</span><span class="p">(</span><span class="n">nvar</span><span class="o">=</span><span class="n">ivars</span><span class="o">.</span><span class="n">nvar</span><span class="p">)</span>
     <span class="n">ldy</span> <span class="o">=</span> <span class="n">myg</span><span class="o">.</span><span class="n">scratch_array</span><span class="p">(</span><span class="n">nvar</span><span class="o">=</span><span class="n">ivars</span><span class="o">.</span><span class="n">nvar</span><span class="p">)</span>
@@ -544,8 +544,8 @@
     <span class="c1"># if we are doing a well-balanced scheme, then redo the pressure</span>
     <span class="c1"># note: we only have gravity in the y direction, so we will only</span>
     <span class="c1"># modify the y pressure slope</span>
-    <span class="n">well_balanced</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;compressible.well_balanced&quot;</span><span class="p">)</span>
-    <span class="n">grav</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;compressible.grav&quot;</span><span class="p">)</span>
+    <span class="n">well_balanced</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"compressible.well_balanced"</span><span class="p">)</span>
+    <span class="n">grav</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"compressible.grav"</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">well_balanced</span><span class="p">:</span>
         <span class="n">ldy</span><span class="p">[:,</span> <span class="p">:,</span> <span class="n">ivars</span><span class="o">.</span><span class="n">ip</span><span class="p">]</span> <span class="o">=</span> <span class="n">reconstruction</span><span class="o">.</span><span class="n">well_balance</span><span class="p">(</span>
@@ -556,7 +556,7 @@
     <span class="c1"># =========================================================================</span>
 
     <span class="c1"># left and right primitive variable states</span>
-    <span class="n">tm_states</span> <span class="o">=</span> <span class="n">tc</span><span class="o">.</span><span class="n">timer</span><span class="p">(</span><span class="s2">&quot;interfaceStates&quot;</span><span class="p">)</span>
+    <span class="n">tm_states</span> <span class="o">=</span> <span class="n">tc</span><span class="o">.</span><span class="n">timer</span><span class="p">(</span><span class="s2">"interfaceStates"</span><span class="p">)</span>
     <span class="n">tm_states</span><span class="o">.</span><span class="n">begin</span><span class="p">()</span>
 
     <span class="n">V_l</span> <span class="o">=</span> <span class="n">myg</span><span class="o">.</span><span class="n">scratch_array</span><span class="p">(</span><span class="n">nvar</span><span class="o">=</span><span class="n">ivars</span><span class="o">.</span><span class="n">nvar</span><span class="p">)</span>
@@ -582,7 +582,7 @@
     <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">ivars</span><span class="o">.</span><span class="n">nvar</span><span class="p">):</span>
         <span class="k">if</span> <span class="n">well_balanced</span> <span class="ow">and</span> <span class="n">n</span> <span class="o">==</span> <span class="n">ivars</span><span class="o">.</span><span class="n">ip</span><span class="p">:</span>
             <span class="c1"># we want to do p0 + p1 on the interfaces.  We found the</span>
-            <span class="c1"># limited slope for p1 (it&#39;s average is 0).  So now we</span>
+            <span class="c1"># limited slope for p1 (it's average is 0).  So now we</span>
             <span class="c1"># need p0 on the interface too</span>
             <span class="n">V_l</span><span class="o">.</span><span class="n">jp</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="n">n</span><span class="p">,</span> <span class="n">buf</span><span class="o">=</span><span class="mi">2</span><span class="p">)[:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">q</span><span class="o">.</span><span class="n">v</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="n">ivars</span><span class="o">.</span><span class="n">ip</span><span class="p">,</span> <span class="n">buf</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span> <span class="o">+</span> \
                 <span class="mf">0.5</span> <span class="o">*</span> <span class="n">myg</span><span class="o">.</span><span class="n">dy</span> <span class="o">*</span> <span class="n">q</span><span class="o">.</span><span class="n">v</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="n">ivars</span><span class="o">.</span><span class="n">irho</span><span class="p">,</span> <span class="n">buf</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span> <span class="o">*</span> \

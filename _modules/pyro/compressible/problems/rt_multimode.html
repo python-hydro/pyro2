@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>pyro.compressible.problems.rt_multimode &#8212; pyro 4.5.0.post18+gadaf5c59b documentation</title>
+    <title>pyro.compressible.problems.rt_multimode &#8212; pyro 4.5.1.post1+g478aebfc6 documentation</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../../../_static/documentation_options.js?v=f4f09803"></script>
+    <script src="../../../../_static/documentation_options.js?v=a6ae5bfe"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -440,49 +440,49 @@
                 <article class="bd-article">
                   
   <h1>Source code for pyro.compressible.problems.rt_multimode</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;A multi-mode Rayleigh-Taylor instability.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""A multi-mode Rayleigh-Taylor instability."""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyro.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">msg</span>
 
-<span class="n">DEFAULT_INPUTS</span> <span class="o">=</span> <span class="s2">&quot;inputs.rt_multimode&quot;</span>
+<span class="n">DEFAULT_INPUTS</span> <span class="o">=</span> <span class="s2">"inputs.rt_multimode"</span>
 
-<span class="n">PROBLEM_PARAMS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;rt_multimode.dens1&quot;</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
-                  <span class="s2">&quot;rt_multimode.dens2&quot;</span><span class="p">:</span> <span class="mf">2.0</span><span class="p">,</span>
-                  <span class="s2">&quot;rt_multimode.amp&quot;</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
-                  <span class="s2">&quot;rt_multimode.sigma&quot;</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">,</span>
-                  <span class="s2">&quot;rt_multimode.nmodes&quot;</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span>
-                  <span class="s2">&quot;rt_multimode.p0&quot;</span><span class="p">:</span> <span class="mf">10.0</span><span class="p">}</span>
+<span class="n">PROBLEM_PARAMS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"rt_multimode.dens1"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
+                  <span class="s2">"rt_multimode.dens2"</span><span class="p">:</span> <span class="mf">2.0</span><span class="p">,</span>
+                  <span class="s2">"rt_multimode.amp"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
+                  <span class="s2">"rt_multimode.sigma"</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">,</span>
+                  <span class="s2">"rt_multimode.nmodes"</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span>
+                  <span class="s2">"rt_multimode.p0"</span><span class="p">:</span> <span class="mf">10.0</span><span class="p">}</span>
 
 
 <div class="viewcode-block" id="init_data">
 <a class="viewcode-back" href="../../../../pyro.compressible.problems.html#pyro.compressible.problems.rt_multimode.init_data">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">init_data</span><span class="p">(</span><span class="n">my_data</span><span class="p">,</span> <span class="n">rp</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot; initialize the rt problem &quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">""" initialize the rt problem """</span>
 
     <span class="c1"># see the random number generator</span>
     <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">)</span>
 
-    <span class="k">if</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;driver.verbose&quot;</span><span class="p">):</span>
-        <span class="n">msg</span><span class="o">.</span><span class="n">bold</span><span class="p">(</span><span class="s2">&quot;initializing the rt problem...&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"driver.verbose"</span><span class="p">):</span>
+        <span class="n">msg</span><span class="o">.</span><span class="n">bold</span><span class="p">(</span><span class="s2">"initializing the rt problem..."</span><span class="p">)</span>
 
     <span class="c1"># get the density, momenta, and energy as separate variables</span>
-    <span class="n">dens</span> <span class="o">=</span> <span class="n">my_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;density&quot;</span><span class="p">)</span>
-    <span class="n">xmom</span> <span class="o">=</span> <span class="n">my_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;x-momentum&quot;</span><span class="p">)</span>
-    <span class="n">ymom</span> <span class="o">=</span> <span class="n">my_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;y-momentum&quot;</span><span class="p">)</span>
-    <span class="n">ener</span> <span class="o">=</span> <span class="n">my_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;energy&quot;</span><span class="p">)</span>
+    <span class="n">dens</span> <span class="o">=</span> <span class="n">my_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"density"</span><span class="p">)</span>
+    <span class="n">xmom</span> <span class="o">=</span> <span class="n">my_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"x-momentum"</span><span class="p">)</span>
+    <span class="n">ymom</span> <span class="o">=</span> <span class="n">my_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"y-momentum"</span><span class="p">)</span>
+    <span class="n">ener</span> <span class="o">=</span> <span class="n">my_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"energy"</span><span class="p">)</span>
 
-    <span class="n">gamma</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;eos.gamma&quot;</span><span class="p">)</span>
+    <span class="n">gamma</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"eos.gamma"</span><span class="p">)</span>
 
-    <span class="n">grav</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;compressible.grav&quot;</span><span class="p">)</span>
+    <span class="n">grav</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"compressible.grav"</span><span class="p">)</span>
 
-    <span class="n">dens1</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;rt_multimode.dens1&quot;</span><span class="p">)</span>
-    <span class="n">dens2</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;rt_multimode.dens2&quot;</span><span class="p">)</span>
-    <span class="n">p0</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;rt_multimode.p0&quot;</span><span class="p">)</span>
-    <span class="n">amp</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;rt_multimode.amp&quot;</span><span class="p">)</span>
-    <span class="n">sigma</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;rt_multimode.sigma&quot;</span><span class="p">)</span>
-    <span class="n">nmodes</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;rt_multimode.nmodes&quot;</span><span class="p">)</span>
+    <span class="n">dens1</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"rt_multimode.dens1"</span><span class="p">)</span>
+    <span class="n">dens2</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"rt_multimode.dens2"</span><span class="p">)</span>
+    <span class="n">p0</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"rt_multimode.p0"</span><span class="p">)</span>
+    <span class="n">amp</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"rt_multimode.amp"</span><span class="p">)</span>
+    <span class="n">sigma</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"rt_multimode.sigma"</span><span class="p">)</span>
+    <span class="n">nmodes</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"rt_multimode.nmodes"</span><span class="p">)</span>
 
     <span class="c1"># initialize the components, remember, that ener here is</span>
     <span class="c1"># rho*eint + 0.5*rho*v**2, where eint is the specific</span>
@@ -529,7 +529,7 @@
 <div class="viewcode-block" id="finalize">
 <a class="viewcode-back" href="../../../../pyro.compressible.problems.html#pyro.compressible.problems.rt_multimode.finalize">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">finalize</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot; print out any information to the user at the end of the run &quot;&quot;&quot;</span></div>
+<span class="w">    </span><span class="sd">""" print out any information to the user at the end of the run """</span></div>
 
 </pre></div>
 

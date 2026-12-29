@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>pyro.compressible_fv4.problems.kh &#8212; pyro 4.5.0.post18+gadaf5c59b documentation</title>
+    <title>pyro.compressible_fv4.problems.kh &#8212; pyro 4.5.1.post1+g478aebfc6 documentation</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../../../_static/documentation_options.js?v=f4f09803"></script>
+    <script src="../../../../_static/documentation_options.js?v=a6ae5bfe"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -440,36 +440,36 @@
                 <article class="bd-article">
                   
   <h1>Source code for pyro.compressible_fv4.problems.kh</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;A Kelvin-Helmholtz shear problem.  There are 2 shear layers, with the and an optional</span>
+<span></span><span class="sd">"""A Kelvin-Helmholtz shear problem.  There are 2 shear layers, with the and an optional</span>
 <span class="sd">vertical bulk velocity.  This can be used to test the numerical dissipation in the solver.</span>
-<span class="sd">This setup is based on McNally et al. 2012.&quot;&quot;&quot;</span>
+<span class="sd">This setup is based on McNally et al. 2012."""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyro.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">msg</span>
 
-<span class="n">DEFAULT_INPUTS</span> <span class="o">=</span> <span class="s2">&quot;inputs.kh&quot;</span>
+<span class="n">DEFAULT_INPUTS</span> <span class="o">=</span> <span class="s2">"inputs.kh"</span>
 
-<span class="n">PROBLEM_PARAMS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;kh.rho_1&quot;</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
-                  <span class="s2">&quot;kh.u_1&quot;</span><span class="p">:</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">,</span>
-                  <span class="s2">&quot;kh.rho_2&quot;</span><span class="p">:</span> <span class="mf">2.0</span><span class="p">,</span>
-                  <span class="s2">&quot;kh.u_2&quot;</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
-                  <span class="s2">&quot;kh.bulk_velocity&quot;</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">}</span>
+<span class="n">PROBLEM_PARAMS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"kh.rho_1"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
+                  <span class="s2">"kh.u_1"</span><span class="p">:</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">,</span>
+                  <span class="s2">"kh.rho_2"</span><span class="p">:</span> <span class="mf">2.0</span><span class="p">,</span>
+                  <span class="s2">"kh.u_2"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
+                  <span class="s2">"kh.bulk_velocity"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">}</span>
 
 
 <div class="viewcode-block" id="init_data">
 <a class="viewcode-back" href="../../../../pyro.compressible_fv4.problems.html#pyro.compressible_fv4.problems.kh.init_data">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">init_data</span><span class="p">(</span><span class="n">my_data</span><span class="p">,</span> <span class="n">rp</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot; initialize the Kelvin-Helmholtz problem &quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">""" initialize the Kelvin-Helmholtz problem """</span>
 
-    <span class="k">if</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;driver.verbose&quot;</span><span class="p">):</span>
-        <span class="n">msg</span><span class="o">.</span><span class="n">bold</span><span class="p">(</span><span class="s2">&quot;initializing the Kelvin-Helmholtz problem...&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"driver.verbose"</span><span class="p">):</span>
+        <span class="n">msg</span><span class="o">.</span><span class="n">bold</span><span class="p">(</span><span class="s2">"initializing the Kelvin-Helmholtz problem..."</span><span class="p">)</span>
 
     <span class="c1"># get the density, momenta, and energy as separate variables</span>
-    <span class="n">dens</span> <span class="o">=</span> <span class="n">my_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;density&quot;</span><span class="p">)</span>
-    <span class="n">xmom</span> <span class="o">=</span> <span class="n">my_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;x-momentum&quot;</span><span class="p">)</span>
-    <span class="n">ymom</span> <span class="o">=</span> <span class="n">my_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;y-momentum&quot;</span><span class="p">)</span>
-    <span class="n">ener</span> <span class="o">=</span> <span class="n">my_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;energy&quot;</span><span class="p">)</span>
+    <span class="n">dens</span> <span class="o">=</span> <span class="n">my_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"density"</span><span class="p">)</span>
+    <span class="n">xmom</span> <span class="o">=</span> <span class="n">my_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"x-momentum"</span><span class="p">)</span>
+    <span class="n">ymom</span> <span class="o">=</span> <span class="n">my_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"y-momentum"</span><span class="p">)</span>
+    <span class="n">ener</span> <span class="o">=</span> <span class="n">my_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"energy"</span><span class="p">)</span>
 
     <span class="c1"># initialize the components, remember, that ener here is rho*eint</span>
     <span class="c1"># + 0.5*rho*v**2, where eint is the specific internal energy</span>
@@ -478,13 +478,13 @@
     <span class="n">xmom</span><span class="p">[:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="mf">0.0</span>
     <span class="n">ymom</span><span class="p">[:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="mf">0.0</span>
 
-    <span class="n">rho_1</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;kh.rho_1&quot;</span><span class="p">)</span>
-    <span class="n">u_1</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;kh.u_1&quot;</span><span class="p">)</span>
-    <span class="n">rho_2</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;kh.rho_2&quot;</span><span class="p">)</span>
-    <span class="n">u_2</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;kh.u_2&quot;</span><span class="p">)</span>
-    <span class="n">bulk_velocity</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;kh.bulk_velocity&quot;</span><span class="p">)</span>
+    <span class="n">rho_1</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"kh.rho_1"</span><span class="p">)</span>
+    <span class="n">u_1</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"kh.u_1"</span><span class="p">)</span>
+    <span class="n">rho_2</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"kh.rho_2"</span><span class="p">)</span>
+    <span class="n">u_2</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"kh.u_2"</span><span class="p">)</span>
+    <span class="n">bulk_velocity</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"kh.bulk_velocity"</span><span class="p">)</span>
 
-    <span class="n">gamma</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;eos.gamma&quot;</span><span class="p">)</span>
+    <span class="n">gamma</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"eos.gamma"</span><span class="p">)</span>
 
     <span class="n">myg</span> <span class="o">=</span> <span class="n">my_data</span><span class="o">.</span><span class="n">grid</span>
 
@@ -527,7 +527,7 @@
 <div class="viewcode-block" id="finalize">
 <a class="viewcode-back" href="../../../../pyro.compressible_fv4.problems.html#pyro.compressible_fv4.problems.kh.finalize">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">finalize</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot; print out any information to the user at the end of the run &quot;&quot;&quot;</span></div>
+<span class="w">    </span><span class="sd">""" print out any information to the user at the end of the run """</span></div>
 
 </pre></div>
 

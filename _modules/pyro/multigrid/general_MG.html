@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>pyro.multigrid.general_MG &#8212; pyro 4.5.0.post18+gadaf5c59b documentation</title>
+    <title>pyro.multigrid.general_MG &#8212; pyro 4.5.1.post1+g478aebfc6 documentation</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../../_static/documentation_options.js?v=f4f09803"></script>
+    <script src="../../../_static/documentation_options.js?v=a6ae5bfe"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -440,7 +440,7 @@
                 <article class="bd-article">
                   
   <h1>Source code for pyro.multigrid.general_MG</h1><div class="highlight"><pre>
-<span></span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;</span>
+<span></span><span class="sa">r</span><span class="sd">"""</span>
 <span class="sd">This multigrid solver is build from multigrid/MG.py</span>
 <span class="sd">and implements a more general solver for an equation of the form</span>
 
@@ -454,7 +454,7 @@
 <span class="sd">x- and y-components.</span>
 
 <span class="sd">A cell-centered discretization for phi is used throughout.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
@@ -469,7 +469,7 @@
 <div class="viewcode-block" id="GeneralMG2d">
 <a class="viewcode-back" href="../../../pyro.multigrid.html#pyro.multigrid.general_MG.GeneralMG2d">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">GeneralMG2d</span><span class="p">(</span><span class="n">MG</span><span class="o">.</span><span class="n">CellCenterMG2d</span><span class="p">):</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""</span>
 <span class="sd">    this is a multigrid solver that supports our general elliptic</span>
 <span class="sd">    equation.</span>
 
@@ -482,22 +482,22 @@
 
 <span class="sd">    we need a ``new compute_residual()`` and ``smooth()`` function, that</span>
 <span class="sd">    understands these coeffs.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nx</span><span class="p">,</span> <span class="n">ny</span><span class="p">,</span> <span class="n">xmin</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">xmax</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">ymin</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">ymax</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
-                 <span class="n">xl_BC_type</span><span class="o">=</span><span class="s2">&quot;dirichlet&quot;</span><span class="p">,</span> <span class="n">xr_BC_type</span><span class="o">=</span><span class="s2">&quot;dirichlet&quot;</span><span class="p">,</span>
-                 <span class="n">yl_BC_type</span><span class="o">=</span><span class="s2">&quot;dirichlet&quot;</span><span class="p">,</span> <span class="n">yr_BC_type</span><span class="o">=</span><span class="s2">&quot;dirichlet&quot;</span><span class="p">,</span>
+                 <span class="n">xl_BC_type</span><span class="o">=</span><span class="s2">"dirichlet"</span><span class="p">,</span> <span class="n">xr_BC_type</span><span class="o">=</span><span class="s2">"dirichlet"</span><span class="p">,</span>
+                 <span class="n">yl_BC_type</span><span class="o">=</span><span class="s2">"dirichlet"</span><span class="p">,</span> <span class="n">yr_BC_type</span><span class="o">=</span><span class="s2">"dirichlet"</span><span class="p">,</span>
                  <span class="n">xl_BC</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">xr_BC</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
                  <span class="n">yl_BC</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">yr_BC</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
                  <span class="n">nsmooth</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">nsmooth_bottom</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>
                  <span class="n">verbose</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
                  <span class="n">coeffs</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-                 <span class="n">true_function</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">vis</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vis_title</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+                 <span class="n">true_function</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">vis</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vis_title</span><span class="o">=</span><span class="s2">""</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        here, coeffs is a CCData2d object</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
-        <span class="c1"># we&#39;ll keep a list of the beta coefficients averaged to the</span>
+        <span class="c1"># we'll keep a list of the beta coefficients averaged to the</span>
         <span class="c1"># interfaces on each level -- note: these will already be</span>
         <span class="c1"># scaled by 1/dx**2</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">beta_edge</span> <span class="o">=</span> <span class="p">[]</span>
@@ -512,9 +512,9 @@
                                    <span class="n">alpha</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">beta</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
                                    <span class="n">nsmooth</span><span class="o">=</span><span class="n">nsmooth</span><span class="p">,</span> <span class="n">nsmooth_bottom</span><span class="o">=</span><span class="n">nsmooth_bottom</span><span class="p">,</span>
                                    <span class="n">verbose</span><span class="o">=</span><span class="n">verbose</span><span class="p">,</span>
-                                   <span class="n">aux_field</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;alpha&quot;</span><span class="p">,</span> <span class="s2">&quot;beta&quot;</span><span class="p">,</span> <span class="s2">&quot;gamma_x&quot;</span><span class="p">,</span> <span class="s2">&quot;gamma_y&quot;</span><span class="p">],</span>
-                                   <span class="n">aux_bc</span><span class="o">=</span><span class="p">[</span><span class="n">coeffs</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">&quot;alpha&quot;</span><span class="p">],</span> <span class="n">coeffs</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">&quot;beta&quot;</span><span class="p">],</span>
-                                           <span class="n">coeffs</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">&quot;gamma_x&quot;</span><span class="p">],</span> <span class="n">coeffs</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">&quot;gamma_y&quot;</span><span class="p">]],</span>
+                                   <span class="n">aux_field</span><span class="o">=</span><span class="p">[</span><span class="s2">"alpha"</span><span class="p">,</span> <span class="s2">"beta"</span><span class="p">,</span> <span class="s2">"gamma_x"</span><span class="p">,</span> <span class="s2">"gamma_y"</span><span class="p">],</span>
+                                   <span class="n">aux_bc</span><span class="o">=</span><span class="p">[</span><span class="n">coeffs</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">"alpha"</span><span class="p">],</span> <span class="n">coeffs</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">"beta"</span><span class="p">],</span>
+                                           <span class="n">coeffs</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">"gamma_x"</span><span class="p">],</span> <span class="n">coeffs</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">"gamma_y"</span><span class="p">]],</span>
                                    <span class="n">true_function</span><span class="o">=</span><span class="n">true_function</span><span class="p">,</span> <span class="n">vis</span><span class="o">=</span><span class="n">vis</span><span class="p">,</span>
                                    <span class="n">vis_title</span><span class="o">=</span><span class="n">vis_title</span><span class="p">)</span>
 
@@ -522,7 +522,7 @@
         <span class="c1"># and restrict them down the hierarchy we only need to do this</span>
         <span class="c1"># once.  We need to hold the original coeffs in our grid so we</span>
         <span class="c1"># can do a ghost cell fill.</span>
-        <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;alpha&quot;</span><span class="p">,</span> <span class="s2">&quot;beta&quot;</span><span class="p">,</span> <span class="s2">&quot;gamma_x&quot;</span><span class="p">,</span> <span class="s2">&quot;gamma_y&quot;</span><span class="p">]:</span>
+        <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"alpha"</span><span class="p">,</span> <span class="s2">"beta"</span><span class="p">,</span> <span class="s2">"gamma_x"</span><span class="p">,</span> <span class="s2">"gamma_y"</span><span class="p">]:</span>
             <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">nlevels</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
             <span class="n">v</span><span class="o">.</span><span class="n">v</span><span class="p">()[:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">coeffs</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">v</span><span class="p">()</span>
 
@@ -540,7 +540,7 @@
                 <span class="n">n</span> <span class="o">-=</span> <span class="mi">1</span>
 
         <span class="c1"># put the beta coefficients on edges</span>
-        <span class="n">beta</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">nlevels</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;beta&quot;</span><span class="p">)</span>
+        <span class="n">beta</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">nlevels</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"beta"</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">beta_edge</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">ec</span><span class="o">.</span><span class="n">EdgeCoeffs</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">nlevels</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span> <span class="n">beta</span><span class="p">))</span>
 
         <span class="n">n</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">nlevels</span><span class="o">-</span><span class="mi">2</span>
@@ -551,7 +551,7 @@
 <div class="viewcode-block" id="GeneralMG2d.smooth">
 <a class="viewcode-back" href="../../../pyro.multigrid.html#pyro.multigrid.general_MG.GeneralMG2d.smooth">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">smooth</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">nsmooth</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Use red-black Gauss-Seidel iterations to smooth the solution</span>
 <span class="sd">        at a given level.  This is used at each stage of the V-cycle</span>
 <span class="sd">        (up and down) in the MG solution, but it can also be called</span>
@@ -565,20 +565,20 @@
 <span class="sd">        nsmooth : int</span>
 <span class="sd">            The number of r-b Gauss-Seidel smoothing iterations to perform</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;v&quot;</span><span class="p">)</span>
-        <span class="n">f</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;f&quot;</span><span class="p">)</span>
+<span class="sd">        """</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"v"</span><span class="p">)</span>
+        <span class="n">f</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"f"</span><span class="p">)</span>
 
         <span class="n">myg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span>
 
         <span class="n">dx</span> <span class="o">=</span> <span class="n">myg</span><span class="o">.</span><span class="n">dx</span>
         <span class="n">dy</span> <span class="o">=</span> <span class="n">myg</span><span class="o">.</span><span class="n">dy</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">&quot;v&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">"v"</span><span class="p">)</span>
 
-        <span class="n">alpha</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;alpha&quot;</span><span class="p">)</span>
-        <span class="n">gamma_x</span> <span class="o">=</span> <span class="mf">0.5</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;gamma_x&quot;</span><span class="p">)</span><span class="o">/</span><span class="n">dx</span>
-        <span class="n">gamma_y</span> <span class="o">=</span> <span class="mf">0.5</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;gamma_y&quot;</span><span class="p">)</span><span class="o">/</span><span class="n">dy</span>
+        <span class="n">alpha</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"alpha"</span><span class="p">)</span>
+        <span class="n">gamma_x</span> <span class="o">=</span> <span class="mf">0.5</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"gamma_x"</span><span class="p">)</span><span class="o">/</span><span class="n">dx</span>
+        <span class="n">gamma_y</span> <span class="o">=</span> <span class="mf">0.5</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"gamma_y"</span><span class="p">)</span><span class="o">/</span><span class="n">dy</span>
 
         <span class="c1"># these are already scaled by 1/dx**2 in the EdgeCoeffs</span>
         <span class="c1"># construction</span>
@@ -624,7 +624,7 @@
                     <span class="p">(</span><span class="n">beta_y</span><span class="o">.</span><span class="n">ip_jp</span><span class="p">(</span><span class="n">ix</span><span class="p">,</span> <span class="n">iy</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span> <span class="o">-</span> <span class="n">gamma_y</span><span class="o">.</span><span class="n">ip_jp</span><span class="p">(</span><span class="n">ix</span><span class="p">,</span> <span class="n">iy</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span> <span class="o">*</span> <span class="n">v</span><span class="o">.</span><span class="n">ip_jp</span><span class="p">(</span><span class="n">ix</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="o">+</span><span class="n">iy</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span> <span class="o">/</span> <span class="n">denom</span>
 
                 <span class="k">if</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">):</span>
-                    <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">&quot;v&quot;</span><span class="p">)</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">"v"</span><span class="p">)</span>
 
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">vis</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
                 <span class="n">plt</span><span class="o">.</span><span class="n">clf</span><span class="p">()</span>
@@ -644,25 +644,25 @@
                 <span class="n">plt</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vis_title</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">18</span><span class="p">)</span>
 
                 <span class="n">plt</span><span class="o">.</span><span class="n">draw</span><span class="p">()</span>
-                <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">&quot;mg_</span><span class="si">%4.4d</span><span class="s2">.png&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">frame</span><span class="p">))</span>
+                <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"mg_</span><span class="si">%4.4d</span><span class="s2">.png"</span> <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">frame</span><span class="p">))</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">frame</span> <span class="o">+=</span> <span class="mi">1</span></div>
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_compute_residual</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">level</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot; compute the residual and store it in the r variable&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">""" compute the residual and store it in the r variable"""</span>
 
-        <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;v&quot;</span><span class="p">)</span>
-        <span class="n">f</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;f&quot;</span><span class="p">)</span>
-        <span class="n">r</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;r&quot;</span><span class="p">)</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"v"</span><span class="p">)</span>
+        <span class="n">f</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"f"</span><span class="p">)</span>
+        <span class="n">r</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"r"</span><span class="p">)</span>
 
         <span class="n">myg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span>
 
         <span class="n">dx</span> <span class="o">=</span> <span class="n">myg</span><span class="o">.</span><span class="n">dx</span>
         <span class="n">dy</span> <span class="o">=</span> <span class="n">myg</span><span class="o">.</span><span class="n">dy</span>
 
-        <span class="n">alpha</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;alpha&quot;</span><span class="p">)</span>
-        <span class="n">gamma_x</span> <span class="o">=</span> <span class="mf">0.5</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;gamma_x&quot;</span><span class="p">)</span><span class="o">/</span><span class="n">dx</span>
-        <span class="n">gamma_y</span> <span class="o">=</span> <span class="mf">0.5</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;gamma_y&quot;</span><span class="p">)</span><span class="o">/</span><span class="n">dy</span>
+        <span class="n">alpha</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"alpha"</span><span class="p">)</span>
+        <span class="n">gamma_x</span> <span class="o">=</span> <span class="mf">0.5</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"gamma_x"</span><span class="p">)</span><span class="o">/</span><span class="n">dx</span>
+        <span class="n">gamma_y</span> <span class="o">=</span> <span class="mf">0.5</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"gamma_y"</span><span class="p">)</span><span class="o">/</span><span class="n">dy</span>
 
         <span class="c1"># these already have a 1/dx**2 scaling in them</span>
         <span class="n">beta_x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">beta_edge</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">x</span>

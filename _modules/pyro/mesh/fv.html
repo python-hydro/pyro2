@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>pyro.mesh.fv &#8212; pyro 4.5.0.post18+gadaf5c59b documentation</title>
+    <title>pyro.mesh.fv &#8212; pyro 4.5.1.post1+g478aebfc6 documentation</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../../_static/documentation_options.js?v=f4f09803"></script>
+    <script src="../../../_static/documentation_options.js?v=a6ae5bfe"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -440,10 +440,10 @@
                 <article class="bd-article">
                   
   <h1>Source code for pyro.mesh.fv</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;This implements support for 4th-order accurate finite-volume data</span>
+<span></span><span class="sd">"""This implements support for 4th-order accurate finite-volume data</span>
 <span class="sd">by adding support for converting between cell averages and centers.</span>
 
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
@@ -453,16 +453,16 @@
 <div class="viewcode-block" id="FV2d">
 <a class="viewcode-back" href="../../../pyro.mesh.html#pyro.mesh.fv.FV2d">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">FV2d</span><span class="p">(</span><span class="n">CellCenterData2d</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;this is a finite-volume grid.  We expect the data to represent</span>
+<span class="w">    </span><span class="sd">"""this is a finite-volume grid.  We expect the data to represent</span>
 <span class="sd">    cell-averages, and do operations to 4th order.  This assumes dx =</span>
 <span class="sd">    dy</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
 <div class="viewcode-block" id="FV2d.to_centers">
 <a class="viewcode-back" href="../../../pyro.mesh.html#pyro.mesh.fv.FV2d.to_centers">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">to_centers</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">is_positive</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot; convert variable name from an average to cell-centers &quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">""" convert variable name from an average to cell-centers """</span>
 
         <span class="n">a</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
         <span class="n">c</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">scratch_array</span><span class="p">()</span>
@@ -479,10 +479,10 @@
 <div class="viewcode-block" id="FV2d.from_centers">
 <a class="viewcode-back" href="../../../pyro.mesh.html#pyro.mesh.fv.FV2d.from_centers">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">from_centers</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;treat the stored data as if it lives at cell-centers and convert</span>
+<span class="w">        </span><span class="sd">"""treat the stored data as if it lives at cell-centers and convert</span>
 <span class="sd">        it to an average</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
         <span class="n">a</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
         <span class="n">a</span><span class="o">.</span><span class="n">v</span><span class="p">()[:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">v</span><span class="p">()</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">dx</span><span class="o">**</span><span class="mi">2</span><span class="o">*</span><span class="n">a</span><span class="o">.</span><span class="n">lap</span><span class="p">()</span><span class="o">/</span><span class="mf">24.0</span></div>

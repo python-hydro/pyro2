@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>pyro.incompressible_viscous.simulation &#8212; pyro 4.5.0.post18+gadaf5c59b documentation</title>
+    <title>pyro.incompressible_viscous.simulation &#8212; pyro 4.5.1.post1+g478aebfc6 documentation</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../../_static/documentation_options.js?v=f4f09803"></script>
+    <script src="../../../_static/documentation_options.js?v=a6ae5bfe"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -453,45 +453,45 @@
 <div class="viewcode-block" id="Simulation.initialize">
 <a class="viewcode-back" href="../../../pyro.incompressible_viscous.html#pyro.incompressible_viscous.simulation.Simulation.initialize">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">initialize</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>  <span class="c1"># pylint: disable=arguments-differ</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Initialization of the data is the same as the incompressible</span>
 <span class="sd">        solver, but we define user BC, and provide the viscosity</span>
 <span class="sd">        as an auxiliary variable.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">nu</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;incompressible_viscous.viscosity&quot;</span><span class="p">)</span>
+<span class="sd">        """</span>
+        <span class="n">nu</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"incompressible_viscous.viscosity"</span><span class="p">)</span>
 
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span><span class="n">other_bc</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-                           <span class="n">aux_vars</span><span class="o">=</span><span class="p">((</span><span class="s2">&quot;viscosity&quot;</span><span class="p">,</span> <span class="n">nu</span><span class="p">),))</span></div>
+                           <span class="n">aux_vars</span><span class="o">=</span><span class="p">((</span><span class="s2">"viscosity"</span><span class="p">,</span> <span class="n">nu</span><span class="p">),))</span></div>
 
 
 <div class="viewcode-block" id="Simulation.define_other_bc">
 <a class="viewcode-back" href="../../../pyro.incompressible_viscous.html#pyro.incompressible_viscous.simulation.Simulation.define_other_bc">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">define_other_bc</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="n">bnd</span><span class="o">.</span><span class="n">define_bc</span><span class="p">(</span><span class="s2">&quot;moving_lid&quot;</span><span class="p">,</span> <span class="n">BC</span><span class="o">.</span><span class="n">user</span><span class="p">,</span> <span class="n">is_solid</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></div>
+        <span class="n">bnd</span><span class="o">.</span><span class="n">define_bc</span><span class="p">(</span><span class="s2">"moving_lid"</span><span class="p">,</span> <span class="n">BC</span><span class="o">.</span><span class="n">user</span><span class="p">,</span> <span class="n">is_solid</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Simulation.evolve">
 <a class="viewcode-back" href="../../../pyro.incompressible_viscous.html#pyro.incompressible_viscous.simulation.Simulation.evolve">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">evolve</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>  <span class="c1"># pylint: disable=arguments-differ</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Solve is all the same steps as the incompressible solver, but</span>
 <span class="sd">        including a source term for the viscosity in the interface</span>
 <span class="sd">        prediction, and changing the velocity update method to a double</span>
 <span class="sd">        parabolic solve.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">evolve</span><span class="p">(</span><span class="n">other_update_velocity</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">other_source_term</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Simulation.other_source_term">
 <a class="viewcode-back" href="../../../pyro.incompressible_viscous.html#pyro.incompressible_viscous.simulation.Simulation.other_source_term">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">other_source_term</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        This is the viscous term nu L U</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">u</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;x-velocity&quot;</span><span class="p">)</span>
-        <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;y-velocity&quot;</span><span class="p">)</span>
+<span class="sd">        """</span>
+        <span class="n">u</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"x-velocity"</span><span class="p">)</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"y-velocity"</span><span class="p">)</span>
         <span class="n">myg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">grid</span>
-        <span class="n">nu</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;incompressible_viscous.viscosity&quot;</span><span class="p">)</span>
+        <span class="n">nu</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"incompressible_viscous.viscosity"</span><span class="p">)</span>
 
         <span class="n">source_x</span> <span class="o">=</span> <span class="n">myg</span><span class="o">.</span><span class="n">scratch_array</span><span class="p">()</span>
         <span class="n">source_x</span><span class="o">.</span><span class="n">v</span><span class="p">()[:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">nu</span> <span class="o">*</span> <span class="p">((</span><span class="n">u</span><span class="o">.</span><span class="n">ip</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="n">u</span><span class="o">.</span><span class="n">ip</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="mf">2.0</span><span class="o">*</span><span class="n">u</span><span class="o">.</span><span class="n">v</span><span class="p">())</span><span class="o">/</span><span class="n">myg</span><span class="o">.</span><span class="n">dx</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span>
@@ -507,21 +507,21 @@
 <div class="viewcode-block" id="Simulation.do_other_update_velocity">
 <a class="viewcode-back" href="../../../pyro.incompressible_viscous.html#pyro.incompressible_viscous.simulation.Simulation.do_other_update_velocity">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">do_other_update_velocity</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">U_MAC</span><span class="p">,</span> <span class="n">U_INT</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Solve for U in a (decoupled) parabolic solve including viscosity term</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  doing parabolic solve for u, v&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"  doing parabolic solve for u, v"</span><span class="p">)</span>
 
         <span class="c1"># Get variables</span>
-        <span class="n">u</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;x-velocity&quot;</span><span class="p">)</span>
-        <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;y-velocity&quot;</span><span class="p">)</span>
-        <span class="n">gradp_x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;gradp_x&quot;</span><span class="p">)</span>
-        <span class="n">gradp_y</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;gradp_y&quot;</span><span class="p">)</span>
+        <span class="n">u</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"x-velocity"</span><span class="p">)</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"y-velocity"</span><span class="p">)</span>
+        <span class="n">gradp_x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"gradp_x"</span><span class="p">)</span>
+        <span class="n">gradp_y</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"gradp_y"</span><span class="p">)</span>
         <span class="n">myg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">grid</span>
-        <span class="n">nu</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;incompressible_viscous.viscosity&quot;</span><span class="p">)</span>
-        <span class="n">proj_type</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;incompressible.proj_type&quot;</span><span class="p">)</span>
+        <span class="n">nu</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"incompressible_viscous.viscosity"</span><span class="p">)</span>
+        <span class="n">proj_type</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"incompressible.proj_type"</span><span class="p">)</span>
 
         <span class="c1"># Get MAC and interface velocities from function args</span>
         <span class="n">u_MAC</span><span class="p">,</span> <span class="n">v_MAC</span> <span class="o">=</span> <span class="n">U_MAC</span>
@@ -561,10 +561,10 @@
         <span class="n">mg</span> <span class="o">=</span> <span class="n">MG</span><span class="o">.</span><span class="n">CellCenterMG2d</span><span class="p">(</span><span class="n">myg</span><span class="o">.</span><span class="n">nx</span><span class="p">,</span> <span class="n">myg</span><span class="o">.</span><span class="n">ny</span><span class="p">,</span>
                         <span class="n">xmin</span><span class="o">=</span><span class="n">myg</span><span class="o">.</span><span class="n">xmin</span><span class="p">,</span> <span class="n">xmax</span><span class="o">=</span><span class="n">myg</span><span class="o">.</span><span class="n">xmax</span><span class="p">,</span>
                         <span class="n">ymin</span><span class="o">=</span><span class="n">myg</span><span class="o">.</span><span class="n">ymin</span><span class="p">,</span> <span class="n">ymax</span><span class="o">=</span><span class="n">myg</span><span class="o">.</span><span class="n">ymax</span><span class="p">,</span>
-                        <span class="n">xl_BC_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">&quot;x-velocity&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">xlb</span><span class="p">,</span>
-                        <span class="n">xr_BC_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">&quot;x-velocity&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">xrb</span><span class="p">,</span>
-                        <span class="n">yl_BC_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">&quot;x-velocity&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">ylb</span><span class="p">,</span>
-                        <span class="n">yr_BC_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">&quot;x-velocity&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">yrb</span><span class="p">,</span>
+                        <span class="n">xl_BC_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">"x-velocity"</span><span class="p">]</span><span class="o">.</span><span class="n">xlb</span><span class="p">,</span>
+                        <span class="n">xr_BC_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">"x-velocity"</span><span class="p">]</span><span class="o">.</span><span class="n">xrb</span><span class="p">,</span>
+                        <span class="n">yl_BC_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">"x-velocity"</span><span class="p">]</span><span class="o">.</span><span class="n">ylb</span><span class="p">,</span>
+                        <span class="n">yr_BC_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">"x-velocity"</span><span class="p">]</span><span class="o">.</span><span class="n">yrb</span><span class="p">,</span>
                         <span class="n">alpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">beta</span><span class="o">=</span><span class="mf">0.5</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">dt</span><span class="o">*</span><span class="n">nu</span><span class="p">,</span>
                         <span class="n">verbose</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 
@@ -601,10 +601,10 @@
         <span class="n">mg</span> <span class="o">=</span> <span class="n">MG</span><span class="o">.</span><span class="n">CellCenterMG2d</span><span class="p">(</span><span class="n">myg</span><span class="o">.</span><span class="n">nx</span><span class="p">,</span> <span class="n">myg</span><span class="o">.</span><span class="n">ny</span><span class="p">,</span>
                         <span class="n">xmin</span><span class="o">=</span><span class="n">myg</span><span class="o">.</span><span class="n">xmin</span><span class="p">,</span> <span class="n">xmax</span><span class="o">=</span><span class="n">myg</span><span class="o">.</span><span class="n">xmax</span><span class="p">,</span>
                         <span class="n">ymin</span><span class="o">=</span><span class="n">myg</span><span class="o">.</span><span class="n">ymin</span><span class="p">,</span> <span class="n">ymax</span><span class="o">=</span><span class="n">myg</span><span class="o">.</span><span class="n">ymax</span><span class="p">,</span>
-                        <span class="n">xl_BC_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">&quot;y-velocity&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">xlb</span><span class="p">,</span>
-                        <span class="n">xr_BC_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">&quot;y-velocity&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">xrb</span><span class="p">,</span>
-                        <span class="n">yl_BC_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">&quot;y-velocity&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">ylb</span><span class="p">,</span>
-                        <span class="n">yr_BC_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">&quot;y-velocity&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">yrb</span><span class="p">,</span>
+                        <span class="n">xl_BC_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">"y-velocity"</span><span class="p">]</span><span class="o">.</span><span class="n">xlb</span><span class="p">,</span>
+                        <span class="n">xr_BC_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">"y-velocity"</span><span class="p">]</span><span class="o">.</span><span class="n">xrb</span><span class="p">,</span>
+                        <span class="n">yl_BC_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">"y-velocity"</span><span class="p">]</span><span class="o">.</span><span class="n">ylb</span><span class="p">,</span>
+                        <span class="n">yr_BC_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">"y-velocity"</span><span class="p">]</span><span class="o">.</span><span class="n">yrb</span><span class="p">,</span>
                         <span class="n">alpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">beta</span><span class="o">=</span><span class="mf">0.5</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">dt</span><span class="o">*</span><span class="n">nu</span><span class="p">,</span>
                         <span class="n">verbose</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 
@@ -640,15 +640,15 @@
 <div class="viewcode-block" id="Simulation.write_extras">
 <a class="viewcode-back" href="../../../pyro.incompressible_viscous.html#pyro.incompressible_viscous.simulation.Simulation.write_extras">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">write_extras</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">f</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Output simulation-specific data to the h5py file f</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="c1"># make note of the custom BC</span>
-        <span class="n">gb</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">create_group</span><span class="p">(</span><span class="s2">&quot;BC&quot;</span><span class="p">)</span>
+        <span class="n">gb</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">create_group</span><span class="p">(</span><span class="s2">"BC"</span><span class="p">)</span>
 
-        <span class="c1"># the value here is the value of &quot;is_solid&quot;</span>
-        <span class="n">gb</span><span class="o">.</span><span class="n">create_dataset</span><span class="p">(</span><span class="s2">&quot;moving_lid&quot;</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></div>
+        <span class="c1"># the value here is the value of "is_solid"</span>
+        <span class="n">gb</span><span class="o">.</span><span class="n">create_dataset</span><span class="p">(</span><span class="s2">"moving_lid"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></div>
 </div>
 
 </pre></div>

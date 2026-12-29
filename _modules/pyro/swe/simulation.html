@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>pyro.swe.simulation &#8212; pyro 4.5.0.post18+gadaf5c59b documentation</title>
+    <title>pyro.swe.simulation &#8212; pyro 4.5.1.post1+g478aebfc6 documentation</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../../_static/documentation_options.js?v=f4f09803"></script>
+    <script src="../../../_static/documentation_options.js?v=a6ae5bfe"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -454,18 +454,18 @@
 <div class="viewcode-block" id="Variables">
 <a class="viewcode-back" href="../../../pyro.swe.html#pyro.swe.simulation.Variables">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Variables</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    a container class for easy access to the different swe</span>
 <span class="sd">    variables by an integer key</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">myd</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">nvar</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">myd</span><span class="o">.</span><span class="n">names</span><span class="p">)</span>
 
         <span class="c1"># conserved variables -- we set these when we initialize for</span>
         <span class="c1"># they match the CellCenterData2d object</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">ih</span> <span class="o">=</span> <span class="n">myd</span><span class="o">.</span><span class="n">names</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">&quot;height&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">ixmom</span> <span class="o">=</span> <span class="n">myd</span><span class="o">.</span><span class="n">names</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">&quot;x-momentum&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">iymom</span> <span class="o">=</span> <span class="n">myd</span><span class="o">.</span><span class="n">names</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">&quot;y-momentum&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ih</span> <span class="o">=</span> <span class="n">myd</span><span class="o">.</span><span class="n">names</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">"height"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ixmom</span> <span class="o">=</span> <span class="n">myd</span><span class="o">.</span><span class="n">names</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">"x-momentum"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">iymom</span> <span class="o">=</span> <span class="n">myd</span><span class="o">.</span><span class="n">names</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">"y-momentum"</span><span class="p">)</span>
 
         <span class="c1"># if there are any additional variables, we treat them as</span>
         <span class="c1"># passively advected scalars</span>
@@ -492,11 +492,11 @@
 <div class="viewcode-block" id="cons_to_prim">
 <a class="viewcode-back" href="../../../pyro.swe.html#pyro.swe.simulation.cons_to_prim">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">cons_to_prim</span><span class="p">(</span><span class="n">U</span><span class="p">,</span> <span class="n">ivars</span><span class="p">,</span> <span class="n">myg</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Convert an input vector of conserved variables</span>
 <span class="sd">    :math:`U = (h, hu, hv, {hX})`</span>
 <span class="sd">    to primitive variables :math:`q = (h, u, v, {X})`.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">q</span> <span class="o">=</span> <span class="n">myg</span><span class="o">.</span><span class="n">scratch_array</span><span class="p">(</span><span class="n">nvar</span><span class="o">=</span><span class="n">ivars</span><span class="o">.</span><span class="n">nq</span><span class="p">)</span>
 
@@ -516,10 +516,10 @@
 <div class="viewcode-block" id="prim_to_cons">
 <a class="viewcode-back" href="../../../pyro.swe.html#pyro.swe.simulation.prim_to_cons">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">prim_to_cons</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">ivars</span><span class="p">,</span> <span class="n">myg</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Convert an input vector of primitive variables :math:`q = (h, u, v, {X})`</span>
 <span class="sd">    to conserved variables :math:`U = (h, hu, hv, {hX})`</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">U</span> <span class="o">=</span> <span class="n">myg</span><span class="o">.</span><span class="n">scratch_array</span><span class="p">(</span><span class="n">nvar</span><span class="o">=</span><span class="n">ivars</span><span class="o">.</span><span class="n">nvar</span><span class="p">)</span>
 
@@ -539,32 +539,32 @@
 <div class="viewcode-block" id="Simulation">
 <a class="viewcode-back" href="../../../pyro.swe.html#pyro.swe.simulation.Simulation">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Simulation</span><span class="p">(</span><span class="n">NullSimulation</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;The main simulation class for the corner transport upwind</span>
+<span class="w">    </span><span class="sd">"""The main simulation class for the corner transport upwind</span>
 <span class="sd">    swe hydrodynamics solver</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
 <div class="viewcode-block" id="Simulation.initialize">
 <a class="viewcode-back" href="../../../pyro.swe.html#pyro.swe.simulation.Simulation.initialize">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">initialize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">extra_vars</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ng</span><span class="o">=</span><span class="mi">4</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Initialize the grid and variables for swe flow and set</span>
 <span class="sd">        the initial conditions for the chosen problem.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">my_grid</span> <span class="o">=</span> <span class="n">grid_setup</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="p">,</span> <span class="n">ng</span><span class="o">=</span><span class="n">ng</span><span class="p">)</span>
         <span class="n">my_data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">data_class</span><span class="p">(</span><span class="n">my_grid</span><span class="p">)</span>
 
         <span class="n">bc</span><span class="p">,</span> <span class="n">bc_xodd</span><span class="p">,</span> <span class="n">bc_yodd</span> <span class="o">=</span> <span class="n">bc_setup</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="p">)</span>
 
-        <span class="c1"># are we dealing with solid boundaries? we&#39;ll use these for</span>
+        <span class="c1"># are we dealing with solid boundaries? we'll use these for</span>
         <span class="c1"># the Riemann solver</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">solid</span> <span class="o">=</span> <span class="n">bnd</span><span class="o">.</span><span class="n">bc_is_solid</span><span class="p">(</span><span class="n">bc</span><span class="p">)</span>
 
         <span class="c1"># density and energy</span>
-        <span class="n">my_data</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s2">&quot;height&quot;</span><span class="p">,</span> <span class="n">bc</span><span class="p">)</span>
-        <span class="n">my_data</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s2">&quot;x-momentum&quot;</span><span class="p">,</span> <span class="n">bc_xodd</span><span class="p">)</span>
-        <span class="n">my_data</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s2">&quot;y-momentum&quot;</span><span class="p">,</span> <span class="n">bc_yodd</span><span class="p">)</span>
-        <span class="n">my_data</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s2">&quot;fuel&quot;</span><span class="p">,</span> <span class="n">bc</span><span class="p">)</span>
+        <span class="n">my_data</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s2">"height"</span><span class="p">,</span> <span class="n">bc</span><span class="p">)</span>
+        <span class="n">my_data</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s2">"x-momentum"</span><span class="p">,</span> <span class="n">bc_xodd</span><span class="p">)</span>
+        <span class="n">my_data</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s2">"y-momentum"</span><span class="p">,</span> <span class="n">bc_yodd</span><span class="p">)</span>
+        <span class="n">my_data</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s2">"fuel"</span><span class="p">,</span> <span class="n">bc</span><span class="p">)</span>
 
         <span class="c1"># any extras?</span>
         <span class="k">if</span> <span class="n">extra_vars</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -574,22 +574,22 @@
         <span class="c1"># store the gravitational acceration g as an auxiliary quantity</span>
         <span class="c1"># so we can have a</span>
         <span class="c1"># self-contained object stored in output files to make plots.</span>
-        <span class="c1"># store grav because we&#39;ll need that in some BCs</span>
-        <span class="n">my_data</span><span class="o">.</span><span class="n">set_aux</span><span class="p">(</span><span class="s2">&quot;g&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;swe.grav&quot;</span><span class="p">))</span>
+        <span class="c1"># store grav because we'll need that in some BCs</span>
+        <span class="n">my_data</span><span class="o">.</span><span class="n">set_aux</span><span class="p">(</span><span class="s2">"g"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"swe.grav"</span><span class="p">))</span>
 
         <span class="n">my_data</span><span class="o">.</span><span class="n">create</span><span class="p">()</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span> <span class="o">=</span> <span class="n">my_data</span>
 
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;particles.do_particles&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
-            <span class="n">n_particles</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;particles.n_particles&quot;</span><span class="p">)</span>
-            <span class="n">particle_generator</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;particles.particle_generator&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"particles.do_particles"</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">n_particles</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"particles.n_particles"</span><span class="p">)</span>
+            <span class="n">particle_generator</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"particles.particle_generator"</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">particles</span> <span class="o">=</span> <span class="n">particles</span><span class="o">.</span><span class="n">Particles</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="p">,</span> <span class="n">bc</span><span class="p">,</span> <span class="n">n_particles</span><span class="p">,</span> <span class="n">particle_generator</span><span class="p">)</span>
 
-        <span class="c1"># some auxiliary data that we&#39;ll need to fill GC in, but isn&#39;t</span>
+        <span class="c1"># some auxiliary data that we'll need to fill GC in, but isn't</span>
         <span class="c1"># really part of the main solution</span>
         <span class="n">aux_data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">data_class</span><span class="p">(</span><span class="n">my_grid</span><span class="p">)</span>
-        <span class="n">aux_data</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s2">&quot;ymom_src&quot;</span><span class="p">,</span> <span class="n">bc_yodd</span><span class="p">)</span>
+        <span class="n">aux_data</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s2">"ymom_src"</span><span class="p">,</span> <span class="n">bc_yodd</span><span class="p">)</span>
         <span class="n">aux_data</span><span class="o">.</span><span class="n">create</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">aux_data</span> <span class="o">=</span> <span class="n">aux_data</span>
 
@@ -608,19 +608,19 @@
 <div class="viewcode-block" id="Simulation.method_compute_timestep">
 <a class="viewcode-back" href="../../../pyro.swe.html#pyro.swe.simulation.Simulation.method_compute_timestep">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">method_compute_timestep</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        The timestep function computes the advective timestep (CFL)</span>
 <span class="sd">        constraint.  The CFL constraint says that information cannot</span>
 <span class="sd">        propagate further than one zone per timestep.</span>
 
 <span class="sd">        We use the driver.cfl parameter to control what fraction of the</span>
 <span class="sd">        CFL step we actually take.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
-        <span class="n">cfl</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;driver.cfl&quot;</span><span class="p">)</span>
+        <span class="n">cfl</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"driver.cfl"</span><span class="p">)</span>
 
         <span class="c1"># get the variables we need</span>
-        <span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">cs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">([</span><span class="s2">&quot;velocity&quot;</span><span class="p">,</span> <span class="s2">&quot;soundspeed&quot;</span><span class="p">])</span>
+        <span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">cs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">([</span><span class="s2">"velocity"</span><span class="p">,</span> <span class="s2">"soundspeed"</span><span class="p">])</span>
 
         <span class="c1"># the timestep is min(dx/(|u| + cs), dy/(|v| + cs))</span>
         <span class="n">xtmp</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">dx</span><span class="o">/</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">u</span><span class="p">)</span> <span class="o">+</span> <span class="n">cs</span><span class="p">)</span>
@@ -632,12 +632,12 @@
 <div class="viewcode-block" id="Simulation.evolve">
 <a class="viewcode-back" href="../../../pyro.swe.html#pyro.swe.simulation.Simulation.evolve">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">evolve</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Evolve the equations of swe hydrodynamics through a</span>
 <span class="sd">        timestep dt.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
-        <span class="n">tm_evolve</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">tc</span><span class="o">.</span><span class="n">timer</span><span class="p">(</span><span class="s2">&quot;evolve&quot;</span><span class="p">)</span>
+        <span class="n">tm_evolve</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">tc</span><span class="o">.</span><span class="n">timer</span><span class="p">(</span><span class="s2">"evolve"</span><span class="p">)</span>
         <span class="n">tm_evolve</span><span class="o">.</span><span class="n">begin</span><span class="p">()</span>
 
         <span class="n">myg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">grid</span>
@@ -669,13 +669,13 @@
 <div class="viewcode-block" id="Simulation.dovis">
 <a class="viewcode-back" href="../../../pyro.swe.html#pyro.swe.simulation.Simulation.dovis">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">dovis</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Do runtime visualization.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="n">plt</span><span class="o">.</span><span class="n">clf</span><span class="p">()</span>
 
-        <span class="n">plt</span><span class="o">.</span><span class="n">rc</span><span class="p">(</span><span class="s2">&quot;font&quot;</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">rc</span><span class="p">(</span><span class="s2">"font"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
 
         <span class="c1"># we do this even though ivars is in self, so this works when</span>
         <span class="c1"># we are plotting from a file</span>
@@ -700,7 +700,7 @@
         <span class="n">vort</span><span class="o">.</span><span class="n">v</span><span class="p">()[:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">dv</span> <span class="o">-</span> <span class="n">du</span>
 
         <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span><span class="n">h</span><span class="p">,</span> <span class="n">magvel</span><span class="p">,</span> <span class="n">fuel</span><span class="p">,</span> <span class="n">vort</span><span class="p">]</span>
-        <span class="n">field_names</span> <span class="o">=</span> <span class="p">[</span><span class="sa">r</span><span class="s2">&quot;$h$&quot;</span><span class="p">,</span> <span class="sa">r</span><span class="s2">&quot;$|U|$&quot;</span><span class="p">,</span> <span class="sa">r</span><span class="s2">&quot;$X$&quot;</span><span class="p">,</span> <span class="sa">r</span><span class="s2">&quot;$\nabla\times U$&quot;</span><span class="p">]</span>
+        <span class="n">field_names</span> <span class="o">=</span> <span class="p">[</span><span class="sa">r</span><span class="s2">"$h$"</span><span class="p">,</span> <span class="sa">r</span><span class="s2">"$|U|$"</span><span class="p">,</span> <span class="sa">r</span><span class="s2">"$X$"</span><span class="p">,</span> <span class="sa">r</span><span class="s2">"$\nabla\times U$"</span><span class="p">]</span>
 
         <span class="n">_</span><span class="p">,</span> <span class="n">axes</span><span class="p">,</span> <span class="n">cbar_title</span> <span class="o">=</span> <span class="n">plot_tools</span><span class="o">.</span><span class="n">setup_axes</span><span class="p">(</span><span class="n">myg</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">fields</span><span class="p">))</span>
 
@@ -708,17 +708,17 @@
             <span class="n">v</span> <span class="o">=</span> <span class="n">fields</span><span class="p">[</span><span class="n">n</span><span class="p">]</span>
 
             <span class="n">img</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">v</span><span class="p">()),</span>
-                            <span class="n">interpolation</span><span class="o">=</span><span class="s2">&quot;nearest&quot;</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s2">&quot;lower&quot;</span><span class="p">,</span>
+                            <span class="n">interpolation</span><span class="o">=</span><span class="s2">"nearest"</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s2">"lower"</span><span class="p">,</span>
                             <span class="n">extent</span><span class="o">=</span><span class="p">[</span><span class="n">myg</span><span class="o">.</span><span class="n">xmin</span><span class="p">,</span> <span class="n">myg</span><span class="o">.</span><span class="n">xmax</span><span class="p">,</span> <span class="n">myg</span><span class="o">.</span><span class="n">ymin</span><span class="p">,</span> <span class="n">myg</span><span class="o">.</span><span class="n">ymax</span><span class="p">],</span>
                             <span class="n">cmap</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cm</span><span class="p">)</span>
 
-            <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;x&quot;</span><span class="p">)</span>
-            <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;y&quot;</span><span class="p">)</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"x"</span><span class="p">)</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"y"</span><span class="p">)</span>
 
             <span class="c1"># needed for PDF rendering</span>
             <span class="n">cb</span> <span class="o">=</span> <span class="n">axes</span><span class="o">.</span><span class="n">cbar_axes</span><span class="p">[</span><span class="n">n</span><span class="p">]</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">img</span><span class="p">)</span>
             <span class="n">cb</span><span class="o">.</span><span class="n">solids</span><span class="o">.</span><span class="n">set_rasterized</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
-            <span class="n">cb</span><span class="o">.</span><span class="n">solids</span><span class="o">.</span><span class="n">set_edgecolor</span><span class="p">(</span><span class="s2">&quot;face&quot;</span><span class="p">)</span>
+            <span class="n">cb</span><span class="o">.</span><span class="n">solids</span><span class="o">.</span><span class="n">set_edgecolor</span><span class="p">(</span><span class="s2">"face"</span><span class="p">)</span>
 
             <span class="k">if</span> <span class="n">cbar_title</span><span class="p">:</span>
                 <span class="n">cb</span><span class="o">.</span><span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">field_names</span><span class="p">[</span><span class="n">n</span><span class="p">])</span>
@@ -733,11 +733,11 @@
 
             <span class="c1"># plot particles</span>
             <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">particle_positions</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span>
-                <span class="n">particle_positions</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">s</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="n">colors</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;Greys&quot;</span><span class="p">)</span>
+                <span class="n">particle_positions</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">s</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="n">colors</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"Greys"</span><span class="p">)</span>
             <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">([</span><span class="n">myg</span><span class="o">.</span><span class="n">xmin</span><span class="p">,</span> <span class="n">myg</span><span class="o">.</span><span class="n">xmax</span><span class="p">])</span>
             <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">([</span><span class="n">myg</span><span class="o">.</span><span class="n">ymin</span><span class="p">,</span> <span class="n">myg</span><span class="o">.</span><span class="n">ymax</span><span class="p">])</span>
 
-        <span class="n">plt</span><span class="o">.</span><span class="n">figtext</span><span class="p">(</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.0125</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;t = </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">t</span><span class="si">:</span><span class="s2">10.5g</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">figtext</span><span class="p">(</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.0125</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"t = </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">t</span><span class="si">:</span><span class="s2">10.5g</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="n">plt</span><span class="o">.</span><span class="n">pause</span><span class="p">(</span><span class="mf">0.001</span><span class="p">)</span>
         <span class="n">plt</span><span class="o">.</span><span class="n">draw</span><span class="p">()</span></div>

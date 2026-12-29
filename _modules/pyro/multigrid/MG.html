@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>pyro.multigrid.MG &#8212; pyro 4.5.0.post18+gadaf5c59b documentation</title>
+    <title>pyro.multigrid.MG &#8212; pyro 4.5.1.post1+g478aebfc6 documentation</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../../_static/documentation_options.js?v=f4f09803"></script>
+    <script src="../../../_static/documentation_options.js?v=a6ae5bfe"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -440,7 +440,7 @@
                 <article class="bd-article">
                   
   <h1>Source code for pyro.multigrid.MG</h1><div class="highlight"><pre>
-<span></span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;</span>
+<span></span><span class="sa">r</span><span class="sd">"""</span>
 <span class="sd">The multigrid module provides a framework for solving elliptic</span>
 <span class="sd">problems.  A multigrid object is just a list of grids, from the finest</span>
 <span class="sd">mesh down (by factors of two) to a single interior zone (each grid has</span>
@@ -480,7 +480,7 @@
 
 <span class="sd">   a.init_RHS(zeros((nx, ny), numpy.float64))</span>
 
-<span class="sd">this initializes the RHS on the finest grid to 0 (Laplace&#39;s equation).</span>
+<span class="sd">this initializes the RHS on the finest grid to 0 (Laplace's equation).</span>
 <span class="sd">Any RHS can be set by passing through an array of (nx, ny) values here.</span>
 
 <span class="sd">Then to solve, you just do::</span>
@@ -502,7 +502,7 @@
 <span class="sd">a.x and a.y are the coordinate arrays</span>
 <span class="sd">a.dx and a.dy are the grid spacings</span>
 
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
@@ -519,25 +519,25 @@
 <div class="viewcode-block" id="CellCenterMG2d">
 <a class="viewcode-back" href="../../../pyro.multigrid.html#pyro.multigrid.MG.CellCenterMG2d">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">CellCenterMG2d</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    The main multigrid class for cell-centered data.</span>
 
 <span class="sd">    We require that nx = ny be a power of 2 and dx = dy, for</span>
 <span class="sd">    simplicity</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nx</span><span class="p">,</span> <span class="n">ny</span><span class="p">,</span> <span class="n">ng</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
                  <span class="n">xmin</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">xmax</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">ymin</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">ymax</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
-                 <span class="n">xl_BC_type</span><span class="o">=</span><span class="s2">&quot;dirichlet&quot;</span><span class="p">,</span> <span class="n">xr_BC_type</span><span class="o">=</span><span class="s2">&quot;dirichlet&quot;</span><span class="p">,</span>
-                 <span class="n">yl_BC_type</span><span class="o">=</span><span class="s2">&quot;dirichlet&quot;</span><span class="p">,</span> <span class="n">yr_BC_type</span><span class="o">=</span><span class="s2">&quot;dirichlet&quot;</span><span class="p">,</span>
+                 <span class="n">xl_BC_type</span><span class="o">=</span><span class="s2">"dirichlet"</span><span class="p">,</span> <span class="n">xr_BC_type</span><span class="o">=</span><span class="s2">"dirichlet"</span><span class="p">,</span>
+                 <span class="n">yl_BC_type</span><span class="o">=</span><span class="s2">"dirichlet"</span><span class="p">,</span> <span class="n">yr_BC_type</span><span class="o">=</span><span class="s2">"dirichlet"</span><span class="p">,</span>
                  <span class="n">xl_BC</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">xr_BC</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
                  <span class="n">yl_BC</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">yr_BC</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
                  <span class="n">alpha</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">beta</span><span class="o">=-</span><span class="mf">1.0</span><span class="p">,</span>
                  <span class="n">nsmooth</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">nsmooth_bottom</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>
                  <span class="n">verbose</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
                  <span class="n">aux_field</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">aux_bc</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-                 <span class="n">true_function</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">vis</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vis_title</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+                 <span class="n">true_function</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">vis</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vis_title</span><span class="o">=</span><span class="s2">""</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Create the CellCenterMG2d object.  Note that this requires a</span>
 <span class="sd">        grid to be a power of 2 in size and square.</span>
 
@@ -555,13 +555,13 @@
 <span class="sd">            minimum physical coordinate in y-direction</span>
 <span class="sd">        ymax : float, optional</span>
 <span class="sd">            maximum physical coordinate in y-direction</span>
-<span class="sd">        xl_BC_type : {&#39;neumann&#39;, &#39;dirichlet&#39;, &#39;periodic&#39;}, optional</span>
+<span class="sd">        xl_BC_type : {'neumann', 'dirichlet', 'periodic'}, optional</span>
 <span class="sd">            boundary condition to enforce on lower x face</span>
-<span class="sd">        xr_BC_type : {&#39;neumann&#39;, &#39;dirichlet&#39;, &#39;periodic&#39;}, optional</span>
+<span class="sd">        xr_BC_type : {'neumann', 'dirichlet', 'periodic'}, optional</span>
 <span class="sd">            boundary condition to enforce on upper x face</span>
-<span class="sd">        yl_BC_type : {&#39;neumann&#39;, &#39;dirichlet&#39;, &#39;periodic&#39;}, optional</span>
+<span class="sd">        yl_BC_type : {'neumann', 'dirichlet', 'periodic'}, optional</span>
 <span class="sd">            boundary condition to enforce on lower y face</span>
-<span class="sd">        yr_BC_type : {&#39;neumann&#39;, &#39;dirichlet&#39;, &#39;periodic&#39;}, optional</span>
+<span class="sd">        yr_BC_type : {'neumann', 'dirichlet', 'periodic'}, optional</span>
 <span class="sd">            boundary condition to enforce on upper y face</span>
 <span class="sd">        xl_BC : function, optional</span>
 <span class="sd">            function (of y) to call to get -x boundary values</span>
@@ -606,10 +606,10 @@
 <span class="sd">        -------</span>
 <span class="sd">        out: CellCenterMG2d object</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="k">if</span> <span class="n">nx</span> <span class="o">!=</span> <span class="n">ny</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;ERROR: multigrid currently requires nx = ny&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"ERROR: multigrid currently requires nx = ny"</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">nx</span> <span class="o">=</span> <span class="n">nx</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">ny</span> <span class="o">=</span> <span class="n">ny</span>
@@ -623,7 +623,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">ymax</span> <span class="o">=</span> <span class="n">ymax</span>
 
         <span class="k">if</span> <span class="p">(</span><span class="n">xmax</span><span class="o">-</span><span class="n">xmin</span><span class="p">)</span> <span class="o">!=</span> <span class="p">(</span><span class="n">ymax</span><span class="o">-</span><span class="n">ymin</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;ERROR: multigrid currently requires a square domain&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"ERROR: multigrid currently requires a square domain"</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">alpha</span> <span class="o">=</span> <span class="n">alpha</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">beta</span> <span class="o">=</span> <span class="n">beta</span>
@@ -640,10 +640,10 @@
         <span class="k">if</span> <span class="n">true_function</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">true_function</span> <span class="o">=</span> <span class="n">true_function</span>
 
-        <span class="c1"># a small number used in computing the error, so we don&#39;t divide by 0</span>
+        <span class="c1"># a small number used in computing the error, so we don't divide by 0</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">small</span> <span class="o">=</span> <span class="mf">1.e-16</span>
 
-        <span class="c1"># keep track of whether we&#39;ve initialized the RHS</span>
+        <span class="c1"># keep track of whether we've initialized the RHS</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">initialized_rhs</span> <span class="o">=</span> <span class="mi">0</span>
 
         <span class="c1"># assume that self.nx = 2^(nlevels-1) and that nx = ny</span>
@@ -681,12 +681,12 @@
                           <span class="n">yl_func</span><span class="o">=</span><span class="n">yl_BC</span><span class="p">,</span> <span class="n">yr_func</span><span class="o">=</span><span class="n">yr_BC</span><span class="p">,</span> <span class="n">grid</span><span class="o">=</span><span class="n">my_grid</span><span class="p">)</span>
 
             <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">nlevels</span><span class="o">-</span><span class="mi">1</span><span class="p">:</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s2">&quot;v&quot;</span><span class="p">,</span> <span class="n">bc_p</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s2">"v"</span><span class="p">,</span> <span class="n">bc_p</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s2">&quot;v&quot;</span><span class="p">,</span> <span class="n">bc</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s2">"v"</span><span class="p">,</span> <span class="n">bc</span><span class="p">)</span>
 
-            <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s2">&quot;f&quot;</span><span class="p">,</span> <span class="n">bc</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="n">bc</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s2">"f"</span><span class="p">,</span> <span class="n">bc</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s2">"r"</span><span class="p">,</span> <span class="n">bc</span><span class="p">)</span>
 
             <span class="k">if</span> <span class="n">aux_field</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="k">for</span> <span class="n">f</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">aux_field</span><span class="p">,</span> <span class="n">aux_bc</span><span class="p">):</span>
@@ -731,7 +731,7 @@
         <span class="c1"># keep track of where we are in the V</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">current_cycle</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">current_level</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">up_or_down</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">up_or_down</span> <span class="o">=</span> <span class="s2">""</span>
 
         <span class="c1"># for visualization -- what frame are we outputting?</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">vis</span> <span class="o">=</span> <span class="n">vis</span>
@@ -742,126 +742,126 @@
     <span class="c1"># not ordinarily used, except for plotting the progression of the</span>
     <span class="c1"># solution within the V</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_draw_V</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot; draw the V-cycle on our optional visualization &quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">""" draw the V-cycle on our optional visualization """</span>
         <span class="n">xdown</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">nlevels</span><span class="p">)</span>
         <span class="n">xup</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">nlevels</span><span class="p">)</span>
 
         <span class="n">ydown</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">nlevels</span><span class="p">)</span>
         <span class="n">yup</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">nlevels</span><span class="p">)</span>
 
-        <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">xdown</span><span class="p">,</span> <span class="n">ydown</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;k&quot;</span><span class="p">)</span>
-        <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">xup</span><span class="p">,</span> <span class="n">yup</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;k&quot;</span><span class="p">)</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">xdown</span><span class="p">,</span> <span class="n">ydown</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">)</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">xup</span><span class="p">,</span> <span class="n">yup</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">)</span>
 
-        <span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">xdown</span><span class="p">,</span> <span class="n">ydown</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">&quot;o&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;k&quot;</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">40</span><span class="p">)</span>
-        <span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">xup</span><span class="p">,</span> <span class="n">yup</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">&quot;o&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;k&quot;</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">40</span><span class="p">)</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">xdown</span><span class="p">,</span> <span class="n">ydown</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">"o"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">40</span><span class="p">)</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">xup</span><span class="p">,</span> <span class="n">yup</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">"o"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">40</span><span class="p">)</span>
 
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">up_or_down</span> <span class="o">==</span> <span class="s2">&quot;down&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">up_or_down</span> <span class="o">==</span> <span class="s2">"down"</span><span class="p">:</span>
             <span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">xdown</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">nlevels</span><span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">current_level</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span>
                         <span class="n">ydown</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">nlevels</span><span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">current_level</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span>
-                        <span class="n">marker</span><span class="o">=</span><span class="s2">&quot;o&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">38</span><span class="p">)</span>
+                        <span class="n">marker</span><span class="o">=</span><span class="s2">"o"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"r"</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">38</span><span class="p">)</span>
 
         <span class="k">else</span><span class="p">:</span>
             <span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">xup</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">current_level</span><span class="p">],</span> <span class="n">yup</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">current_level</span><span class="p">],</span>
-                        <span class="n">marker</span><span class="o">=</span><span class="s2">&quot;o&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">38</span><span class="p">)</span>
+                        <span class="n">marker</span><span class="o">=</span><span class="s2">"o"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"r"</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">38</span><span class="p">)</span>
 
-        <span class="n">plt</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="s2">&quot;V-cycle </span><span class="si">%d</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">current_cycle</span><span class="p">))</span>
-        <span class="n">plt</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">&quot;off&quot;</span><span class="p">)</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="s2">"V-cycle </span><span class="si">%d</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">current_cycle</span><span class="p">))</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_draw_solution</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot; plot the current solution on our optional visualization &quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">""" plot the current solution on our optional visualization """</span>
         <span class="n">myg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">current_level</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span>
 
-        <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">current_level</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;v&quot;</span><span class="p">)</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">current_level</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"v"</span><span class="p">)</span>
 
-        <span class="n">cm</span> <span class="o">=</span> <span class="s2">&quot;viridis&quot;</span>
+        <span class="n">cm</span> <span class="o">=</span> <span class="s2">"viridis"</span>
 
         <span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="n">myg</span><span class="o">.</span><span class="n">ilo</span><span class="p">:</span><span class="n">myg</span><span class="o">.</span><span class="n">ihi</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="n">myg</span><span class="o">.</span><span class="n">jlo</span><span class="p">:</span><span class="n">myg</span><span class="o">.</span><span class="n">jhi</span><span class="o">+</span><span class="mi">1</span><span class="p">]),</span>
-                   <span class="n">interpolation</span><span class="o">=</span><span class="s2">&quot;nearest&quot;</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s2">&quot;lower&quot;</span><span class="p">,</span>
+                   <span class="n">interpolation</span><span class="o">=</span><span class="s2">"nearest"</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s2">"lower"</span><span class="p">,</span>
                    <span class="n">extent</span><span class="o">=</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">xmin</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">xmax</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ymin</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ymax</span><span class="p">],</span> <span class="n">cmap</span><span class="o">=</span><span class="n">cm</span><span class="p">)</span>
 
-        <span class="c1"># plt.xlabel(&quot;x&quot;)</span>
-        <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;y&quot;</span><span class="p">)</span>
+        <span class="c1"># plt.xlabel("x")</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"y"</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">current_level</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">nlevels</span><span class="o">-</span><span class="mi">1</span><span class="p">:</span>
-            <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;solving $L\phi = f$&quot;</span><span class="p">)</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="sa">r</span><span class="s2">"solving $L\phi = f$"</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;solving $Le = r$&quot;</span><span class="p">)</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="sa">r</span><span class="s2">"solving $Le = r$"</span><span class="p">)</span>
 
         <span class="n">formatter</span> <span class="o">=</span> <span class="n">matplotlib</span><span class="o">.</span><span class="n">ticker</span><span class="o">.</span><span class="n">ScalarFormatter</span><span class="p">(</span><span class="n">useMathText</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="n">cb</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="n">formatter</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
 
-        <span class="n">cb</span><span class="o">.</span><span class="n">ax</span><span class="o">.</span><span class="n">yaxis</span><span class="o">.</span><span class="n">offsetText</span><span class="o">.</span><span class="n">set_fontsize</span><span class="p">(</span><span class="s2">&quot;small&quot;</span><span class="p">)</span>
-        <span class="n">cl</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">getp</span><span class="p">(</span><span class="n">cb</span><span class="o">.</span><span class="n">ax</span><span class="p">,</span> <span class="s1">&#39;ymajorticklabels&#39;</span><span class="p">)</span>
-        <span class="n">plt</span><span class="o">.</span><span class="n">setp</span><span class="p">(</span><span class="n">cl</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="s2">&quot;small&quot;</span><span class="p">)</span>
+        <span class="n">cb</span><span class="o">.</span><span class="n">ax</span><span class="o">.</span><span class="n">yaxis</span><span class="o">.</span><span class="n">offsetText</span><span class="o">.</span><span class="n">set_fontsize</span><span class="p">(</span><span class="s2">"small"</span><span class="p">)</span>
+        <span class="n">cl</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">getp</span><span class="p">(</span><span class="n">cb</span><span class="o">.</span><span class="n">ax</span><span class="p">,</span> <span class="s1">'ymajorticklabels'</span><span class="p">)</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">setp</span><span class="p">(</span><span class="n">cl</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="s2">"small"</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_draw_main_solution</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        plot the solution at the finest level on our optional</span>
 <span class="sd">        visualization</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">myg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">nlevels</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span>
 
-        <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">nlevels</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;v&quot;</span><span class="p">)</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">nlevels</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"v"</span><span class="p">)</span>
 
-        <span class="n">cm</span> <span class="o">=</span> <span class="s2">&quot;viridis&quot;</span>
+        <span class="n">cm</span> <span class="o">=</span> <span class="s2">"viridis"</span>
 
         <span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="n">myg</span><span class="o">.</span><span class="n">ilo</span><span class="p">:</span><span class="n">myg</span><span class="o">.</span><span class="n">ihi</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="n">myg</span><span class="o">.</span><span class="n">jlo</span><span class="p">:</span><span class="n">myg</span><span class="o">.</span><span class="n">jhi</span><span class="o">+</span><span class="mi">1</span><span class="p">]),</span>
-                   <span class="n">interpolation</span><span class="o">=</span><span class="s2">&quot;nearest&quot;</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s2">&quot;lower&quot;</span><span class="p">,</span>
+                   <span class="n">interpolation</span><span class="o">=</span><span class="s2">"nearest"</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s2">"lower"</span><span class="p">,</span>
                    <span class="n">extent</span><span class="o">=</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">xmin</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">xmax</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ymin</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ymax</span><span class="p">],</span> <span class="n">cmap</span><span class="o">=</span><span class="n">cm</span><span class="p">)</span>
 
-        <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;x&quot;</span><span class="p">)</span>
-        <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;y&quot;</span><span class="p">)</span>
-        <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;current fine grid solution&quot;</span><span class="p">)</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"x"</span><span class="p">)</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"y"</span><span class="p">)</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="sa">r</span><span class="s2">"current fine grid solution"</span><span class="p">)</span>
 
         <span class="n">formatter</span> <span class="o">=</span> <span class="n">matplotlib</span><span class="o">.</span><span class="n">ticker</span><span class="o">.</span><span class="n">ScalarFormatter</span><span class="p">(</span><span class="n">useMathText</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="n">cb</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="n">formatter</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
 
-        <span class="n">cb</span><span class="o">.</span><span class="n">ax</span><span class="o">.</span><span class="n">yaxis</span><span class="o">.</span><span class="n">offsetText</span><span class="o">.</span><span class="n">set_fontsize</span><span class="p">(</span><span class="s2">&quot;small&quot;</span><span class="p">)</span>
-        <span class="n">cl</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">getp</span><span class="p">(</span><span class="n">cb</span><span class="o">.</span><span class="n">ax</span><span class="p">,</span> <span class="s1">&#39;ymajorticklabels&#39;</span><span class="p">)</span>
-        <span class="n">plt</span><span class="o">.</span><span class="n">setp</span><span class="p">(</span><span class="n">cl</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="s2">&quot;small&quot;</span><span class="p">)</span>
+        <span class="n">cb</span><span class="o">.</span><span class="n">ax</span><span class="o">.</span><span class="n">yaxis</span><span class="o">.</span><span class="n">offsetText</span><span class="o">.</span><span class="n">set_fontsize</span><span class="p">(</span><span class="s2">"small"</span><span class="p">)</span>
+        <span class="n">cl</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">getp</span><span class="p">(</span><span class="n">cb</span><span class="o">.</span><span class="n">ax</span><span class="p">,</span> <span class="s1">'ymajorticklabels'</span><span class="p">)</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">setp</span><span class="p">(</span><span class="n">cl</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="s2">"small"</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_draw_main_error</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        plot the error with respect to the true solution on our optional</span>
 <span class="sd">        visualization</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">myg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">nlevels</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span>
 
-        <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">nlevels</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;v&quot;</span><span class="p">)</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">nlevels</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"v"</span><span class="p">)</span>
 
         <span class="n">e</span> <span class="o">=</span> <span class="n">v</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">true_function</span><span class="p">(</span><span class="n">myg</span><span class="o">.</span><span class="n">x2d</span><span class="p">,</span> <span class="n">myg</span><span class="o">.</span><span class="n">y2d</span><span class="p">)</span>
 
-        <span class="n">cmap</span> <span class="o">=</span> <span class="s2">&quot;viridis&quot;</span>
+        <span class="n">cmap</span> <span class="o">=</span> <span class="s2">"viridis"</span>
 
         <span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="n">e</span><span class="p">[</span><span class="n">myg</span><span class="o">.</span><span class="n">ilo</span><span class="p">:</span><span class="n">myg</span><span class="o">.</span><span class="n">ihi</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="n">myg</span><span class="o">.</span><span class="n">jlo</span><span class="p">:</span><span class="n">myg</span><span class="o">.</span><span class="n">jhi</span><span class="o">+</span><span class="mi">1</span><span class="p">]),</span>
-                   <span class="n">interpolation</span><span class="o">=</span><span class="s2">&quot;nearest&quot;</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s2">&quot;lower&quot;</span><span class="p">,</span>
+                   <span class="n">interpolation</span><span class="o">=</span><span class="s2">"nearest"</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s2">"lower"</span><span class="p">,</span>
                    <span class="n">extent</span><span class="o">=</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">xmin</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">xmax</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ymin</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ymax</span><span class="p">],</span> <span class="n">cmap</span><span class="o">=</span><span class="n">cmap</span><span class="p">)</span>
 
-        <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;x&quot;</span><span class="p">)</span>
-        <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;y&quot;</span><span class="p">)</span>
-        <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;current fine grid error&quot;</span><span class="p">)</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"x"</span><span class="p">)</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"y"</span><span class="p">)</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="sa">r</span><span class="s2">"current fine grid error"</span><span class="p">)</span>
 
         <span class="n">formatter</span> <span class="o">=</span> <span class="n">matplotlib</span><span class="o">.</span><span class="n">ticker</span><span class="o">.</span><span class="n">ScalarFormatter</span><span class="p">(</span><span class="n">useMathText</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="n">cb</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="n">formatter</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
 
-        <span class="n">cb</span><span class="o">.</span><span class="n">ax</span><span class="o">.</span><span class="n">yaxis</span><span class="o">.</span><span class="n">offsetText</span><span class="o">.</span><span class="n">set_fontsize</span><span class="p">(</span><span class="s2">&quot;small&quot;</span><span class="p">)</span>
-        <span class="n">cl</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">getp</span><span class="p">(</span><span class="n">cb</span><span class="o">.</span><span class="n">ax</span><span class="p">,</span> <span class="s1">&#39;ymajorticklabels&#39;</span><span class="p">)</span>
-        <span class="n">plt</span><span class="o">.</span><span class="n">setp</span><span class="p">(</span><span class="n">cl</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="s2">&quot;small&quot;</span><span class="p">)</span>
+        <span class="n">cb</span><span class="o">.</span><span class="n">ax</span><span class="o">.</span><span class="n">yaxis</span><span class="o">.</span><span class="n">offsetText</span><span class="o">.</span><span class="n">set_fontsize</span><span class="p">(</span><span class="s2">"small"</span><span class="p">)</span>
+        <span class="n">cl</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">getp</span><span class="p">(</span><span class="n">cb</span><span class="o">.</span><span class="n">ax</span><span class="p">,</span> <span class="s1">'ymajorticklabels'</span><span class="p">)</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">setp</span><span class="p">(</span><span class="n">cl</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="s2">"small"</span><span class="p">)</span>
 
 <div class="viewcode-block" id="CellCenterMG2d.grid_info">
 <a class="viewcode-back" href="../../../pyro.multigrid.html#pyro.multigrid.MG.CellCenterMG2d.grid_info">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">grid_info</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Report simple grid information</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">{}</span><span class="s2">level: </span><span class="si">{}</span><span class="s2">, grid: </span><span class="si">{}</span><span class="s2"> x </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
-            <span class="n">indent</span><span class="o">*</span><span class="s2">&quot; &quot;</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">nx</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">ny</span><span class="p">))</span></div>
+<span class="sd">        """</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="si">{}</span><span class="s2">level: </span><span class="si">{}</span><span class="s2">, grid: </span><span class="si">{}</span><span class="s2"> x </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+            <span class="n">indent</span><span class="o">*</span><span class="s2">" "</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">nx</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">ny</span><span class="p">))</span></div>
 
 
 <div class="viewcode-block" id="CellCenterMG2d.get_solution">
 <a class="viewcode-back" href="../../../pyro.multigrid.html#pyro.multigrid.MG.CellCenterMG2d.get_solution">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_solution</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">grid</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the solution after doing the MG solve</span>
 
 <span class="sd">        If a grid object is passed in, then the solution is put on that</span>
@@ -871,9 +871,9 @@
 <span class="sd">        -------</span>
 <span class="sd">        out : ndarray</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
-        <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">nlevels</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;v&quot;</span><span class="p">)</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">nlevels</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"v"</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">grid</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">v</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
@@ -889,7 +889,7 @@
 <div class="viewcode-block" id="CellCenterMG2d.get_solution_gradient">
 <a class="viewcode-back" href="../../../pyro.multigrid.html#pyro.multigrid.MG.CellCenterMG2d.get_solution_gradient">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_solution_gradient</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">grid</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the gradient of the solution after doing the MG solve.  The</span>
 <span class="sd">        x- and y-components are returned in separate arrays.</span>
 
@@ -900,7 +900,7 @@
 <span class="sd">        -------</span>
 <span class="sd">        out : ndarray, ndarray</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="n">myg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">soln_grid</span>
 
@@ -910,7 +910,7 @@
             <span class="n">og</span> <span class="o">=</span> <span class="n">grid</span>
             <span class="k">assert</span> <span class="n">og</span><span class="o">.</span><span class="n">dx</span> <span class="o">==</span> <span class="n">myg</span><span class="o">.</span><span class="n">dx</span> <span class="ow">and</span> <span class="n">og</span><span class="o">.</span><span class="n">dy</span> <span class="o">==</span> <span class="n">myg</span><span class="o">.</span><span class="n">dy</span>
 
-        <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">nlevels</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;v&quot;</span><span class="p">)</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">nlevels</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"v"</span><span class="p">)</span>
 
         <span class="n">gx</span> <span class="o">=</span> <span class="n">og</span><span class="o">.</span><span class="n">scratch_array</span><span class="p">()</span>
         <span class="n">gy</span> <span class="o">=</span> <span class="n">og</span><span class="o">.</span><span class="n">scratch_array</span><span class="p">()</span>
@@ -924,7 +924,7 @@
 <div class="viewcode-block" id="CellCenterMG2d.get_solution_object">
 <a class="viewcode-back" href="../../../pyro.multigrid.html#pyro.multigrid.MG.CellCenterMG2d.get_solution_object">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_solution_object</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the full solution data object at the finest resolution</span>
 <span class="sd">        after doing the MG solve</span>
 
@@ -932,14 +932,14 @@
 <span class="sd">        -------</span>
 <span class="sd">        out : CellCenterData2d object</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">nlevels</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span></div>
 
 
 <div class="viewcode-block" id="CellCenterMG2d.init_solution">
 <a class="viewcode-back" href="../../../pyro.multigrid.html#pyro.multigrid.MG.CellCenterMG2d.init_solution">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">init_solution</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Initialize the solution to the elliptic problem by passing in</span>
 <span class="sd">        a value for all defined zones</span>
 
@@ -949,25 +949,25 @@
 <span class="sd">            An array (of the same size as the finest MG level) with the</span>
 <span class="sd">            values to initialize the solution to the elliptic problem.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">nlevels</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;v&quot;</span><span class="p">)</span>
+<span class="sd">        """</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">nlevels</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"v"</span><span class="p">)</span>
         <span class="n">v</span><span class="p">[:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span></div>
 
 
 <div class="viewcode-block" id="CellCenterMG2d.init_zeros">
 <a class="viewcode-back" href="../../../pyro.multigrid.html#pyro.multigrid.MG.CellCenterMG2d.init_zeros">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">init_zeros</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Set the initial solution to zero</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">nlevels</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;v&quot;</span><span class="p">)</span>
+<span class="sd">        """</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">nlevels</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"v"</span><span class="p">)</span>
         <span class="n">v</span><span class="p">[:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="mf">0.0</span></div>
 
 
 <div class="viewcode-block" id="CellCenterMG2d.init_RHS">
 <a class="viewcode-back" href="../../../pyro.multigrid.html#pyro.multigrid.MG.CellCenterMG2d.init_RHS">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">init_RHS</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
-<span class="w">        </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sa">r</span><span class="sd">"""</span>
 <span class="sd">        Initialize the right hand side, f, of the Helmholtz equation</span>
 <span class="sd">        :math:`(\alpha - \beta L) \phi = f`</span>
 
@@ -977,26 +977,26 @@
 <span class="sd">            An array (of the same size as the finest MG level) with the</span>
 <span class="sd">            values to initialize the solution to the elliptic problem.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
-        <span class="n">f</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">nlevels</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;f&quot;</span><span class="p">)</span>
+        <span class="n">f</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">nlevels</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"f"</span><span class="p">)</span>
         <span class="n">f</span><span class="p">[:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 
         <span class="c1"># store the source norm</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">source_norm</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">norm</span><span class="p">()</span>
 
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Source norm = &quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">source_norm</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"Source norm = "</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">source_norm</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">initialized_rhs</span> <span class="o">=</span> <span class="mi">1</span></div>
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_compute_residual</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">level</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot; compute the residual and store it in the r variable&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">""" compute the residual and store it in the r variable"""</span>
 
-        <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;v&quot;</span><span class="p">)</span>
-        <span class="n">f</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;f&quot;</span><span class="p">)</span>
-        <span class="n">r</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;r&quot;</span><span class="p">)</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"v"</span><span class="p">)</span>
+        <span class="n">f</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"f"</span><span class="p">)</span>
+        <span class="n">r</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"r"</span><span class="p">)</span>
 
         <span class="n">myg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span>
 
@@ -1009,7 +1009,7 @@
 <div class="viewcode-block" id="CellCenterMG2d.smooth">
 <a class="viewcode-back" href="../../../pyro.multigrid.html#pyro.multigrid.MG.CellCenterMG2d.smooth">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">smooth</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">nsmooth</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Use red-black Gauss-Seidel iterations to smooth the solution</span>
 <span class="sd">        at a given level.  This is used at each stage of the V-cycle</span>
 <span class="sd">        (up and down) in the MG solution, but it can also be called</span>
@@ -1023,13 +1023,13 @@
 <span class="sd">        nsmooth : int</span>
 <span class="sd">            The number of r-b Gauss-Seidel smoothing iterations to perform</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;v&quot;</span><span class="p">)</span>
-        <span class="n">f</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;f&quot;</span><span class="p">)</span>
+<span class="sd">        """</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"v"</span><span class="p">)</span>
+        <span class="n">f</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"f"</span><span class="p">)</span>
 
         <span class="n">myg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">&quot;v&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">"v"</span><span class="p">)</span>
 
         <span class="n">xcoeff</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">beta</span><span class="o">/</span><span class="n">myg</span><span class="o">.</span><span class="n">dx</span><span class="o">**</span><span class="mi">2</span>
         <span class="n">ycoeff</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">beta</span><span class="o">/</span><span class="n">myg</span><span class="o">.</span><span class="n">dy</span><span class="o">**</span><span class="mi">2</span>
@@ -1063,7 +1063,7 @@
                     <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">alpha</span> <span class="o">+</span> <span class="mf">2.0</span><span class="o">*</span><span class="n">xcoeff</span> <span class="o">+</span> <span class="mf">2.0</span><span class="o">*</span><span class="n">ycoeff</span><span class="p">)</span>
 
                 <span class="k">if</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">):</span>
-                    <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">&quot;v&quot;</span><span class="p">)</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">"v"</span><span class="p">)</span>
 
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">vis</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
                 <span class="n">plt</span><span class="o">.</span><span class="n">clf</span><span class="p">()</span>
@@ -1084,14 +1084,14 @@
 
                 <span class="n">plt</span><span class="o">.</span><span class="n">pause</span><span class="p">(</span><span class="mf">0.001</span><span class="p">)</span>
                 <span class="n">plt</span><span class="o">.</span><span class="n">draw</span><span class="p">()</span>
-                <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">&quot;mg_</span><span class="si">%4.4d</span><span class="s2">.png&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">frame</span><span class="p">))</span>
+                <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"mg_</span><span class="si">%4.4d</span><span class="s2">.png"</span> <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">frame</span><span class="p">))</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">frame</span> <span class="o">+=</span> <span class="mi">1</span></div>
 
 
 <div class="viewcode-block" id="CellCenterMG2d.solve">
 <a class="viewcode-back" href="../../../pyro.multigrid.html#pyro.multigrid.MG.CellCenterMG2d.solve">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">solve</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1.e-11</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        The main driver for the multigrid solution of the Helmholtz</span>
 <span class="sd">        equation.  This controls the V-cycles, smoothing at each</span>
 <span class="sd">        step of the way and uses simple smoothing at the coarsest</span>
@@ -1105,16 +1105,16 @@
 <span class="sd">            righthand side of our equation is 0), then we just use</span>
 <span class="sd">            the norm of the residual.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
-        <span class="c1"># start by making sure that we&#39;ve initialized the RHS</span>
+        <span class="c1"># start by making sure that we've initialized the RHS</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">initialized_rhs</span><span class="p">:</span>
-            <span class="n">msg</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s2">&quot;ERROR: RHS not initialized&quot;</span><span class="p">)</span>
+            <span class="n">msg</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s2">"ERROR: RHS not initialized"</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;source norm = &quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">source_norm</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"source norm = "</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">source_norm</span><span class="p">)</span>
 
-        <span class="n">old_phi</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">nlevels</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;v&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="n">old_phi</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">nlevels</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"v"</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 
         <span class="n">residual_error</span> <span class="o">=</span> <span class="mf">1.e33</span>
         <span class="n">cycle</span> <span class="o">=</span> <span class="mi">1</span>
@@ -1126,10 +1126,10 @@
 
             <span class="c1"># zero out the solution on all but the finest grid</span>
             <span class="k">for</span> <span class="n">level</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nlevels</span><span class="o">-</span><span class="mi">1</span><span class="p">):</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">zero</span><span class="p">(</span><span class="s2">&quot;v&quot;</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">zero</span><span class="p">(</span><span class="s2">"v"</span><span class="p">)</span>
 
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&lt;&lt;&lt; beginning V-cycle (cycle </span><span class="si">{</span><span class="n">cycle</span><span class="si">}</span><span class="s2">) &gt;&gt;&gt;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"&lt;&lt;&lt; beginning V-cycle (cycle </span><span class="si">{</span><span class="n">cycle</span><span class="si">}</span><span class="s2">) &gt;&gt;&gt;</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
 
             <span class="c1"># do V-cycles through the entire hierarchy</span>
             <span class="n">level</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">nlevels</span><span class="o">-</span><span class="mi">1</span>
@@ -1140,15 +1140,15 @@
             <span class="c1"># determine convergence</span>
             <span class="n">soln</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">nlevels</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
 
-            <span class="n">diff</span> <span class="o">=</span> <span class="p">(</span><span class="n">soln</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;v&quot;</span><span class="p">)</span> <span class="o">-</span> <span class="n">old_phi</span><span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="n">soln</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;v&quot;</span><span class="p">)</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">small</span><span class="p">)</span>
+            <span class="n">diff</span> <span class="o">=</span> <span class="p">(</span><span class="n">soln</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"v"</span><span class="p">)</span> <span class="o">-</span> <span class="n">old_phi</span><span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="n">soln</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"v"</span><span class="p">)</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">small</span><span class="p">)</span>
             <span class="n">relative_error</span> <span class="o">=</span> <span class="n">diff</span><span class="o">.</span><span class="n">norm</span><span class="p">()</span>
 
-            <span class="n">old_phi</span> <span class="o">=</span> <span class="n">soln</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;v&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+            <span class="n">old_phi</span> <span class="o">=</span> <span class="n">soln</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"v"</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 
             <span class="c1"># compute the residual error, relative to the source norm</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_compute_residual</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nlevels</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
             <span class="n">fp</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span>
-            <span class="n">r</span> <span class="o">=</span> <span class="n">fp</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;r&quot;</span><span class="p">)</span>
+            <span class="n">r</span> <span class="o">=</span> <span class="n">fp</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"r"</span><span class="p">)</span>
 
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">source_norm</span> <span class="o">!=</span> <span class="mf">0.0</span><span class="p">:</span>
                 <span class="n">residual_error</span> <span class="o">=</span> <span class="n">r</span><span class="o">.</span><span class="n">norm</span><span class="p">()</span><span class="o">/</span><span class="bp">self</span><span class="o">.</span><span class="n">source_norm</span>
@@ -1156,7 +1156,7 @@
                 <span class="n">residual_error</span> <span class="o">=</span> <span class="n">r</span><span class="o">.</span><span class="n">norm</span><span class="p">()</span>
 
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;cycle </span><span class="si">{}</span><span class="s2">: relative err = </span><span class="si">{}</span><span class="s2">, residual err = </span><span class="si">{}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">"cycle </span><span class="si">{}</span><span class="s2">: relative err = </span><span class="si">{}</span><span class="s2">, residual err = </span><span class="si">{}</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
                     <span class="n">cycle</span><span class="p">,</span> <span class="n">relative_error</span><span class="p">,</span> <span class="n">residual_error</span><span class="p">))</span>
 
             <span class="n">cycle</span> <span class="o">+=</span> <span class="mi">1</span>
@@ -1164,22 +1164,22 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">num_cycles</span> <span class="o">=</span> <span class="n">cycle</span><span class="o">-</span><span class="mi">1</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">relative_error</span> <span class="o">=</span> <span class="n">relative_error</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">residual_error</span> <span class="o">=</span> <span class="n">residual_error</span>
-        <span class="n">fp</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">&quot;v&quot;</span><span class="p">)</span></div>
+        <span class="n">fp</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">"v"</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="CellCenterMG2d.v_cycle">
 <a class="viewcode-back" href="../../../pyro.multigrid.html#pyro.multigrid.MG.CellCenterMG2d.v_cycle">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">v_cycle</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">level</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Perform a V-cycle for a single 2-level solve.  This is applied</span>
 <span class="sd">        recursively do V-cycle through the entire hierarchy.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="k">if</span> <span class="n">level</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
 
             <span class="bp">self</span><span class="o">.</span><span class="n">current_level</span> <span class="o">=</span> <span class="n">level</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">up_or_down</span> <span class="o">=</span> <span class="s2">&quot;down&quot;</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">up_or_down</span> <span class="o">=</span> <span class="s2">"down"</span>
 
             <span class="c1"># pointers to the fine and coarse data</span>
             <span class="n">fp</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span>
@@ -1187,7 +1187,7 @@
 
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_compute_residual</span><span class="p">(</span><span class="n">level</span><span class="p">)</span>
-                <span class="n">orig_resid</span> <span class="o">=</span> <span class="n">fp</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;r&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">norm</span><span class="p">()</span>
+                <span class="n">orig_resid</span> <span class="o">=</span> <span class="n">fp</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"r"</span><span class="p">)</span><span class="o">.</span><span class="n">norm</span><span class="p">()</span>
 
             <span class="c1"># smooth on the current level</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">smooth</span><span class="p">(</span><span class="n">level</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">nsmooth</span><span class="p">)</span>
@@ -1196,44 +1196,44 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">_compute_residual</span><span class="p">(</span><span class="n">level</span><span class="p">)</span>
 
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span><span class="p">:</span>
-                <span class="n">new_resid</span> <span class="o">=</span> <span class="n">fp</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;r&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">norm</span><span class="p">()</span>
+                <span class="n">new_resid</span> <span class="o">=</span> <span class="n">fp</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"r"</span><span class="p">)</span><span class="o">.</span><span class="n">norm</span><span class="p">()</span>
                 <span class="n">nx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">nx</span>
-                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  level = </span><span class="si">{</span><span class="n">level</span><span class="si">:</span><span class="s2">2</span><span class="si">}</span><span class="s2">, nx = </span><span class="si">{</span><span class="n">nx</span><span class="si">:</span><span class="s2">4</span><span class="si">}</span><span class="s2">, residual change: </span><span class="si">{</span><span class="n">orig_resid</span><span class="si">:</span><span class="s2">11.6g</span><span class="si">}</span><span class="s2"> → </span><span class="si">{</span><span class="n">new_resid</span><span class="si">:</span><span class="s2">11.6g</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  level = </span><span class="si">{</span><span class="n">level</span><span class="si">:</span><span class="s2">2</span><span class="si">}</span><span class="s2">, nx = </span><span class="si">{</span><span class="n">nx</span><span class="si">:</span><span class="s2">4</span><span class="si">}</span><span class="s2">, residual change: </span><span class="si">{</span><span class="n">orig_resid</span><span class="si">:</span><span class="s2">11.6g</span><span class="si">}</span><span class="s2"> → </span><span class="si">{</span><span class="n">new_resid</span><span class="si">:</span><span class="s2">11.6g</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
             <span class="c1"># restrict the residual down to the RHS of the coarser level</span>
-            <span class="n">f_coarse</span> <span class="o">=</span> <span class="n">cp</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;f&quot;</span><span class="p">)</span>
-            <span class="n">f_coarse</span><span class="o">.</span><span class="n">v</span><span class="p">()[:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">fp</span><span class="o">.</span><span class="n">restrict</span><span class="p">(</span><span class="s2">&quot;r&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">v</span><span class="p">()</span>
+            <span class="n">f_coarse</span> <span class="o">=</span> <span class="n">cp</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"f"</span><span class="p">)</span>
+            <span class="n">f_coarse</span><span class="o">.</span><span class="n">v</span><span class="p">()[:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">fp</span><span class="o">.</span><span class="n">restrict</span><span class="p">(</span><span class="s2">"r"</span><span class="p">)</span><span class="o">.</span><span class="n">v</span><span class="p">()</span>
 
             <span class="c1"># solve the coarse problem</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">v_cycle</span><span class="p">(</span><span class="n">level</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
 
             <span class="c1"># ascending part</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">current_level</span> <span class="o">=</span> <span class="n">level</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">up_or_down</span> <span class="o">=</span> <span class="s2">&quot;up&quot;</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">up_or_down</span> <span class="o">=</span> <span class="s2">"up"</span>
 
             <span class="n">fp</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span>
             <span class="n">cp</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
 
             <span class="c1"># prolong the error up from the coarse grid</span>
-            <span class="n">e</span> <span class="o">=</span> <span class="n">cp</span><span class="o">.</span><span class="n">prolong</span><span class="p">(</span><span class="s2">&quot;v&quot;</span><span class="p">)</span>
+            <span class="n">e</span> <span class="o">=</span> <span class="n">cp</span><span class="o">.</span><span class="n">prolong</span><span class="p">(</span><span class="s2">"v"</span><span class="p">)</span>
 
             <span class="c1"># correct the solution on the current grid</span>
-            <span class="n">v</span> <span class="o">=</span> <span class="n">fp</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;v&quot;</span><span class="p">)</span>
+            <span class="n">v</span> <span class="o">=</span> <span class="n">fp</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"v"</span><span class="p">)</span>
             <span class="n">v</span><span class="o">.</span><span class="n">v</span><span class="p">()[:,</span> <span class="p">:]</span> <span class="o">+=</span> <span class="n">e</span><span class="o">.</span><span class="n">v</span><span class="p">()</span>
 
-            <span class="n">fp</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">&quot;v&quot;</span><span class="p">)</span>
+            <span class="n">fp</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">"v"</span><span class="p">)</span>
 
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_compute_residual</span><span class="p">(</span><span class="n">level</span><span class="p">)</span>
-                <span class="n">orig_resid</span> <span class="o">=</span> <span class="n">fp</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;r&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">norm</span><span class="p">()</span>
+                <span class="n">orig_resid</span> <span class="o">=</span> <span class="n">fp</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"r"</span><span class="p">)</span><span class="o">.</span><span class="n">norm</span><span class="p">()</span>
 
             <span class="c1"># smooth</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">smooth</span><span class="p">(</span><span class="n">level</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">nsmooth</span><span class="p">)</span>
 
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span><span class="p">:</span>
-                <span class="n">new_resid</span> <span class="o">=</span> <span class="n">fp</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;r&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">norm</span><span class="p">()</span>
+                <span class="n">new_resid</span> <span class="o">=</span> <span class="n">fp</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"r"</span><span class="p">)</span><span class="o">.</span><span class="n">norm</span><span class="p">()</span>
                 <span class="n">nx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">nx</span>
-                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  level = </span><span class="si">{</span><span class="n">level</span><span class="si">:</span><span class="s2">2</span><span class="si">}</span><span class="s2">, nx = </span><span class="si">{</span><span class="n">nx</span><span class="si">:</span><span class="s2">4</span><span class="si">}</span><span class="s2">, residual change: </span><span class="si">{</span><span class="n">orig_resid</span><span class="si">:</span><span class="s2">11.6g</span><span class="si">}</span><span class="s2"> → </span><span class="si">{</span><span class="n">new_resid</span><span class="si">:</span><span class="s2">11.6g</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  level = </span><span class="si">{</span><span class="n">level</span><span class="si">:</span><span class="s2">2</span><span class="si">}</span><span class="s2">, nx = </span><span class="si">{</span><span class="n">nx</span><span class="si">:</span><span class="s2">4</span><span class="si">}</span><span class="s2">, residual change: </span><span class="si">{</span><span class="n">orig_resid</span><span class="si">:</span><span class="s2">11.6g</span><span class="si">}</span><span class="s2"> → </span><span class="si">{</span><span class="n">new_resid</span><span class="si">:</span><span class="s2">11.6g</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="k">else</span><span class="p">:</span>
             <span class="c1"># bottom solve: solve the discrete coarse problem.  We</span>
@@ -1241,14 +1241,14 @@
             <span class="c1"># (like CG), but since we are 2x2 by design at this point,</span>
             <span class="c1"># we will just smooth</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  bottom solve&quot;</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">"  bottom solve"</span><span class="p">)</span>
 
             <span class="bp">self</span><span class="o">.</span><span class="n">current_level</span> <span class="o">=</span> <span class="n">level</span>
             <span class="n">bp</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grids</span><span class="p">[</span><span class="n">level</span><span class="p">]</span>
 
             <span class="bp">self</span><span class="o">.</span><span class="n">smooth</span><span class="p">(</span><span class="n">level</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">nsmooth_bottom</span><span class="p">)</span>
 
-            <span class="n">bp</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">&quot;v&quot;</span><span class="p">)</span></div>
+            <span class="n">bp</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">"v"</span><span class="p">)</span></div>
 </div>
 
 </pre></div>

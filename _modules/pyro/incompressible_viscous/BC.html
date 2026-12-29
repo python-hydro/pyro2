@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>pyro.incompressible_viscous.BC &#8212; pyro 4.5.0.post18+gadaf5c59b documentation</title>
+    <title>pyro.incompressible_viscous.BC &#8212; pyro 4.5.1.post1+g478aebfc6 documentation</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../../_static/documentation_options.js?v=f4f09803"></script>
+    <script src="../../../_static/documentation_options.js?v=a6ae5bfe"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -440,10 +440,10 @@
                 <article class="bd-article">
                   
   <h1>Source code for pyro.incompressible_viscous.BC</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""</span>
 <span class="sd">Solver-specific boundary conditions.  Here, in particular, we</span>
-<span class="sd">implement a &quot;moving-lid&quot; option, i.e. fixed tangential velocity at a wall.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">implement a "moving-lid" option, i.e. fixed tangential velocity at a wall.</span>
+<span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyro.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">msg</span>
 
@@ -451,47 +451,47 @@
 <div class="viewcode-block" id="user">
 <a class="viewcode-back" href="../../../pyro.incompressible_viscous.html#pyro.incompressible_viscous.BC.user">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">user</span><span class="p">(</span><span class="n">bc_name</span><span class="p">,</span> <span class="n">bc_edge</span><span class="p">,</span> <span class="n">variable</span><span class="p">,</span> <span class="n">ccdata</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    A moving lid boundary. This fixes the tangent velocity at the boundary</span>
 <span class="sd">    to 1, and the y-velocity to 0.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    bc_name : {&#39;moving_lid&#39;}</span>
+<span class="sd">    bc_name : {'moving_lid'}</span>
 <span class="sd">        The descriptive name for the boundary condition -- this allows</span>
 <span class="sd">        for pyro to have multiple types of user-supplied boundary</span>
-<span class="sd">        conditions.  For this module, it needs to be &#39;moving_lid&#39;.</span>
-<span class="sd">    bc_edge : {&#39;ylb&#39;, &#39;yrb&#39;, &#39;xlb&#39;, &#39;xrb}</span>
+<span class="sd">        conditions.  For this module, it needs to be 'moving_lid'.</span>
+<span class="sd">    bc_edge : {'ylb', 'yrb', 'xlb', 'xrb}</span>
 <span class="sd">        The boundary to update: ylb = lower y; yrb = upper y.</span>
 <span class="sd">        xlb = left x; xrb = right x</span>
 <span class="sd">    ccdata : CellCenterData2d object</span>
 <span class="sd">        The data object</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">myg</span> <span class="o">=</span> <span class="n">ccdata</span><span class="o">.</span><span class="n">grid</span>
 
-    <span class="k">if</span> <span class="n">bc_name</span> <span class="o">==</span> <span class="s2">&quot;moving_lid&quot;</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">bc_name</span> <span class="o">==</span> <span class="s2">"moving_lid"</span><span class="p">:</span>
 
-        <span class="k">if</span> <span class="n">bc_edge</span> <span class="o">==</span> <span class="s2">&quot;yrb&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">bc_edge</span> <span class="o">==</span> <span class="s2">"yrb"</span><span class="p">:</span>
 
-            <span class="k">if</span> <span class="n">variable</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;x-velocity&quot;</span><span class="p">,</span> <span class="s2">&quot;u&quot;</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">variable</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"x-velocity"</span><span class="p">,</span> <span class="s2">"u"</span><span class="p">):</span>
                 <span class="n">v</span> <span class="o">=</span> <span class="n">ccdata</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="n">variable</span><span class="p">)</span>
                 <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">myg</span><span class="o">.</span><span class="n">jhi</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="n">myg</span><span class="o">.</span><span class="n">jhi</span><span class="o">+</span><span class="n">myg</span><span class="o">.</span><span class="n">ng</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
                     <span class="n">v</span><span class="p">[:,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>  <span class="c1"># unit velocity</span>
 
-            <span class="k">elif</span> <span class="n">variable</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;y-velocity&quot;</span><span class="p">,</span> <span class="s2">&quot;v&quot;</span><span class="p">):</span>
+            <span class="k">elif</span> <span class="n">variable</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"y-velocity"</span><span class="p">,</span> <span class="s2">"v"</span><span class="p">):</span>
                 <span class="n">v</span> <span class="o">=</span> <span class="n">ccdata</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="n">variable</span><span class="p">)</span>
                 <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">myg</span><span class="o">.</span><span class="n">jhi</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="n">myg</span><span class="o">.</span><span class="n">jhi</span><span class="o">+</span><span class="n">myg</span><span class="o">.</span><span class="n">ng</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
                     <span class="n">v</span><span class="p">[:,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
 
             <span class="k">else</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">&quot;variable not defined&quot;</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">"variable not defined"</span><span class="p">)</span>
 
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">msg</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s2">&quot;error: moving_lid BC only implemented for &#39;yrb&#39; (top boundary)&quot;</span><span class="p">)</span>
+            <span class="n">msg</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s2">"error: moving_lid BC only implemented for 'yrb' (top boundary)"</span><span class="p">)</span>
 
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">msg</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;error: bc type </span><span class="si">{</span><span class="n">bc_name</span><span class="si">}</span><span class="s2"> not supported&quot;</span><span class="p">)</span></div>
+        <span class="n">msg</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="sa">f</span><span class="s2">"error: bc type </span><span class="si">{</span><span class="n">bc_name</span><span class="si">}</span><span class="s2"> not supported"</span><span class="p">)</span></div>
 
 </pre></div>
 

@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Running &#8212; pyro 4.5.0.post18+gadaf5c59b documentation</title>
+    <title>Running &#8212; pyro 4.5.1.post1+g478aebfc6 documentation</title>
   
   
   
@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="_static/documentation_options.js?v=f4f09803"></script>
+    <script src="_static/documentation_options.js?v=a6ae5bfe"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -583,8 +583,8 @@ by carrying out the following steps:</p>
 <p>For example, if we wished to use the <a class="reference internal" href="pyro.compressible.html#module-pyro.compressible" title="pyro.compressible"><code class="xref py py-mod docutils literal notranslate"><span class="pre">compressible</span></code></a> solver to run the
 Kelvin-Helmholtz problem <code class="docutils literal notranslate"><span class="pre">kh</span></code>, we would do the following:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pyro</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pyro</span>
-<span class="n">p</span> <span class="o">=</span> <span class="n">Pyro</span><span class="p">(</span><span class="s2">&quot;compressible&quot;</span><span class="p">)</span>
-<span class="n">p</span><span class="o">.</span><span class="n">initialize_problem</span><span class="p">(</span><span class="s2">&quot;kh&quot;</span><span class="p">)</span>
+<span class="n">p</span> <span class="o">=</span> <span class="n">Pyro</span><span class="p">(</span><span class="s2">"compressible"</span><span class="p">)</span>
+<span class="n">p</span><span class="o">.</span><span class="n">initialize_problem</span><span class="p">(</span><span class="s2">"kh"</span><span class="p">)</span>
 <span class="n">p</span><span class="o">.</span><span class="n">run_sim</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -609,8 +609,8 @@ simply print the <code class="docutils literal notranslate"><span class="pre">Py
 </div>
 <p>For example, if we wished to turn on
 verbosity for the previous example, we would do:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">parameters</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;driver.verbose&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">}</span>
-<span class="n">p</span><span class="o">.</span><span class="n">initialize_problem</span><span class="p">(</span><span class="s2">&quot;kh&quot;</span><span class="p">,</span> <span class="n">inputs_dict</span><span class="o">=</span><span class="n">parameters</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">parameters</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"driver.verbose"</span><span class="p">:</span> <span class="mi">1</span><span class="p">}</span>
+<span class="n">p</span><span class="o">.</span><span class="n">initialize_problem</span><span class="p">(</span><span class="s2">"kh"</span><span class="p">,</span> <span class="n">inputs_dict</span><span class="o">=</span><span class="n">parameters</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>It’s possible to evolve the simulation forward timestep by timestep manually using
@@ -651,9 +651,9 @@ parameters. You can setup the runtime parameters, parse an inputs
 file, and access the value of a parameter (<code class="docutils literal notranslate"><span class="pre">hydro.cfl</span></code> in this example)
 as:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">rp</span> <span class="o">=</span> <span class="n">RuntimeParameters</span><span class="p">()</span>
-<span class="n">rp</span><span class="o">.</span><span class="n">load_params</span><span class="p">(</span><span class="s2">&quot;inputs.test&quot;</span><span class="p">)</span>
+<span class="n">rp</span><span class="o">.</span><span class="n">load_params</span><span class="p">(</span><span class="s2">"inputs.test"</span><span class="p">)</span>
 <span class="o">...</span>
-<span class="n">cfl</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;hydro.cfl&quot;</span><span class="p">)</span>
+<span class="n">cfl</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"hydro.cfl"</span><span class="p">)</span>
 </pre></div>
 </div>
 <div class="admonition tip">

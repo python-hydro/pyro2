@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Convergence of the compressible solvers &#8212; pyro 4.5.0.post18+gadaf5c59b documentation</title>
+    <title>Convergence of the compressible solvers &#8212; pyro 4.5.1.post1+g478aebfc6 documentation</title>
   
   
   
@@ -43,7 +43,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="_static/documentation_options.js?v=f4f09803"></script>
+    <script src="_static/documentation_options.js?v=a6ae5bfe"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -571,9 +571,9 @@
 
 <span class="k">for</span> <span class="n">N</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">32</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">128</span><span class="p">,</span> <span class="mi">256</span><span class="p">]:</span>
     <span class="n">dt</span> <span class="o">=</span> <span class="n">timestep</span><span class="p">(</span><span class="n">N</span><span class="p">)</span>
-    <span class="n">params</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;driver.fix_dt&quot;</span><span class="p">:</span> <span class="n">dt</span><span class="p">,</span> <span class="s2">&quot;mesh.nx&quot;</span><span class="p">:</span> <span class="n">N</span><span class="p">,</span> <span class="s2">&quot;mesh.ny&quot;</span><span class="p">:</span> <span class="n">N</span><span class="p">}</span>
-    <span class="n">p</span> <span class="o">=</span> <span class="n">Pyro</span><span class="p">(</span><span class="s2">&quot;compressible&quot;</span><span class="p">)</span>
-    <span class="n">p</span><span class="o">.</span><span class="n">initialize_problem</span><span class="p">(</span><span class="n">problem_name</span><span class="o">=</span><span class="s2">&quot;acoustic_pulse&quot;</span><span class="p">,</span> <span class="n">inputs_dict</span><span class="o">=</span><span class="n">params</span><span class="p">)</span>
+    <span class="n">params</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"driver.fix_dt"</span><span class="p">:</span> <span class="n">dt</span><span class="p">,</span> <span class="s2">"mesh.nx"</span><span class="p">:</span> <span class="n">N</span><span class="p">,</span> <span class="s2">"mesh.ny"</span><span class="p">:</span> <span class="n">N</span><span class="p">}</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">Pyro</span><span class="p">(</span><span class="s2">"compressible"</span><span class="p">)</span>
+    <span class="n">p</span><span class="o">.</span><span class="n">initialize_problem</span><span class="p">(</span><span class="n">problem_name</span><span class="o">=</span><span class="s2">"acoustic_pulse"</span><span class="p">,</span> <span class="n">inputs_dict</span><span class="o">=</span><span class="n">params</span><span class="p">)</span>
     <span class="n">p</span><span class="o">.</span><span class="n">run_sim</span><span class="p">()</span>
     <span class="n">sims</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
 </pre></div>
@@ -585,7 +585,7 @@
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">pairwise</span>
-<span class="n">var</span> <span class="o">=</span> <span class="s2">&quot;density&quot;</span>
+<span class="n">var</span> <span class="o">=</span> <span class="s2">"density"</span>
 </pre></div>
 </div>
 </div>
@@ -597,7 +597,7 @@
     <span class="n">cvar</span> <span class="o">=</span> <span class="n">coarse</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="n">var</span><span class="p">)</span>
     <span class="n">fvar</span> <span class="o">=</span> <span class="n">fine</span><span class="o">.</span><span class="n">sim</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">restrict</span><span class="p">(</span><span class="n">var</span><span class="p">)</span>
     <span class="n">e</span> <span class="o">=</span> <span class="n">cvar</span> <span class="o">-</span> <span class="n">fvar</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">fine</span><span class="o">.</span><span class="n">get_grid</span><span class="p">()</span><span class="o">.</span><span class="n">nx</span><span class="si">:</span><span class="s2">3</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="n">coarse</span><span class="o">.</span><span class="n">get_grid</span><span class="p">()</span><span class="o">.</span><span class="n">nx</span><span class="si">:</span><span class="s2">3</span><span class="si">}</span><span class="s2"> : </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">norm</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">fine</span><span class="o">.</span><span class="n">get_grid</span><span class="p">()</span><span class="o">.</span><span class="n">nx</span><span class="si">:</span><span class="s2">3</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="n">coarse</span><span class="o">.</span><span class="n">get_grid</span><span class="p">()</span><span class="o">.</span><span class="n">nx</span><span class="si">:</span><span class="s2">3</span><span class="si">}</span><span class="s2"> : </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">norm</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -606,9 +606,9 @@
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
- 64 -&gt;  32 : 0.0002674195946900653
-128 -&gt;  64 : 5.7696409241208797e-05
-256 -&gt; 128 : 1.3860268814816614e-05
+ 64 -&gt;  32 : 0.00026744480411992715
+128 -&gt;  64 : 5.770269250109435e-05
+256 -&gt; 128 : 1.3861797007752008e-05
 </pre></div></div>
 </div>
 <p>We see that the error is dropping by a factor of ~4 each time, indicating 2nd order convergence.</p>
@@ -624,9 +624,9 @@
 
 <span class="k">for</span> <span class="n">N</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">32</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">128</span><span class="p">,</span> <span class="mi">256</span><span class="p">]:</span>
     <span class="n">dt</span> <span class="o">=</span> <span class="n">timestep</span><span class="p">(</span><span class="n">N</span><span class="p">)</span>
-    <span class="n">params</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;driver.fix_dt&quot;</span><span class="p">:</span> <span class="n">dt</span><span class="p">,</span> <span class="s2">&quot;mesh.nx&quot;</span><span class="p">:</span> <span class="n">N</span><span class="p">,</span> <span class="s2">&quot;mesh.ny&quot;</span><span class="p">:</span> <span class="n">N</span><span class="p">}</span>
-    <span class="n">p</span> <span class="o">=</span> <span class="n">Pyro</span><span class="p">(</span><span class="s2">&quot;compressible_fv4&quot;</span><span class="p">)</span>
-    <span class="n">p</span><span class="o">.</span><span class="n">initialize_problem</span><span class="p">(</span><span class="n">problem_name</span><span class="o">=</span><span class="s2">&quot;acoustic_pulse&quot;</span><span class="p">,</span> <span class="n">inputs_dict</span><span class="o">=</span><span class="n">params</span><span class="p">)</span>
+    <span class="n">params</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"driver.fix_dt"</span><span class="p">:</span> <span class="n">dt</span><span class="p">,</span> <span class="s2">"mesh.nx"</span><span class="p">:</span> <span class="n">N</span><span class="p">,</span> <span class="s2">"mesh.ny"</span><span class="p">:</span> <span class="n">N</span><span class="p">}</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">Pyro</span><span class="p">(</span><span class="s2">"compressible_fv4"</span><span class="p">)</span>
+    <span class="n">p</span><span class="o">.</span><span class="n">initialize_problem</span><span class="p">(</span><span class="n">problem_name</span><span class="o">=</span><span class="s2">"acoustic_pulse"</span><span class="p">,</span> <span class="n">inputs_dict</span><span class="o">=</span><span class="n">params</span><span class="p">)</span>
     <span class="n">p</span><span class="o">.</span><span class="n">run_sim</span><span class="p">()</span>
     <span class="n">sims</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
 </pre></div>
@@ -640,7 +640,7 @@
     <span class="n">cvar</span> <span class="o">=</span> <span class="n">coarse</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="n">var</span><span class="p">)</span>
     <span class="n">fvar</span> <span class="o">=</span> <span class="n">fine</span><span class="o">.</span><span class="n">sim</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">restrict</span><span class="p">(</span><span class="n">var</span><span class="p">)</span>
     <span class="n">e</span> <span class="o">=</span> <span class="n">cvar</span> <span class="o">-</span> <span class="n">fvar</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">fine</span><span class="o">.</span><span class="n">get_grid</span><span class="p">()</span><span class="o">.</span><span class="n">nx</span><span class="si">:</span><span class="s2">3</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="n">coarse</span><span class="o">.</span><span class="n">get_grid</span><span class="p">()</span><span class="o">.</span><span class="n">nx</span><span class="si">:</span><span class="s2">3</span><span class="si">}</span><span class="s2"> : </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">norm</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">fine</span><span class="o">.</span><span class="n">get_grid</span><span class="p">()</span><span class="o">.</span><span class="n">nx</span><span class="si">:</span><span class="s2">3</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="n">coarse</span><span class="o">.</span><span class="n">get_grid</span><span class="p">()</span><span class="o">.</span><span class="n">nx</span><span class="si">:</span><span class="s2">3</span><span class="si">}</span><span class="s2"> : </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">norm</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -649,9 +649,9 @@
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
- 64 -&gt;  32 : 6.519131423273572e-05
-128 -&gt;  64 : 4.825569192556014e-06
-256 -&gt; 128 : 3.0769222917915304e-07
+ 64 -&gt;  32 : 6.519131423270478e-05
+128 -&gt;  64 : 4.825569192563109e-06
+256 -&gt; 128 : 3.0769222916973027e-07
 </pre></div></div>
 </div>
 <p>Now we see that the convergence is close to 4th order, with the error decreasing close to a factor of 16.</p>

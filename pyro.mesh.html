@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>pyro.mesh package &#8212; pyro 4.5.0.post18+gadaf5c59b documentation</title>
+    <title>pyro.mesh package &#8212; pyro 4.5.1.post1+g478aebfc6 documentation</title>
   
   
   
@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="_static/documentation_options.js?v=f4f09803"></script>
+    <script src="_static/documentation_options.js?v=a6ae5bfe"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -1034,9 +1034,9 @@ data and the grid that it lives on.</p>
 <li><p>create the data that lives on that grid:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">data</span> <span class="o">=</span> <span class="n">CellCenterData2d</span><span class="p">(</span><span class="n">grid</span><span class="p">)</span>
 
-<span class="n">bc</span> <span class="o">=</span> <span class="n">BC</span><span class="p">(</span><span class="n">xlb</span><span class="o">=</span><span class="s2">&quot;reflect&quot;</span><span class="p">,</span> <span class="n">xrb</span><span class="o">=</span><span class="s2">&quot;reflect&quot;</span><span class="p">,</span>
-       <span class="n">ylb</span><span class="o">=</span><span class="s2">&quot;outflow&quot;</span><span class="p">,</span> <span class="n">yrb</span><span class="o">=</span><span class="s2">&quot;outflow&quot;</span><span class="p">)</span>
-<span class="n">data</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s2">&quot;density&quot;</span><span class="p">,</span> <span class="n">bc</span><span class="p">)</span>
+<span class="n">bc</span> <span class="o">=</span> <span class="n">BC</span><span class="p">(</span><span class="n">xlb</span><span class="o">=</span><span class="s2">"reflect"</span><span class="p">,</span> <span class="n">xrb</span><span class="o">=</span><span class="s2">"reflect"</span><span class="p">,</span>
+       <span class="n">ylb</span><span class="o">=</span><span class="s2">"outflow"</span><span class="p">,</span> <span class="n">yrb</span><span class="o">=</span><span class="s2">"outflow"</span><span class="p">)</span>
+<span class="n">data</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s2">"density"</span><span class="p">,</span> <span class="n">bc</span><span class="p">)</span>
 <span class="o">...</span>
 
 <span class="n">data</span><span class="o">.</span><span class="n">create</span><span class="p">()</span>
@@ -1044,13 +1044,13 @@ data and the grid that it lives on.</p>
 </div>
 </li>
 <li><p>initialize some data:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">dens</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;density&quot;</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">dens</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"density"</span><span class="p">)</span>
 <span class="n">dens</span><span class="p">[:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="o">...</span>
 </pre></div>
 </div>
 </li>
 <li><p>fill the ghost cells:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">data</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">&quot;density&quot;</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">data</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">"density"</span><span class="p">)</span>
 </pre></div>
 </div>
 </li>
@@ -1081,8 +1081,8 @@ the data lives:</p>
 </li>
 <li><p>Register any variables that we expect to live on this patch.
 Here BC describes the boundary conditions for that variable:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">my_data</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s1">&#39;density&#39;</span><span class="p">,</span> <span class="n">BC</span><span class="p">)</span>
-<span class="n">my_data</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s1">&#39;x-momentum&#39;</span><span class="p">,</span> <span class="n">BC</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">my_data</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s1">'density'</span><span class="p">,</span> <span class="n">BC</span><span class="p">)</span>
+<span class="n">my_data</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s1">'x-momentum'</span><span class="p">,</span> <span class="n">BC</span><span class="p">)</span>
 <span class="o">...</span>
 </pre></div>
 </div>

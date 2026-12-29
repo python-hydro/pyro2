@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>pyro.burgers.problems.verify &#8212; pyro 4.5.0.post18+gadaf5c59b documentation</title>
+    <title>pyro.burgers.problems.verify &#8212; pyro 4.5.1.post1+g478aebfc6 documentation</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../../../_static/documentation_options.js?v=f4f09803"></script>
+    <script src="../../../../_static/documentation_options.js?v=a6ae5bfe"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -448,11 +448,11 @@
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">pyro.util.io_pyro</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">io</span>
 
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <span class="sd">usage: ./verify.py file1 file2</span>
-<span class="sd">Used to verify the shock speed for inviscid Burgers&#39; solver.</span>
+<span class="sd">Used to verify the shock speed for inviscid Burgers' solver.</span>
 <span class="sd">Input files should be input files from burgers/problem/test.py</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 
 <div class="viewcode-block" id="verify">
@@ -467,11 +467,11 @@
 
     <span class="n">dt</span> <span class="o">=</span> <span class="n">d2</span><span class="o">.</span><span class="n">t</span> <span class="o">-</span> <span class="n">d1</span><span class="o">.</span><span class="n">t</span>
 
-    <span class="n">u1</span> <span class="o">=</span> <span class="n">d1</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;x-velocity&quot;</span><span class="p">)</span>
-    <span class="n">u2</span> <span class="o">=</span> <span class="n">d2</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;x-velocity&quot;</span><span class="p">)</span>
+    <span class="n">u1</span> <span class="o">=</span> <span class="n">d1</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"x-velocity"</span><span class="p">)</span>
+    <span class="n">u2</span> <span class="o">=</span> <span class="n">d2</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"x-velocity"</span><span class="p">)</span>
 
-    <span class="n">v1</span> <span class="o">=</span> <span class="n">d1</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;y-velocity&quot;</span><span class="p">)</span>
-    <span class="n">v2</span> <span class="o">=</span> <span class="n">d2</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;y-velocity&quot;</span><span class="p">)</span>
+    <span class="n">v1</span> <span class="o">=</span> <span class="n">d1</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"y-velocity"</span><span class="p">)</span>
+    <span class="n">v2</span> <span class="o">=</span> <span class="n">d2</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"y-velocity"</span><span class="p">)</span>
 
     <span class="n">grid</span> <span class="o">=</span> <span class="n">d1</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">x</span><span class="p">[</span><span class="n">d1</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">ilo</span><span class="p">:</span><span class="n">d1</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">ihi</span><span class="p">]</span>
 
@@ -509,17 +509,17 @@
     <span class="n">dx</span> <span class="o">=</span> <span class="n">disconX1</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">disconX2</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
     <span class="n">shock_speed_sim</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="p">(</span><span class="n">dx</span><span class="o">/</span><span class="n">dt</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">dx</span><span class="o">/</span><span class="n">dt</span><span class="p">))</span>
 
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Theoretical shock speed is: </span><span class="si">{</span><span class="n">shock_speed_theo</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Shock speed from simulation is: </span><span class="si">{</span><span class="n">shock_speed_sim</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Theoretical shock speed is: </span><span class="si">{</span><span class="n">shock_speed_theo</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Shock speed from simulation is: </span><span class="si">{</span><span class="n">shock_speed_sim</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">shock_speed_sim</span><span class="p">,</span> <span class="n">shock_speed_theo</span><span class="p">):</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;SUCCESS, shock speeds match&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"SUCCESS, shock speeds match"</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;ERROR, shock speeds don&#39;t match&quot;</span><span class="p">)</span></div>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"ERROR, shock speeds don't match"</span><span class="p">)</span></div>
 
 
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
 
     <span class="n">file1_</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
     <span class="n">file2_</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>

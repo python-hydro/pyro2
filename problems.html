@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Adding a problem &#8212; pyro 4.5.0.post18+gadaf5c59b documentation</title>
+    <title>Adding a problem &#8212; pyro 4.5.1.post1+g478aebfc6 documentation</title>
   
   
   
@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="_static/documentation_options.js?v=f4f09803"></script>
+    <script src="_static/documentation_options.js?v=a6ae5bfe"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -566,13 +566,13 @@ provides the following:</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">PROBLEM_PARAMS</span></code> : this is a dictionary (it can be empty, <code class="docutils literal notranslate"><span class="pre">{}</span></code>)
 that defines the runtime parameters that are needed to this problem
 setup.  For instance, for the <code class="docutils literal notranslate"><span class="pre">compressible</span></code> <code class="docutils literal notranslate"><span class="pre">sod</span></code> problem:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">PROBLEM_PARAMS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;sod.direction&quot;</span><span class="p">:</span> <span class="s2">&quot;x&quot;</span><span class="p">,</span>
-                  <span class="s2">&quot;sod.dens_left&quot;</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
-                  <span class="s2">&quot;sod.dens_right&quot;</span><span class="p">:</span> <span class="mf">0.125</span><span class="p">,</span>
-                  <span class="s2">&quot;sod.u_left&quot;</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span>
-                  <span class="s2">&quot;sod.u_right&quot;</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span>
-                  <span class="s2">&quot;sod.p_left&quot;</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
-                  <span class="s2">&quot;sod.p_right&quot;</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">}</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">PROBLEM_PARAMS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"sod.direction"</span><span class="p">:</span> <span class="s2">"x"</span><span class="p">,</span>
+                  <span class="s2">"sod.dens_left"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
+                  <span class="s2">"sod.dens_right"</span><span class="p">:</span> <span class="mf">0.125</span><span class="p">,</span>
+                  <span class="s2">"sod.u_left"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span>
+                  <span class="s2">"sod.u_right"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span>
+                  <span class="s2">"sod.p_left"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
+                  <span class="s2">"sod.p_right"</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">}</span>
 </pre></div>
 </div>
 <p>Each key in the dictionary should be of the form

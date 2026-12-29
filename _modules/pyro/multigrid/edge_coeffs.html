@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>pyro.multigrid.edge_coeffs &#8212; pyro 4.5.0.post18+gadaf5c59b documentation</title>
+    <title>pyro.multigrid.edge_coeffs &#8212; pyro 4.5.1.post1+g478aebfc6 documentation</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../../_static/documentation_options.js?v=f4f09803"></script>
+    <script src="../../../_static/documentation_options.js?v=a6ae5bfe"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -443,10 +443,10 @@
 <div class="viewcode-block" id="EdgeCoeffs">
 <a class="viewcode-back" href="../../../pyro.multigrid.html#pyro.multigrid.edge_coeffs.EdgeCoeffs">[docs]</a>
 <span></span><span class="k">class</span><span class="w"> </span><span class="nc">EdgeCoeffs</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    a simple container class to hold edge-centered coefficients</span>
 <span class="sd">    and restrict them to coarse levels</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">eta</span><span class="p">,</span> <span class="n">empty</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">grid</span> <span class="o">=</span> <span class="n">g</span>
@@ -455,7 +455,7 @@
             <span class="n">eta_x</span> <span class="o">=</span> <span class="n">g</span><span class="o">.</span><span class="n">scratch_array</span><span class="p">()</span>
             <span class="n">eta_y</span> <span class="o">=</span> <span class="n">g</span><span class="o">.</span><span class="n">scratch_array</span><span class="p">()</span>
 
-            <span class="c1"># the eta&#39;s are defined on the interfaces, so</span>
+            <span class="c1"># the eta's are defined on the interfaces, so</span>
             <span class="c1"># eta_x[i,j] will be eta_{i-1/2,j} and</span>
             <span class="c1"># eta_y[i,j] will be eta_{i,j-1/2}</span>
 
@@ -473,10 +473,10 @@
 <div class="viewcode-block" id="EdgeCoeffs.restrict">
 <a class="viewcode-back" href="../../../pyro.multigrid.html#pyro.multigrid.edge_coeffs.EdgeCoeffs.restrict">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">restrict</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        restrict the edge values to a coarser grid.  Return a new</span>
 <span class="sd">        EdgeCoeffs object</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="n">cg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">coarse_like</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
 

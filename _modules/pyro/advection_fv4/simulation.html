@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>pyro.advection_fv4.simulation &#8212; pyro 4.5.0.post18+gadaf5c59b documentation</title>
+    <title>pyro.advection_fv4.simulation &#8212; pyro 4.5.1.post1+g478aebfc6 documentation</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../../_static/documentation_options.js?v=f4f09803"></script>
+    <script src="../../../_static/documentation_options.js?v=a6ae5bfe"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -455,24 +455,24 @@
 <div class="viewcode-block" id="Simulation.initialize">
 <a class="viewcode-back" href="../../../pyro.advection_fv4.html#pyro.advection_fv4.simulation.Simulation.initialize">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">initialize</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Initialize the grid and variables for advection and set the initial</span>
 <span class="sd">        conditions for the chosen problem.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="n">my_grid</span> <span class="o">=</span> <span class="n">grid_setup</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="p">,</span> <span class="n">ng</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
 
         <span class="c1"># create the variables</span>
         <span class="n">my_data</span> <span class="o">=</span> <span class="n">fv</span><span class="o">.</span><span class="n">FV2d</span><span class="p">(</span><span class="n">my_grid</span><span class="p">)</span>
         <span class="n">bc</span> <span class="o">=</span> <span class="n">bc_setup</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
-        <span class="n">my_data</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s2">&quot;density&quot;</span><span class="p">,</span> <span class="n">bc</span><span class="p">)</span>
+        <span class="n">my_data</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s2">"density"</span><span class="p">,</span> <span class="n">bc</span><span class="p">)</span>
         <span class="n">my_data</span><span class="o">.</span><span class="n">create</span><span class="p">()</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span> <span class="o">=</span> <span class="n">my_data</span>
 
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;particles.do_particles&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
-            <span class="n">n_particles</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;particles.n_particles&quot;</span><span class="p">)</span>
-            <span class="n">particle_generator</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;particles.particle_generator&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"particles.do_particles"</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">n_particles</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"particles.n_particles"</span><span class="p">)</span>
+            <span class="n">particle_generator</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"particles.particle_generator"</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">particles</span> <span class="o">=</span> <span class="n">particles</span><span class="o">.</span><span class="n">Particles</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="p">,</span> <span class="n">bc</span><span class="p">,</span> <span class="n">n_particles</span><span class="p">,</span> <span class="n">particle_generator</span><span class="p">)</span>
 
         <span class="c1"># now set the initial conditions for the problem</span>
@@ -482,10 +482,10 @@
 <div class="viewcode-block" id="Simulation.substep">
 <a class="viewcode-back" href="../../../pyro.advection_fv4.html#pyro.advection_fv4.simulation.Simulation.substep">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">substep</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">myd</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        take a single substep in the RK timestepping starting with the</span>
 <span class="sd">        conservative state defined as part of myd</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="c1"># this is identical to the RK version, but we need to</span>
         <span class="c1"># dupe it here to pull in the correct fluxes</span>
@@ -509,10 +509,10 @@
 <div class="viewcode-block" id="Simulation.preevolve">
 <a class="viewcode-back" href="../../../pyro.advection_fv4.html#pyro.advection_fv4.simulation.Simulation.preevolve">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">preevolve</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Since we are 4th order accurate we need to make sure that we</span>
+<span class="w">        </span><span class="sd">"""Since we are 4th order accurate we need to make sure that we</span>
 <span class="sd">        initialized with accurate zone-averages, so the preevolve for</span>
 <span class="sd">        this solver assumes that the initialization was done to</span>
-<span class="sd">        cell-centers and converts it to cell-averages.&quot;&quot;&quot;</span>
+<span class="sd">        cell-centers and converts it to cell-averages."""</span>
 
         <span class="c1"># we just initialized cell-centers, but we need to store averages</span>
         <span class="k">for</span> <span class="n">var</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">names</span><span class="p">:</span>

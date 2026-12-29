@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>pyro.swe package &#8212; pyro 4.5.0.post18+gadaf5c59b documentation</title>
+    <title>pyro.swe package &#8212; pyro 4.5.1.post1+g478aebfc6 documentation</title>
   
   
   
@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="_static/documentation_options.js?v=f4f09803"></script>
+    <script src="_static/documentation_options.js?v=a6ae5bfe"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -632,11 +632,13 @@ second-order (piecewise-linear), unsplit method of Colella 1990.</p>
 <span class="sig-prename descclassname"><span class="pre">pyro.swe.interface.</span></span><span class="sig-name descname"><span class="pre">consFlux</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">idir</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">g</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ih</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ixmom</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">iymom</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ihX</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nspec</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">U_state</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pyro/swe/interface.html#consFlux"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyro.swe.interface.consFlux" title="Link to this definition">#</a></dt>
 <dd><p>Calculate the conserved flux for the shallow water equations. In the
 x-direction, this is given by:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="o">/</span>      <span class="n">hu</span>       \
-<span class="n">F</span> <span class="o">=</span> <span class="o">|</span> <span class="n">hu</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="n">gh</span><span class="o">^</span><span class="mi">2</span><span class="o">/</span><span class="mi">2</span> <span class="o">|</span>
-    \      <span class="n">huv</span>      <span class="o">/</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">/</span>      <span class="n">hu</span>       \
 </pre></div>
 </div>
+<dl class="simple">
+<dt>F = | hu^2 + gh^2/2 |</dt><dd><p>     huv      /</p>
+</dd>
+</dl>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">

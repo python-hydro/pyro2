@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>pyro.lm_atm.LM_atm_interface &#8212; pyro 4.5.0.post18+gadaf5c59b documentation</title>
+    <title>pyro.lm_atm.LM_atm_interface &#8212; pyro 4.5.1.post1+g478aebfc6 documentation</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../../_static/documentation_options.js?v=f4f09803"></script>
+    <script src="../../../_static/documentation_options.js?v=a6ae5bfe"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -448,7 +448,7 @@
 <a class="viewcode-back" href="../../../pyro.lm_atm.html#pyro.lm_atm.LM_atm_interface.is_symmetric_pair">[docs]</a>
 <span class="nd">@njit</span><span class="p">(</span><span class="n">cache</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">is_symmetric_pair</span><span class="p">(</span><span class="n">ng</span><span class="p">,</span> <span class="n">nodal</span><span class="p">,</span> <span class="n">sl</span><span class="p">,</span> <span class="n">sr</span><span class="p">):</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""</span>
 <span class="sd">    Are sl and sr symmetric about an axis parallel with the y-axis in the center of domain the x-direction?</span>
 
 <span class="sd">    Parameters</span>
@@ -464,7 +464,7 @@
 <span class="sd">    -------</span>
 <span class="sd">    out : int</span>
 <span class="sd">        Are they symmetric? (1 = yes, 0 = no)</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">qx</span><span class="p">,</span> <span class="n">qy</span> <span class="o">=</span> <span class="n">sl</span><span class="o">.</span><span class="n">shape</span>
 
@@ -515,7 +515,7 @@
 <a class="viewcode-back" href="../../../pyro.lm_atm.html#pyro.lm_atm.LM_atm_interface.is_symmetric">[docs]</a>
 <span class="nd">@njit</span><span class="p">(</span><span class="n">cache</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">is_symmetric</span><span class="p">(</span><span class="n">ng</span><span class="p">,</span> <span class="n">nodal</span><span class="p">,</span> <span class="n">s</span><span class="p">):</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""</span>
 <span class="sd">    Is the left half of s the mirror image of the right half?</span>
 
 <span class="sd">    Parameters</span>
@@ -531,7 +531,7 @@
 <span class="sd">    -------</span>
 <span class="sd">    out : int</span>
 <span class="sd">        Is it symmetric? (1 = yes, 0 = no)</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">return</span> <span class="n">is_symmetric_pair</span><span class="p">(</span><span class="n">ng</span><span class="p">,</span> <span class="n">nodal</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span></div>
 
@@ -541,7 +541,7 @@
 <a class="viewcode-back" href="../../../pyro.lm_atm.html#pyro.lm_atm.LM_atm_interface.is_asymmetric_pair">[docs]</a>
 <span class="nd">@njit</span><span class="p">(</span><span class="n">cache</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">is_asymmetric_pair</span><span class="p">(</span><span class="n">ng</span><span class="p">,</span> <span class="n">nodal</span><span class="p">,</span> <span class="n">sl</span><span class="p">,</span> <span class="n">sr</span><span class="p">):</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""</span>
 <span class="sd">    Are sl and sr asymmetric about an axis parallel with the y-axis in the center of domain the x-direction?</span>
 
 <span class="sd">    Parameters</span>
@@ -557,7 +557,7 @@
 <span class="sd">    -------</span>
 <span class="sd">    out : int</span>
 <span class="sd">        Are they asymmetric? (1 = yes, 0 = no)</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">qx</span><span class="p">,</span> <span class="n">qy</span> <span class="o">=</span> <span class="n">sl</span><span class="o">.</span><span class="n">shape</span>
 
@@ -609,7 +609,7 @@
 <a class="viewcode-back" href="../../../pyro.lm_atm.html#pyro.lm_atm.LM_atm_interface.is_asymmetric">[docs]</a>
 <span class="nd">@njit</span><span class="p">(</span><span class="n">cache</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">is_asymmetric</span><span class="p">(</span><span class="n">ng</span><span class="p">,</span> <span class="n">nodal</span><span class="p">,</span> <span class="n">s</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Is the left half of s asymmetric to the right half?</span>
 
 <span class="sd">    Parameters</span>
@@ -625,7 +625,7 @@
 <span class="sd">    -------</span>
 <span class="sd">    out : int</span>
 <span class="sd">        Is it asymmetric? (1 = yes, 0 = no)</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">return</span> <span class="n">is_asymmetric_pair</span><span class="p">(</span><span class="n">ng</span><span class="p">,</span> <span class="n">nodal</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span></div>
 
@@ -640,7 +640,7 @@
              <span class="n">ldelta_uy</span><span class="p">,</span> <span class="n">ldelta_vy</span><span class="p">,</span>
              <span class="n">gradp_x</span><span class="p">,</span> <span class="n">gradp_y</span><span class="p">,</span>
              <span class="n">source</span><span class="p">):</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""</span>
 <span class="sd">    Calculate the MAC velocities in the x and y directions.</span>
 
 <span class="sd">    Parameters</span>
@@ -666,32 +666,32 @@
 <span class="sd">    -------</span>
 <span class="sd">    out : ndarray, ndarray</span>
 <span class="sd">        MAC velocities in the x and y directions</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="c1"># assertions</span>
-    <span class="c1"># print *, &quot;checking ldelta_ux&quot;</span>
+    <span class="c1"># print *, "checking ldelta_ux"</span>
     <span class="c1"># if (not is_asymmetric(qx, qy, ng, .false., ldelta_ux) == 1):</span>
-    <span class="c1">#    stop &#39;ldelta_ux not asymmetric&#39;</span>
+    <span class="c1">#    stop 'ldelta_ux not asymmetric'</span>
     <span class="c1">#</span>
 
-    <span class="c1"># print *, &quot;checking ldelta_uy&quot;</span>
+    <span class="c1"># print *, "checking ldelta_uy"</span>
     <span class="c1"># if (not is_symmetric(qx, qy, ng, .false., ldelta_uy) == 1):</span>
-    <span class="c1">#    stop &#39;ldelta_uy not symmetric&#39;</span>
+    <span class="c1">#    stop 'ldelta_uy not symmetric'</span>
     <span class="c1">#</span>
 
-    <span class="c1"># print *, &quot;checking ldelta_vx&quot;</span>
+    <span class="c1"># print *, "checking ldelta_vx"</span>
     <span class="c1"># if (not is_symmetric(qx, qy, ng, .false., ldelta_vx) == 1):</span>
-    <span class="c1">#    stop &#39;ldelta_vx not symmetric&#39;</span>
+    <span class="c1">#    stop 'ldelta_vx not symmetric'</span>
     <span class="c1">#</span>
 
-    <span class="c1"># print *, &quot;checking ldelta_vy&quot;</span>
+    <span class="c1"># print *, "checking ldelta_vy"</span>
     <span class="c1"># if (not is_symmetric(qx, qy, ng, .false., ldelta_vy) == 1):</span>
-    <span class="c1">#    stop &#39;ldelta_vy not symmetric&#39;</span>
+    <span class="c1">#    stop 'ldelta_vy not symmetric'</span>
     <span class="c1">#</span>
 
-    <span class="c1"># print *, &quot;checking gradp_x&quot;</span>
+    <span class="c1"># print *, "checking gradp_x"</span>
     <span class="c1"># if (not is_asymmetric(qx, qy, ng, .false., gradp_x) == 1):</span>
-    <span class="c1">#    stop &#39;gradp_x not asymmetric&#39;</span>
+    <span class="c1">#    stop 'gradp_x not asymmetric'</span>
     <span class="c1">#</span>
 
     <span class="c1"># get the full u and v left and right states (including transverse</span>
@@ -704,20 +704,20 @@
                                                                           <span class="n">gradp_x</span><span class="p">,</span> <span class="n">gradp_y</span><span class="p">,</span>
                                                                           <span class="n">source</span><span class="p">)</span>
 
-    <span class="c1"># print *, &#39;checking u_xl&#39;</span>
+    <span class="c1"># print *, 'checking u_xl'</span>
     <span class="c1"># if (not is_asymmetric_pair(qx, qy, ng, .true., u_xl, u_xr) == 1):</span>
-    <span class="c1">#    stop &#39;u_xl/r not asymmetric&#39;</span>
+    <span class="c1">#    stop 'u_xl/r not asymmetric'</span>
     <span class="c1">#</span>
 
-    <span class="c1"># Riemann problem -- this follows Burger&#39;s equation.  We don&#39;t use</span>
+    <span class="c1"># Riemann problem -- this follows Burger's equation.  We don't use</span>
     <span class="c1"># any input velocity for the upwinding.  Also, we only care about</span>
     <span class="c1"># the normal states here (u on x and v on y)</span>
     <span class="n">u_MAC</span> <span class="o">=</span> <span class="n">riemann_and_upwind</span><span class="p">(</span><span class="n">ng</span><span class="p">,</span> <span class="n">u_xl</span><span class="p">,</span> <span class="n">u_xr</span><span class="p">)</span>
     <span class="n">v_MAC</span> <span class="o">=</span> <span class="n">riemann_and_upwind</span><span class="p">(</span><span class="n">ng</span><span class="p">,</span> <span class="n">v_yl</span><span class="p">,</span> <span class="n">v_yr</span><span class="p">)</span>
 
-    <span class="c1"># print *, &#39;checking U_MAC&#39;</span>
+    <span class="c1"># print *, 'checking U_MAC'</span>
     <span class="c1"># if (not is_asymmetric(qx, qy, ng, .true., u_MAC) == 1):</span>
-    <span class="c1">#    stop &#39;u_MAC not asymmetric&#39;</span>
+    <span class="c1">#    stop 'u_MAC not asymmetric'</span>
     <span class="c1">#</span>
 
     <span class="k">return</span> <span class="n">u_MAC</span><span class="p">,</span> <span class="n">v_MAC</span></div>
@@ -735,7 +735,7 @@
            <span class="n">gradp_x</span><span class="p">,</span> <span class="n">gradp_y</span><span class="p">,</span>
            <span class="n">source</span><span class="p">,</span>
            <span class="n">u_MAC</span><span class="p">,</span> <span class="n">v_MAC</span><span class="p">):</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""</span>
 <span class="sd">    This is similar to ``mac_vels``, but it predicts the interface states</span>
 <span class="sd">    of both u and v on both interfaces, using the MAC velocities to</span>
 <span class="sd">    do the upwinding.</span>
@@ -765,7 +765,7 @@
 <span class="sd">    -------</span>
 <span class="sd">    out : ndarray, ndarray, ndarray, ndarray</span>
 <span class="sd">        x and y velocities predicted to the interfaces</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="c1"># get the full u and v left and right states (including transverse</span>
     <span class="c1"># terms) on both the x- and y-interfaces</span>
@@ -794,7 +794,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">rho_states</span><span class="p">(</span><span class="n">ng</span><span class="p">,</span> <span class="n">dx</span><span class="p">,</span> <span class="n">dy</span><span class="p">,</span> <span class="n">dt</span><span class="p">,</span>
                <span class="n">rho</span><span class="p">,</span> <span class="n">u_MAC</span><span class="p">,</span> <span class="n">v_MAC</span><span class="p">,</span>
                <span class="n">ldelta_rx</span><span class="p">,</span> <span class="n">ldelta_ry</span><span class="p">):</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""</span>
 <span class="sd">    This predicts rho to the interfaces.  We use the MAC velocities to do</span>
 <span class="sd">    the upwinding</span>
 
@@ -815,7 +815,7 @@
 <span class="sd">    -------</span>
 <span class="sd">    out : ndarray, ndarray</span>
 <span class="sd">        rho predicted to the interfaces</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">qx</span><span class="p">,</span> <span class="n">qy</span> <span class="o">=</span> <span class="n">rho</span><span class="o">.</span><span class="n">shape</span>
 
@@ -897,7 +897,7 @@
                          <span class="n">ldelta_uy</span><span class="p">,</span> <span class="n">ldelta_vy</span><span class="p">,</span>
                          <span class="n">gradp_x</span><span class="p">,</span> <span class="n">gradp_y</span><span class="p">,</span>
                          <span class="n">source</span><span class="p">):</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""</span>
 <span class="sd">    Compute the unsplit predictions of u and v on both the x- and</span>
 <span class="sd">    y-interfaces.  This includes the transverse terms.</span>
 
@@ -928,7 +928,7 @@
 <span class="sd">    out : ndarray, ndarray, ndarray, ndarray, ndarray, ndarray, ndarray, ndarray</span>
 <span class="sd">        unsplit predictions of u and v on both the x- and</span>
 <span class="sd">        y-interfaces</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">qx</span><span class="p">,</span> <span class="n">qy</span> <span class="o">=</span> <span class="n">u</span><span class="o">.</span><span class="n">shape</span>
 
@@ -950,7 +950,7 @@
     <span class="n">jhi</span> <span class="o">=</span> <span class="n">ng</span> <span class="o">+</span> <span class="n">ny</span>
 
     <span class="c1"># first predict u and v to both interfaces, considering only the normal</span>
-    <span class="c1"># part of the predictor.  These are the &#39;hat&#39; states.</span>
+    <span class="c1"># part of the predictor.  These are the 'hat' states.</span>
 
     <span class="n">dtdx</span> <span class="o">=</span> <span class="n">dt</span> <span class="o">/</span> <span class="n">dx</span>
     <span class="n">dtdy</span> <span class="o">=</span> <span class="n">dt</span> <span class="o">/</span> <span class="n">dy</span>
@@ -982,9 +982,9 @@
             <span class="n">v_yr</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">v</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">-</span> <span class="mf">0.5</span> <span class="o">*</span> \
                 <span class="p">(</span><span class="mf">1.0</span> <span class="o">+</span> <span class="n">dtdy</span> <span class="o">*</span> <span class="n">v</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span> <span class="o">*</span> <span class="n">ldelta_vy</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span>
 
-    <span class="c1"># print *, &#39;checking u_xl in states&#39;</span>
+    <span class="c1"># print *, 'checking u_xl in states'</span>
     <span class="c1"># if (not is_asymmetric_pair(qx, qy, ng, .true., u_xl, u_xr) == 1):</span>
-    <span class="c1">#    stop &#39;u_xl/r not asymmetric&#39;</span>
+    <span class="c1">#    stop 'u_xl/r not asymmetric'</span>
     <span class="c1">#</span>
 
     <span class="c1"># now get the normal advective velocities on the interfaces by solving</span>
@@ -1003,7 +1003,7 @@
     <span class="n">u_yint</span> <span class="o">=</span> <span class="n">upwind</span><span class="p">(</span><span class="n">ng</span><span class="p">,</span> <span class="n">u_yl</span><span class="p">,</span> <span class="n">u_yr</span><span class="p">,</span> <span class="n">vhat_adv</span><span class="p">)</span>
     <span class="n">v_yint</span> <span class="o">=</span> <span class="n">upwind</span><span class="p">(</span><span class="n">ng</span><span class="p">,</span> <span class="n">v_yl</span><span class="p">,</span> <span class="n">v_yr</span><span class="p">,</span> <span class="n">vhat_adv</span><span class="p">)</span>
 
-    <span class="c1"># at this point, these states are the `hat&#39; states -- they only</span>
+    <span class="c1"># at this point, these states are the `hat' states -- they only</span>
     <span class="c1"># considered the normal to the interface portion of the predictor.</span>
 
     <span class="c1"># add the transverse flux differences to the preliminary interface states</span>
@@ -1054,7 +1054,7 @@
 <a class="viewcode-back" href="../../../pyro.lm_atm.html#pyro.lm_atm.LM_atm_interface.upwind">[docs]</a>
 <span class="nd">@njit</span><span class="p">(</span><span class="n">cache</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">upwind</span><span class="p">(</span><span class="n">ng</span><span class="p">,</span> <span class="n">q_l</span><span class="p">,</span> <span class="n">q_r</span><span class="p">,</span> <span class="n">s</span><span class="p">):</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""</span>
 <span class="sd">    upwind the left and right states based on the specified input</span>
 <span class="sd">    velocity, s.  The resulting interface state is q_int</span>
 
@@ -1071,7 +1071,7 @@
 <span class="sd">    -------</span>
 <span class="sd">    q_int : ndarray</span>
 <span class="sd">        Upwinded state</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">qx</span><span class="p">,</span> <span class="n">qy</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">shape</span>
 
@@ -1103,8 +1103,8 @@
 <a class="viewcode-back" href="../../../pyro.lm_atm.html#pyro.lm_atm.LM_atm_interface.riemann">[docs]</a>
 <span class="nd">@njit</span><span class="p">(</span><span class="n">cache</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">riemann</span><span class="p">(</span><span class="n">ng</span><span class="p">,</span> <span class="n">q_l</span><span class="p">,</span> <span class="n">q_r</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    Solve the Burger&#39;s Riemann problem given the input left and right</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Solve the Burger's Riemann problem given the input left and right</span>
 <span class="sd">    states and return the state on the interface.</span>
 
 <span class="sd">    This uses the expressions from Almgren, Bell, and Szymczak 1996.</span>
@@ -1120,7 +1120,7 @@
 <span class="sd">    -------</span>
 <span class="sd">    out : ndarray</span>
 <span class="sd">        Interface state</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">qx</span><span class="p">,</span> <span class="n">qy</span> <span class="o">=</span> <span class="n">q_l</span><span class="o">.</span><span class="n">shape</span>
 
@@ -1152,12 +1152,12 @@
 <a class="viewcode-back" href="../../../pyro.lm_atm.html#pyro.lm_atm.LM_atm_interface.riemann_and_upwind">[docs]</a>
 <span class="nd">@njit</span><span class="p">(</span><span class="n">cache</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">riemann_and_upwind</span><span class="p">(</span><span class="n">ng</span><span class="p">,</span> <span class="n">q_l</span><span class="p">,</span> <span class="n">q_r</span><span class="p">):</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""</span>
 <span class="sd">    First solve the Riemann problem given q_l and q_r to give the</span>
 <span class="sd">    velocity on the interface and: use this velocity to upwind to</span>
 <span class="sd">    determine the state (q_l, q_r, or a mix) on the interface).</span>
 
-<span class="sd">    This differs from upwind, above, in that we don&#39;t take in a</span>
+<span class="sd">    This differs from upwind, above, in that we don't take in a</span>
 <span class="sd">    velocity to upwind with).</span>
 
 <span class="sd">    Parameters</span>
@@ -1171,7 +1171,7 @@
 <span class="sd">    -------</span>
 <span class="sd">    out : ndarray</span>
 <span class="sd">        Upwinded state</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">s</span> <span class="o">=</span> <span class="n">riemann</span><span class="p">(</span><span class="n">ng</span><span class="p">,</span> <span class="n">q_l</span><span class="p">,</span> <span class="n">q_r</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">upwind</span><span class="p">(</span><span class="n">ng</span><span class="p">,</span> <span class="n">q_l</span><span class="p">,</span> <span class="n">q_r</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span></div>

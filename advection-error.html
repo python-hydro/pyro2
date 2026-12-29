@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Error Measurement of the advection_fv4 Solver &#8212; pyro 4.5.0.post18+gadaf5c59b documentation</title>
+    <title>Error Measurement of the advection_fv4 Solver &#8212; pyro 4.5.1.post1+g478aebfc6 documentation</title>
   
   
   
@@ -43,7 +43,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="_static/documentation_options.js?v=f4f09803"></script>
+    <script src="_static/documentation_options.js?v=a6ae5bfe"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -551,7 +551,7 @@
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">params_all</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;driver.cfl&quot;</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">,</span> <span class="s2">&quot;driver.max_steps&quot;</span><span class="p">:</span> <span class="mi">5000</span><span class="p">}</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">params_all</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"driver.cfl"</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">,</span> <span class="s2">"driver.max_steps"</span><span class="p">:</span> <span class="mi">5000</span><span class="p">}</span>
 </pre></div>
 </div>
 </div>
@@ -561,13 +561,13 @@
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">N</span> <span class="ow">in</span> <span class="n">nzones</span><span class="p">:</span>
-    <span class="n">params</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;mesh.nx&quot;</span><span class="p">:</span> <span class="n">N</span><span class="p">,</span> <span class="s2">&quot;mesh.ny&quot;</span><span class="p">:</span> <span class="n">N</span><span class="p">}</span>
-    <span class="n">p</span> <span class="o">=</span> <span class="n">Pyro</span><span class="p">(</span><span class="s2">&quot;advection_fv4&quot;</span><span class="p">)</span>
-    <span class="n">p</span><span class="o">.</span><span class="n">initialize_problem</span><span class="p">(</span><span class="n">problem_name</span><span class="o">=</span><span class="s2">&quot;smooth&quot;</span><span class="p">,</span> <span class="n">inputs_dict</span><span class="o">=</span><span class="n">params</span><span class="o">|</span><span class="n">params_all</span><span class="p">)</span>
-    <span class="n">a_init</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;density&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">params</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"mesh.nx"</span><span class="p">:</span> <span class="n">N</span><span class="p">,</span> <span class="s2">"mesh.ny"</span><span class="p">:</span> <span class="n">N</span><span class="p">}</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">Pyro</span><span class="p">(</span><span class="s2">"advection_fv4"</span><span class="p">)</span>
+    <span class="n">p</span><span class="o">.</span><span class="n">initialize_problem</span><span class="p">(</span><span class="n">problem_name</span><span class="o">=</span><span class="s2">"smooth"</span><span class="p">,</span> <span class="n">inputs_dict</span><span class="o">=</span><span class="n">params</span><span class="o">|</span><span class="n">params_all</span><span class="p">)</span>
+    <span class="n">a_init</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"density"</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
     <span class="n">p</span><span class="o">.</span><span class="n">run_sim</span><span class="p">()</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;N = </span><span class="si">{</span><span class="n">N</span><span class="si">}</span><span class="s2">, number of steps = </span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">sim</span><span class="o">.</span><span class="n">n</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-    <span class="n">a</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;density&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"N = </span><span class="si">{</span><span class="n">N</span><span class="si">}</span><span class="s2">, number of steps = </span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">sim</span><span class="o">.</span><span class="n">n</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"density"</span><span class="p">)</span>
     <span class="n">err</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">a</span> <span class="o">-</span> <span class="n">a_init</span><span class="p">)</span><span class="o">.</span><span class="n">norm</span><span class="p">())</span>
 </pre></div>
 </div>
@@ -602,8 +602,8 @@ N = 256, number of steps = 1024
 [np.float64(0.02732210851664811),
  np.float64(0.004572165056269441),
  np.float64(0.0003804503479700414),
- np.float64(2.425271389680081e-05),
- np.float64(1.5233260541432057e-06)]
+ np.float64(2.4252713896899157e-05),
+ np.float64(1.5233260541663058e-06)]
 </pre></div></div>
 </div>
 <p>Let’s plot the convergence, along with a line indicating ideal 4th order convergence.</p>
@@ -614,11 +614,11 @@ N = 256, number of steps = 1024
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 
 <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">nzones</span><span class="p">,</span> <span class="n">err</span><span class="p">,</span> <span class="s2">&quot;x&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">nzones</span><span class="p">,</span> <span class="n">err</span><span class="p">,</span> <span class="s2">"x"</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">loglog</span><span class="p">([</span><span class="n">nzones</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">nzones</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]],</span>
-          <span class="p">[</span><span class="n">err</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">err</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">nzones</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="n">nzones</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span><span class="o">**</span><span class="mi">4</span><span class="p">],</span> <span class="n">ls</span><span class="o">=</span><span class="s2">&quot;:&quot;</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;number of zones&quot;</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;error&quot;</span><span class="p">)</span>
+          <span class="p">[</span><span class="n">err</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">err</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">nzones</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="n">nzones</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span><span class="o">**</span><span class="mi">4</span><span class="p">],</span> <span class="n">ls</span><span class="o">=</span><span class="s2">":"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"number of zones"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"error"</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">500</span><span class="p">)</span>
 </pre></div>
 </div>

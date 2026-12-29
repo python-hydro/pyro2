@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>pyro.particles.particles &#8212; pyro 4.5.0.post18+gadaf5c59b documentation</title>
+    <title>pyro.particles.particles &#8212; pyro 4.5.1.post1+g478aebfc6 documentation</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../../_static/documentation_options.js?v=f4f09803"></script>
+    <script src="../../../_static/documentation_options.js?v=a6ae5bfe"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -440,10 +440,10 @@
                 <article class="bd-article">
                   
   <h1>Source code for pyro.particles.particles</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""</span>
 <span class="sd">Stores and manages particles and updates their positions based</span>
 <span class="sd">on the velocity on the grid.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
@@ -453,12 +453,12 @@
 <div class="viewcode-block" id="Particle">
 <a class="viewcode-back" href="../../../pyro.particles.html#pyro.particles.particles.Particle">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Particle</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Class to hold properties of a single (massless) particle.</span>
 
 <span class="sd">    This class could be extended (i.e. inherited from) to</span>
 <span class="sd">    model e.g. massive/charged particles.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">u</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">v</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="n">x</span>
@@ -469,27 +469,27 @@
 <div class="viewcode-block" id="Particle.pos">
 <a class="viewcode-back" href="../../../pyro.particles.html#pyro.particles.particles.Particle.pos">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">pos</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return position vector.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span><span class="p">])</span></div>
 
 
 <div class="viewcode-block" id="Particle.velocity">
 <a class="viewcode-back" href="../../../pyro.particles.html#pyro.particles.particles.Particle.velocity">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">velocity</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return velocity vector.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">u</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">v</span><span class="p">])</span></div>
 
 
 <div class="viewcode-block" id="Particle.update">
 <a class="viewcode-back" href="../../../pyro.particles.html#pyro.particles.particles.Particle.update">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">dt</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Advect the particle and update its velocity.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">u</span> <span class="o">=</span> <span class="n">u</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">v</span> <span class="o">=</span> <span class="n">v</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">+=</span> <span class="n">u</span> <span class="o">*</span> <span class="n">dt</span>
@@ -499,9 +499,9 @@
 <div class="viewcode-block" id="Particle.interpolate_velocity">
 <a class="viewcode-back" href="../../../pyro.particles.html#pyro.particles.particles.Particle.interpolate_velocity">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">interpolate_velocity</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">myg</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Interpolate the x- and y-velocities defined on grid myg to the</span>
-<span class="sd">        particle&#39;s position.</span>
+<span class="sd">        particle's position.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -511,7 +511,7 @@
 <span class="sd">            x-velocity</span>
 <span class="sd">        v : ArrayIndexer</span>
 <span class="sd">            y_velocity</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="c1"># find what cell it lives in</span>
         <span class="n">x_idx</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">-</span> <span class="n">myg</span><span class="o">.</span><span class="n">xmin</span><span class="p">)</span> <span class="o">/</span> <span class="n">myg</span><span class="o">.</span><span class="n">dx</span> <span class="o">-</span> <span class="mf">0.5</span>
@@ -520,8 +520,8 @@
         <span class="n">x_frac</span> <span class="o">=</span> <span class="n">x_idx</span> <span class="o">%</span> <span class="mi">1</span>
         <span class="n">y_frac</span> <span class="o">=</span> <span class="n">y_idx</span> <span class="o">%</span> <span class="mi">1</span>
 
-        <span class="c1"># get the index of the particle&#39;s closest bottom left cell</span>
-        <span class="c1"># we&#39;ll add one as going to use buf&#39;d grids -</span>
+        <span class="c1"># get the index of the particle's closest bottom left cell</span>
+        <span class="c1"># we'll add one as going to use buf'd grids -</span>
         <span class="c1"># this will catch the cases where the particle is on the edges</span>
         <span class="c1"># of the grid.</span>
         <span class="n">x_idx</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">x_idx</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
@@ -546,13 +546,13 @@
 <div class="viewcode-block" id="Particles">
 <a class="viewcode-back" href="../../../pyro.particles.html#pyro.particles.particles.Particles">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Particles</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Class to hold multiple particles.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sim_data</span><span class="p">,</span> <span class="n">bc</span><span class="p">,</span> <span class="n">n_particles</span><span class="p">,</span> <span class="n">particle_generator</span><span class="o">=</span><span class="s2">&quot;grid&quot;</span><span class="p">,</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sim_data</span><span class="p">,</span> <span class="n">bc</span><span class="p">,</span> <span class="n">n_particles</span><span class="p">,</span> <span class="n">particle_generator</span><span class="o">=</span><span class="s2">"grid"</span><span class="p">,</span>
                  <span class="n">pos_array</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">init_array</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Initialize the Particles object.</span>
 
 <span class="sd">        Particles are stored as a dictionary, with their keys being tuples</span>
@@ -578,26 +578,26 @@
 <span class="sd">            Array of particle positions to use with particle initialization</span>
 <span class="sd">        init_array : float array</span>
 <span class="sd">            Array of initial particle positions required for plotting from file.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">sim_data</span> <span class="o">=</span> <span class="n">sim_data</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">bc</span> <span class="o">=</span> <span class="n">bc</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">particles</span> <span class="o">=</span> <span class="p">{}</span>
 
         <span class="k">if</span> <span class="n">n_particles</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="n">msg</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s2">&quot;ERROR: n_particles = </span><span class="si">%s</span><span class="s2"> &lt;= 0&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">n_particles</span><span class="p">))</span>
+            <span class="n">msg</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s2">"ERROR: n_particles = </span><span class="si">%s</span><span class="s2"> &lt;= 0"</span> <span class="o">%</span> <span class="p">(</span><span class="n">n_particles</span><span class="p">))</span>
 
         <span class="k">if</span> <span class="nb">callable</span><span class="p">(</span><span class="n">particle_generator</span><span class="p">):</span>  <span class="c1"># custom particle generator function</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">particles</span> <span class="o">=</span> <span class="n">particle_generator</span><span class="p">(</span><span class="n">n_particles</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">particle_generator</span> <span class="o">==</span> <span class="s2">&quot;random&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">particle_generator</span> <span class="o">==</span> <span class="s2">"random"</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">randomly_generate_particles</span><span class="p">(</span><span class="n">n_particles</span><span class="p">)</span>
-            <span class="k">elif</span> <span class="n">particle_generator</span> <span class="o">==</span> <span class="s2">&quot;grid&quot;</span><span class="p">:</span>
+            <span class="k">elif</span> <span class="n">particle_generator</span> <span class="o">==</span> <span class="s2">"grid"</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">grid_generate_particles</span><span class="p">(</span><span class="n">n_particles</span><span class="p">)</span>
-            <span class="k">elif</span> <span class="n">particle_generator</span> <span class="o">==</span> <span class="s2">&quot;array&quot;</span><span class="p">:</span>
+            <span class="k">elif</span> <span class="n">particle_generator</span> <span class="o">==</span> <span class="s2">"array"</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">array_generate_particles</span><span class="p">(</span><span class="n">pos_array</span><span class="p">,</span> <span class="n">init_array</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="n">msg</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s2">&quot;ERROR: do not recognise particle generator </span><span class="si">%s</span><span class="s2">&quot;</span>
+                <span class="n">msg</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s2">"ERROR: do not recognise particle generator </span><span class="si">%s</span><span class="s2">"</span>
                          <span class="o">%</span> <span class="p">(</span><span class="n">particle_generator</span><span class="p">))</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">n_particles</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">particles</span><span class="p">)</span>
@@ -605,9 +605,9 @@
 <div class="viewcode-block" id="Particles.randomly_generate_particles">
 <a class="viewcode-back" href="../../../pyro.particles.html#pyro.particles.particles.Particles.randomly_generate_particles">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">randomly_generate_particles</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n_particles</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Randomly generate n_particles.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">myg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sim_data</span><span class="o">.</span><span class="n">grid</span>
 
         <span class="n">positions</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">n_particles</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
@@ -625,7 +625,7 @@
 <div class="viewcode-block" id="Particles.grid_generate_particles">
 <a class="viewcode-back" href="../../../pyro.particles.html#pyro.particles.particles.Particles.grid_generate_particles">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">grid_generate_particles</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n_particles</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Generate particles equally spaced across the grid.</span>
 <span class="sd">        Currently has the same number of particles in the x and y</span>
 <span class="sd">        directions (so dx != dy unless the domain is square) -</span>
@@ -633,12 +633,12 @@
 
 <span class="sd">        If necessary, shall increase/decrease n_particles</span>
 <span class="sd">        in order to fill grid.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="n">sq_n_particles</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">n_particles</span><span class="p">)))</span>
 
         <span class="k">if</span> <span class="n">sq_n_particles</span><span class="o">**</span><span class="mi">2</span> <span class="o">!=</span> <span class="n">n_particles</span><span class="p">:</span>
-            <span class="n">msg</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;WARNING: Changing number of particles from </span><span class="si">{</span><span class="n">n_particles</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">sq_n_particles</span><span class="o">**</span><span class="mi">2</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">msg</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"WARNING: Changing number of particles from </span><span class="si">{</span><span class="n">n_particles</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">sq_n_particles</span><span class="o">**</span><span class="mi">2</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="n">myg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sim_data</span><span class="o">.</span><span class="n">grid</span>
 
@@ -654,7 +654,7 @@
 <div class="viewcode-block" id="Particles.array_generate_particles">
 <a class="viewcode-back" href="../../../pyro.particles.html#pyro.particles.particles.Particles.array_generate_particles">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">array_generate_particles</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pos_array</span><span class="p">,</span> <span class="n">init_array</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Generate particles based on array of their positions. This is used</span>
 <span class="sd">        when reading particle data from file.</span>
 
@@ -664,11 +664,11 @@
 <span class="sd">            Array of particle positions.</span>
 <span class="sd">        init_array : float array</span>
 <span class="sd">            Array of initial particle positions.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># check a pos_array has been passed to the constructor</span>
         <span class="k">if</span> <span class="n">pos_array</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">msg</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s2">&quot;ERROR: Array of particle positions has not been passed into Particles constructor.</span><span class="se">\</span>
-<span class="s2">            Cannot generate particles.&quot;</span><span class="p">)</span>
+            <span class="n">msg</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s2">"ERROR: Array of particle positions has not been passed into Particles constructor.</span><span class="se">\</span>
+<span class="s2">            Cannot generate particles."</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">init_array</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">for</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span> <span class="ow">in</span> <span class="n">pos_array</span><span class="p">:</span>
@@ -681,13 +681,13 @@
 <div class="viewcode-block" id="Particles.update_particles">
 <a class="viewcode-back" href="../../../pyro.particles.html#pyro.particles.particles.Particles.update_particles">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">update_particles</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dt</span><span class="p">,</span> <span class="n">u</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">v</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sa">r</span><span class="sd">"""</span>
 <span class="sd">        Update the particles on the grid. This is based off the</span>
 <span class="sd">        ``AdvectWithUcc`` function in AMReX, which used the midpoint</span>
 <span class="sd">        method to advance particles using the cell-centered velocity.</span>
 
 <span class="sd">        We will explicitly pass in u and v if they cannot be accessed from the</span>
-<span class="sd">        ``sim_data`` using ``get_var(&quot;velocity&quot;)``.</span>
+<span class="sd">        ``sim_data`` using ``get_var("velocity")``.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -697,15 +697,15 @@
 <span class="sd">            x-velocity</span>
 <span class="sd">        v : ArrayIndexer object</span>
 <span class="sd">            y-velocity</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">myg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sim_data</span><span class="o">.</span><span class="n">grid</span>
 
         <span class="k">if</span> <span class="p">(</span><span class="n">u</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">and</span> <span class="p">(</span><span class="n">v</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">):</span>
-            <span class="n">u</span><span class="p">,</span> <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sim_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;velocity&quot;</span><span class="p">)</span>
+            <span class="n">u</span><span class="p">,</span> <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sim_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"velocity"</span><span class="p">)</span>
         <span class="k">elif</span> <span class="n">u</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">u</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sim_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;x-velocity&quot;</span><span class="p">)</span>
+            <span class="n">u</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sim_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"x-velocity"</span><span class="p">)</span>
         <span class="k">elif</span> <span class="n">v</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sim_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;y-velocity&quot;</span><span class="p">)</span>
+            <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sim_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"y-velocity"</span><span class="p">)</span>
 
         <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">particles</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
 
@@ -730,14 +730,14 @@
 <div class="viewcode-block" id="Particles.enforce_particle_boundaries">
 <a class="viewcode-back" href="../../../pyro.particles.html#pyro.particles.particles.Particles.enforce_particle_boundaries">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">enforce_particle_boundaries</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Enforce the particle boundaries</span>
 
 <span class="sd">        TODO: copying the dict and adding everything back again is messy</span>
-<span class="sd">        - think of a better way to do this? Did it this way so don&#39;t have</span>
+<span class="sd">        - think of a better way to do this? Did it this way so don't have</span>
 <span class="sd">        to remove items from a dictionary while iterating it for outflow</span>
 <span class="sd">        boundaries.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">old_particles</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">particles</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">particles</span> <span class="o">=</span> <span class="p">{}</span>
 
@@ -753,47 +753,47 @@
 
             <span class="c1"># -x boundary</span>
             <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">x</span> <span class="o">&lt;</span> <span class="n">myg</span><span class="o">.</span><span class="n">xmin</span><span class="p">:</span>
-                <span class="k">if</span> <span class="n">xlb</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;outflow&quot;</span><span class="p">,</span> <span class="s2">&quot;neumann&quot;</span><span class="p">]:</span>
+                <span class="k">if</span> <span class="n">xlb</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"outflow"</span><span class="p">,</span> <span class="s2">"neumann"</span><span class="p">]:</span>
                     <span class="k">continue</span>
-                <span class="k">if</span> <span class="n">xlb</span> <span class="o">==</span> <span class="s2">&quot;periodic&quot;</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">xlb</span> <span class="o">==</span> <span class="s2">"periodic"</span><span class="p">:</span>
                     <span class="n">p</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="n">myg</span><span class="o">.</span><span class="n">xmax</span> <span class="o">+</span> <span class="n">p</span><span class="o">.</span><span class="n">x</span> <span class="o">-</span> <span class="n">myg</span><span class="o">.</span><span class="n">xmin</span>
-                <span class="k">elif</span> <span class="n">xlb</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;reflect-even&quot;</span><span class="p">,</span> <span class="s2">&quot;reflect-odd&quot;</span><span class="p">,</span> <span class="s2">&quot;dirichlet&quot;</span><span class="p">]:</span>
+                <span class="k">elif</span> <span class="n">xlb</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"reflect-even"</span><span class="p">,</span> <span class="s2">"reflect-odd"</span><span class="p">,</span> <span class="s2">"dirichlet"</span><span class="p">]:</span>
                     <span class="n">p</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">myg</span><span class="o">.</span><span class="n">xmin</span> <span class="o">-</span> <span class="n">p</span><span class="o">.</span><span class="n">x</span>
                 <span class="k">else</span><span class="p">:</span>
-                    <span class="n">msg</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s2">&quot;ERROR: xlb = </span><span class="si">%s</span><span class="s2"> invalid BC for particles&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">xlb</span><span class="p">))</span>
+                    <span class="n">msg</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s2">"ERROR: xlb = </span><span class="si">%s</span><span class="s2"> invalid BC for particles"</span> <span class="o">%</span> <span class="p">(</span><span class="n">xlb</span><span class="p">))</span>
 
             <span class="c1"># +x boundary</span>
             <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">x</span> <span class="o">&gt;</span> <span class="n">myg</span><span class="o">.</span><span class="n">xmax</span><span class="p">:</span>
-                <span class="k">if</span> <span class="n">xrb</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;outflow&quot;</span><span class="p">,</span> <span class="s2">&quot;neumann&quot;</span><span class="p">]:</span>
+                <span class="k">if</span> <span class="n">xrb</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"outflow"</span><span class="p">,</span> <span class="s2">"neumann"</span><span class="p">]:</span>
                     <span class="k">continue</span>
-                <span class="k">if</span> <span class="n">xrb</span> <span class="o">==</span> <span class="s2">&quot;periodic&quot;</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">xrb</span> <span class="o">==</span> <span class="s2">"periodic"</span><span class="p">:</span>
                     <span class="n">p</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="n">myg</span><span class="o">.</span><span class="n">xmin</span> <span class="o">+</span> <span class="n">p</span><span class="o">.</span><span class="n">x</span> <span class="o">-</span> <span class="n">myg</span><span class="o">.</span><span class="n">xmax</span>
-                <span class="k">elif</span> <span class="n">xrb</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;reflect-even&quot;</span><span class="p">,</span> <span class="s2">&quot;reflect-odd&quot;</span><span class="p">,</span> <span class="s2">&quot;dirichlet&quot;</span><span class="p">]:</span>
+                <span class="k">elif</span> <span class="n">xrb</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"reflect-even"</span><span class="p">,</span> <span class="s2">"reflect-odd"</span><span class="p">,</span> <span class="s2">"dirichlet"</span><span class="p">]:</span>
                     <span class="n">p</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">myg</span><span class="o">.</span><span class="n">xmax</span> <span class="o">-</span> <span class="n">p</span><span class="o">.</span><span class="n">x</span>
                 <span class="k">else</span><span class="p">:</span>
-                    <span class="n">msg</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s2">&quot;ERROR: xrb = </span><span class="si">%s</span><span class="s2"> invalid BC for particles&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">xrb</span><span class="p">))</span>
+                    <span class="n">msg</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s2">"ERROR: xrb = </span><span class="si">%s</span><span class="s2"> invalid BC for particles"</span> <span class="o">%</span> <span class="p">(</span><span class="n">xrb</span><span class="p">))</span>
 
             <span class="c1"># -y boundary</span>
             <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">y</span> <span class="o">&lt;</span> <span class="n">myg</span><span class="o">.</span><span class="n">ymin</span><span class="p">:</span>
-                <span class="k">if</span> <span class="n">ylb</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;outflow&quot;</span><span class="p">,</span> <span class="s2">&quot;neumann&quot;</span><span class="p">]:</span>
+                <span class="k">if</span> <span class="n">ylb</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"outflow"</span><span class="p">,</span> <span class="s2">"neumann"</span><span class="p">]:</span>
                     <span class="k">continue</span>
-                <span class="k">if</span> <span class="n">ylb</span> <span class="o">==</span> <span class="s2">&quot;periodic&quot;</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">ylb</span> <span class="o">==</span> <span class="s2">"periodic"</span><span class="p">:</span>
                     <span class="n">p</span><span class="o">.</span><span class="n">y</span> <span class="o">=</span> <span class="n">myg</span><span class="o">.</span><span class="n">ymax</span> <span class="o">+</span> <span class="n">p</span><span class="o">.</span><span class="n">y</span> <span class="o">-</span> <span class="n">myg</span><span class="o">.</span><span class="n">ymin</span>
-                <span class="k">elif</span> <span class="n">ylb</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;reflect-even&quot;</span><span class="p">,</span> <span class="s2">&quot;reflect-odd&quot;</span><span class="p">,</span> <span class="s2">&quot;dirichlet&quot;</span><span class="p">]:</span>
+                <span class="k">elif</span> <span class="n">ylb</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"reflect-even"</span><span class="p">,</span> <span class="s2">"reflect-odd"</span><span class="p">,</span> <span class="s2">"dirichlet"</span><span class="p">]:</span>
                     <span class="n">p</span><span class="o">.</span><span class="n">y</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">myg</span><span class="o">.</span><span class="n">ymin</span> <span class="o">-</span> <span class="n">p</span><span class="o">.</span><span class="n">y</span>
                 <span class="k">else</span><span class="p">:</span>
-                    <span class="n">msg</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s2">&quot;ERROR: ylb = </span><span class="si">%s</span><span class="s2"> invalid BC for particles&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">ylb</span><span class="p">))</span>
+                    <span class="n">msg</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s2">"ERROR: ylb = </span><span class="si">%s</span><span class="s2"> invalid BC for particles"</span> <span class="o">%</span> <span class="p">(</span><span class="n">ylb</span><span class="p">))</span>
 
             <span class="c1"># +y boundary</span>
             <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">y</span> <span class="o">&gt;</span> <span class="n">myg</span><span class="o">.</span><span class="n">ymax</span><span class="p">:</span>
-                <span class="k">if</span> <span class="n">yrb</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;outflow&quot;</span><span class="p">,</span> <span class="s2">&quot;neumann&quot;</span><span class="p">]:</span>
+                <span class="k">if</span> <span class="n">yrb</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"outflow"</span><span class="p">,</span> <span class="s2">"neumann"</span><span class="p">]:</span>
                     <span class="k">continue</span>
-                <span class="k">if</span> <span class="n">yrb</span> <span class="o">==</span> <span class="s2">&quot;periodic&quot;</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">yrb</span> <span class="o">==</span> <span class="s2">"periodic"</span><span class="p">:</span>
                     <span class="n">p</span><span class="o">.</span><span class="n">y</span> <span class="o">=</span> <span class="n">myg</span><span class="o">.</span><span class="n">ymin</span> <span class="o">+</span> <span class="n">p</span><span class="o">.</span><span class="n">y</span> <span class="o">-</span> <span class="n">myg</span><span class="o">.</span><span class="n">ymax</span>
-                <span class="k">elif</span> <span class="n">yrb</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;reflect-even&quot;</span><span class="p">,</span> <span class="s2">&quot;reflect-odd&quot;</span><span class="p">,</span> <span class="s2">&quot;dirichlet&quot;</span><span class="p">]:</span>
+                <span class="k">elif</span> <span class="n">yrb</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"reflect-even"</span><span class="p">,</span> <span class="s2">"reflect-odd"</span><span class="p">,</span> <span class="s2">"dirichlet"</span><span class="p">]:</span>
                     <span class="n">p</span><span class="o">.</span><span class="n">y</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">myg</span><span class="o">.</span><span class="n">ymax</span> <span class="o">-</span> <span class="n">p</span><span class="o">.</span><span class="n">y</span>
                 <span class="k">else</span><span class="p">:</span>
-                    <span class="n">msg</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s2">&quot;ERROR: yrb = </span><span class="si">%s</span><span class="s2"> invalid BC for particles&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">yrb</span><span class="p">))</span>
+                    <span class="n">msg</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s2">"ERROR: yrb = </span><span class="si">%s</span><span class="s2"> invalid BC for particles"</span> <span class="o">%</span> <span class="p">(</span><span class="n">yrb</span><span class="p">))</span>
 
             <span class="bp">self</span><span class="o">.</span><span class="n">particles</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">p</span>
 
@@ -803,40 +803,40 @@
 <div class="viewcode-block" id="Particles.get_positions">
 <a class="viewcode-back" href="../../../pyro.particles.html#pyro.particles.particles.Particles.get_positions">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_positions</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return an array of current particle positions.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="n">p</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">y</span><span class="p">]</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">particles</span><span class="o">.</span><span class="n">values</span><span class="p">()])</span></div>
 
 
 <div class="viewcode-block" id="Particles.get_init_positions">
 <a class="viewcode-back" href="../../../pyro.particles.html#pyro.particles.particles.Particles.get_init_positions">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_init_positions</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return initial positions of the particles as an array.</span>
 
 <span class="sd">        We defined the particles as a dictionary with their initial positions</span>
 <span class="sd">        as the keys, so this just becomes a restructuring operation.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">]</span> <span class="k">for</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">particles</span><span class="o">.</span><span class="n">keys</span><span class="p">()])</span></div>
 
 
 <div class="viewcode-block" id="Particles.write_particles">
 <a class="viewcode-back" href="../../../pyro.particles.html#pyro.particles.particles.Particles.write_particles">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">write_particles</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">f</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Output the particles&#39; positions (and initial positions) to an HDF5 file.</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Output the particles' positions (and initial positions) to an HDF5 file.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        f : h5py object</span>
 <span class="sd">            HDF5 file to write to</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
-        <span class="n">gparticles</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">create_group</span><span class="p">(</span><span class="s2">&quot;particles&quot;</span><span class="p">)</span>
-        <span class="n">gparticles</span><span class="o">.</span><span class="n">create_dataset</span><span class="p">(</span><span class="s2">&quot;init_particle_positions&quot;</span><span class="p">,</span>
+        <span class="n">gparticles</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">create_group</span><span class="p">(</span><span class="s2">"particles"</span><span class="p">)</span>
+        <span class="n">gparticles</span><span class="o">.</span><span class="n">create_dataset</span><span class="p">(</span><span class="s2">"init_particle_positions"</span><span class="p">,</span>
             <span class="n">data</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">get_init_positions</span><span class="p">())</span>
-        <span class="n">gparticles</span><span class="o">.</span><span class="n">create_dataset</span><span class="p">(</span><span class="s2">&quot;particle_positions&quot;</span><span class="p">,</span>
+        <span class="n">gparticles</span><span class="o">.</span><span class="n">create_dataset</span><span class="p">(</span><span class="s2">"particle_positions"</span><span class="p">,</span>
             <span class="n">data</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">get_positions</span><span class="p">())</span></div>
 </div>
 

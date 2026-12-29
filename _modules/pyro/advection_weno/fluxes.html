@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>pyro.advection_weno.fluxes &#8212; pyro 4.5.0.post18+gadaf5c59b documentation</title>
+    <title>pyro.advection_weno.fluxes &#8212; pyro 4.5.1.post1+g478aebfc6 documentation</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../../_static/documentation_options.js?v=f4f09803"></script>
+    <script src="../../../_static/documentation_options.js?v=a6ae5bfe"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -448,7 +448,7 @@
 <div class="viewcode-block" id="fvs">
 <a class="viewcode-back" href="../../../pyro.advection_weno.html#pyro.advection_weno.fluxes.fvs">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">fvs</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">order</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">alpha</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Perform Flux-Vector-Split (LF) finite differencing using WENO in 1d.</span>
 
 <span class="sd">    Parameters</span>
@@ -468,7 +468,7 @@
 
 <span class="sd">    f : np array</span>
 <span class="sd">        flux</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">flux</span> <span class="o">=</span> <span class="n">u</span> <span class="o">*</span> <span class="n">q</span>
     <span class="n">flux_p</span> <span class="o">=</span> <span class="p">(</span><span class="n">flux</span> <span class="o">+</span> <span class="n">alpha</span> <span class="o">*</span> <span class="n">q</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
     <span class="n">flux_m</span> <span class="o">=</span> <span class="p">(</span><span class="n">flux</span> <span class="o">-</span> <span class="n">alpha</span> <span class="o">*</span> <span class="n">q</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
@@ -489,7 +489,7 @@
 <div class="viewcode-block" id="fluxes">
 <a class="viewcode-back" href="../../../pyro.advection_weno.html#pyro.advection_weno.fluxes.fluxes">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">fluxes</span><span class="p">(</span><span class="n">my_data</span><span class="p">,</span> <span class="n">rp</span><span class="p">):</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""</span>
 <span class="sd">    Construct the fluxes through the interfaces for the linear advection</span>
 <span class="sd">    equation</span>
 
@@ -515,15 +515,15 @@
 <span class="sd">    out : ndarray, ndarray</span>
 <span class="sd">        The fluxes on the x- and y-interfaces</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">myg</span> <span class="o">=</span> <span class="n">my_data</span><span class="o">.</span><span class="n">grid</span>
 
-    <span class="n">a</span> <span class="o">=</span> <span class="n">my_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;density&quot;</span><span class="p">)</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">my_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"density"</span><span class="p">)</span>
 
     <span class="c1"># get the advection velocities</span>
-    <span class="n">u</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;advection.u&quot;</span><span class="p">)</span>
-    <span class="n">v</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;advection.v&quot;</span><span class="p">)</span>
+    <span class="n">u</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"advection.u"</span><span class="p">)</span>
+    <span class="n">v</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"advection.v"</span><span class="p">)</span>
 
     <span class="n">qx</span> <span class="o">=</span> <span class="n">myg</span><span class="o">.</span><span class="n">qx</span>
     <span class="n">qy</span> <span class="o">=</span> <span class="n">myg</span><span class="o">.</span><span class="n">qy</span>
@@ -532,9 +532,9 @@
     <span class="c1"># WENO fvs</span>
     <span class="c1"># --------------------------------------------------------------------------</span>
 
-    <span class="n">weno_order</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;advection.weno_order&quot;</span><span class="p">)</span>
-    <span class="k">assert</span> <span class="n">weno_order</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">&quot;Currently only implemented weno_order=2, 3&quot;</span>
-    <span class="k">assert</span> <span class="n">myg</span><span class="o">.</span><span class="n">ng</span> <span class="o">&gt;</span> <span class="n">weno_order</span><span class="p">,</span> <span class="s2">&quot;Need more ghosts than the weno_order&quot;</span>
+    <span class="n">weno_order</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"advection.weno_order"</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">weno_order</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"Currently only implemented weno_order=2, 3"</span>
+    <span class="k">assert</span> <span class="n">myg</span><span class="o">.</span><span class="n">ng</span> <span class="o">&gt;</span> <span class="n">weno_order</span><span class="p">,</span> <span class="s2">"Need more ghosts than the weno_order"</span>
 
     <span class="n">q</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">v</span><span class="p">(</span><span class="n">buf</span><span class="o">=</span><span class="n">myg</span><span class="o">.</span><span class="n">ng</span><span class="p">)[:,</span> <span class="p">:]</span>
     <span class="n">F_x</span> <span class="o">=</span> <span class="n">myg</span><span class="o">.</span><span class="n">scratch_array</span><span class="p">()</span>

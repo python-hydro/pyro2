@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>pyro.compressible_rk.simulation &#8212; pyro 4.5.0.post18+gadaf5c59b documentation</title>
+    <title>pyro.compressible_rk.simulation &#8212; pyro 4.5.1.post1+g478aebfc6 documentation</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../../_static/documentation_options.js?v=f4f09803"></script>
+    <script src="../../../_static/documentation_options.js?v=a6ae5bfe"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -450,23 +450,23 @@
 <div class="viewcode-block" id="Simulation">
 <a class="viewcode-back" href="../../../pyro.compressible_rk.html#pyro.compressible_rk.simulation.Simulation">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Simulation</span><span class="p">(</span><span class="n">compressible</span><span class="o">.</span><span class="n">Simulation</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;The main simulation class for the method of lines compressible</span>
-<span class="sd">    hydrodynamics solver&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""The main simulation class for the method of lines compressible</span>
+<span class="sd">    hydrodynamics solver"""</span>
 
 <div class="viewcode-block" id="Simulation.substep">
 <a class="viewcode-back" href="../../../pyro.compressible_rk.html#pyro.compressible_rk.simulation.Simulation.substep">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">substep</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">myd</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        take a single substep in the RK timestepping starting with the</span>
 <span class="sd">        conservative state defined as part of myd</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">clean_state</span><span class="p">(</span><span class="n">myd</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
 
         <span class="n">myg</span> <span class="o">=</span> <span class="n">myd</span><span class="o">.</span><span class="n">grid</span>
 
         <span class="c1"># source terms -- note: this dt is the entire dt, not the</span>
-        <span class="c1"># stage&#39;s dt</span>
+        <span class="c1"># stage's dt</span>
         <span class="n">S</span> <span class="o">=</span> <span class="n">compressible</span><span class="o">.</span><span class="n">get_external_sources</span><span class="p">(</span><span class="n">myd</span><span class="o">.</span><span class="n">t</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">dt</span><span class="p">,</span> <span class="n">myd</span><span class="o">.</span><span class="n">data</span><span class="p">,</span>
                                               <span class="bp">self</span><span class="o">.</span><span class="n">ivars</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="p">,</span> <span class="n">myg</span><span class="p">,</span>
                                               <span class="n">problem_source</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">problem_source</span><span class="p">)</span>
@@ -482,7 +482,7 @@
                <span class="p">(</span><span class="n">flux_y</span><span class="o">.</span><span class="n">v</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="n">n</span><span class="p">)</span> <span class="o">-</span> <span class="n">flux_y</span><span class="o">.</span><span class="n">jp</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="n">n</span><span class="p">))</span><span class="o">/</span><span class="n">myg</span><span class="o">.</span><span class="n">dy</span> <span class="o">+</span> <span class="n">S</span><span class="o">.</span><span class="n">v</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="n">n</span><span class="p">)</span>
 
         <span class="c1"># finally, add the sponge source, if desired</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;sponge.do_sponge&quot;</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"sponge.do_sponge"</span><span class="p">):</span>
             <span class="n">kappa_f</span> <span class="o">=</span> <span class="n">compressible</span><span class="o">.</span><span class="n">get_sponge_factor</span><span class="p">(</span><span class="n">myd</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ivars</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="p">,</span> <span class="n">myg</span><span class="p">)</span>
 
             <span class="c1"># momentum</span>
@@ -499,19 +499,19 @@
 <div class="viewcode-block" id="Simulation.method_compute_timestep">
 <a class="viewcode-back" href="../../../pyro.compressible_rk.html#pyro.compressible_rk.simulation.Simulation.method_compute_timestep">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">method_compute_timestep</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        The timestep function computes the advective timestep (CFL)</span>
 <span class="sd">        constraint.  The CFL constraint says that information cannot</span>
 <span class="sd">        propagate further than one zone per timestep.</span>
 
 <span class="sd">        We use the driver.cfl parameter to control what fraction of the</span>
 <span class="sd">        CFL step we actually take.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
-        <span class="n">cfl</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;driver.cfl&quot;</span><span class="p">)</span>
+        <span class="n">cfl</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"driver.cfl"</span><span class="p">)</span>
 
         <span class="c1"># get the variables we need</span>
-        <span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">cs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">([</span><span class="s2">&quot;velocity&quot;</span><span class="p">,</span> <span class="s2">&quot;soundspeed&quot;</span><span class="p">])</span>
+        <span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">cs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">([</span><span class="s2">"velocity"</span><span class="p">,</span> <span class="s2">"soundspeed"</span><span class="p">])</span>
 
         <span class="c1"># the timestep is min(dx/(|u| + cs), dy/(|v| + cs))</span>
         <span class="n">xtmp</span> <span class="o">=</span> <span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">u</span><span class="p">)</span> <span class="o">+</span> <span class="n">cs</span><span class="p">)</span><span class="o">/</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">dx</span>
@@ -523,17 +523,17 @@
 <div class="viewcode-block" id="Simulation.evolve">
 <a class="viewcode-back" href="../../../pyro.compressible_rk.html#pyro.compressible_rk.simulation.Simulation.evolve">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">evolve</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Evolve the equations of compressible hydrodynamics through a</span>
 <span class="sd">        timestep dt.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
-        <span class="n">tm_evolve</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">tc</span><span class="o">.</span><span class="n">timer</span><span class="p">(</span><span class="s2">&quot;evolve&quot;</span><span class="p">)</span>
+        <span class="n">tm_evolve</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">tc</span><span class="o">.</span><span class="n">timer</span><span class="p">(</span><span class="s2">"evolve"</span><span class="p">)</span>
         <span class="n">tm_evolve</span><span class="o">.</span><span class="n">begin</span><span class="p">()</span>
 
         <span class="n">myd</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span>
 
-        <span class="n">method</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;compressible.temporal_method&quot;</span><span class="p">)</span>
+        <span class="n">method</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"compressible.temporal_method"</span><span class="p">)</span>
 
         <span class="n">rk</span> <span class="o">=</span> <span class="n">integration</span><span class="o">.</span><span class="n">RKIntegrator</span><span class="p">(</span><span class="n">myd</span><span class="o">.</span><span class="n">t</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">dt</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">)</span>
         <span class="n">rk</span><span class="o">.</span><span class="n">set_start</span><span class="p">(</span><span class="n">myd</span><span class="p">)</span>

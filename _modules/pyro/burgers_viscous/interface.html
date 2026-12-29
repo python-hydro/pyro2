@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>pyro.burgers_viscous.interface &#8212; pyro 4.5.0.post18+gadaf5c59b documentation</title>
+    <title>pyro.burgers_viscous.interface &#8212; pyro 4.5.1.post1+g478aebfc6 documentation</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../../_static/documentation_options.js?v=f4f09803"></script>
+    <script src="../../../_static/documentation_options.js?v=a6ae5bfe"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -446,7 +446,7 @@
 <div class="viewcode-block" id="get_lap">
 <a class="viewcode-back" href="../../../pyro.burgers_viscous.html#pyro.burgers_viscous.interface.get_lap">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_lap</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">a</span><span class="p">):</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""</span>
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    grid: grid object</span>
@@ -456,7 +456,7 @@
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    out : ndarray (laplacian of state a)</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">lap</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">scratch_array</span><span class="p">()</span>
 
@@ -470,7 +470,7 @@
 <div class="viewcode-block" id="diffuse">
 <a class="viewcode-back" href="../../../pyro.burgers_viscous.html#pyro.burgers_viscous.interface.diffuse">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">diffuse</span><span class="p">(</span><span class="n">my_data</span><span class="p">,</span> <span class="n">rp</span><span class="p">,</span> <span class="n">dt</span><span class="p">,</span> <span class="n">scalar_name</span><span class="p">,</span> <span class="n">A</span><span class="p">):</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""</span>
 <span class="sd">    A routine to solve the Helmhotlz equation with constant coefficient</span>
 <span class="sd">    and update the state.</span>
 
@@ -497,12 +497,12 @@
 <span class="sd">    -------</span>
 <span class="sd">    out : ndarray (solution of the Helmholtz equation)</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">myg</span> <span class="o">=</span> <span class="n">my_data</span><span class="o">.</span><span class="n">grid</span>
 
     <span class="n">a</span> <span class="o">=</span> <span class="n">my_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="n">scalar_name</span><span class="p">)</span>
-    <span class="n">eps</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;diffusion.eps&quot;</span><span class="p">)</span>
+    <span class="n">eps</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"diffusion.eps"</span><span class="p">)</span>
 
     <span class="c1"># Create the multigrid with a constant diffusion coefficient</span>
     <span class="c1"># the equation has form:</span>
@@ -554,7 +554,7 @@
                                 <span class="n">u_yl</span><span class="p">,</span> <span class="n">u_yr</span><span class="p">,</span>
                                 <span class="n">v_xl</span><span class="p">,</span> <span class="n">v_xr</span><span class="p">,</span>
                                 <span class="n">v_yl</span><span class="p">,</span> <span class="n">v_yr</span><span class="p">):</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""</span>
 <span class="sd">    Apply diffusion correction term to the interface state</span>
 
 <span class="sd">    .. math::</span>
@@ -601,7 +601,7 @@
 <span class="sd">    out : ndarray, ndarray, ndarray, ndarray, ndarray, ndarray, ndarray, ndarray</span>
 <span class="sd">        unsplit predictions of the left and right states of u and v on both the x- and</span>
 <span class="sd">        y-interfaces along with diffusion correction terms.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="c1">#apply diffusion correction to the interface</span>
 

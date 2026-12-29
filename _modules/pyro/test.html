@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>pyro.test &#8212; pyro 4.5.0.post18+gadaf5c59b documentation</title>
+    <title>pyro.test &#8212; pyro 4.5.1.post1+g478aebfc6 documentation</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../_static/documentation_options.js?v=f4f09803"></script>
+    <script src="../../_static/documentation_options.js?v=a6ae5bfe"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -468,7 +468,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">options</span> <span class="o">=</span> <span class="n">options</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">solver</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">problem</span><span class="si">}</span><span class="s2">&quot;</span></div>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">solver</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">problem</span><span class="si">}</span><span class="s2">"</span></div>
 
 
 
@@ -476,9 +476,9 @@
 <a class="viewcode-back" href="../../pyro.html#pyro.test.avoid_interleaved_output">[docs]</a>
 <span class="nd">@contextlib</span><span class="o">.</span><span class="n">contextmanager</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">avoid_interleaved_output</span><span class="p">(</span><span class="n">nproc</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Collect all the printed output and print it all at once to avoid interleaving.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Collect all the printed output and print it all at once to avoid interleaving."""</span>
     <span class="k">if</span> <span class="n">nproc</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
-        <span class="c1"># not running in parallel, so we don&#39;t have to worry about interleaving</span>
+        <span class="c1"># not running in parallel, so we don't have to worry about interleaving</span>
         <span class="k">yield</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">output_buffer</span> <span class="o">=</span> <span class="n">io</span><span class="o">.</span><span class="n">StringIO</span><span class="p">()</span>
@@ -487,8 +487,8 @@
                  <span class="n">contextlib</span><span class="o">.</span><span class="n">redirect_stderr</span><span class="p">(</span><span class="n">output_buffer</span><span class="p">):</span>
                 <span class="k">yield</span>
         <span class="k">finally</span><span class="p">:</span>
-            <span class="c1"># a single print call probably won&#39;t get interleaved</span>
-            <span class="nb">print</span><span class="p">(</span><span class="n">output_buffer</span><span class="o">.</span><span class="n">getvalue</span><span class="p">(),</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="n">flush</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+            <span class="c1"># a single print call probably won't get interleaved</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">output_buffer</span><span class="o">.</span><span class="n">getvalue</span><span class="p">(),</span> <span class="n">end</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">flush</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
 
 
 
@@ -498,7 +498,7 @@
     <span class="n">orig_cwd</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span>
     <span class="c1"># run each test in its own directory, since some of the output file names</span>
     <span class="c1"># overlap between tests, and h5py needs exclusive access when writing</span>
-    <span class="n">test_dir</span> <span class="o">=</span> <span class="n">orig_cwd</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;test_outputs/</span><span class="si">{</span><span class="n">t</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="n">test_dir</span> <span class="o">=</span> <span class="n">orig_cwd</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"test_outputs/</span><span class="si">{</span><span class="n">t</span><span class="si">}</span><span class="s2">"</span>
     <span class="n">test_dir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="n">test_dir</span><span class="p">)</span>
@@ -512,9 +512,9 @@
         <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="n">orig_cwd</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">err</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
         <span class="c1"># the test passed; clean up the output files for developer use</span>
-        <span class="n">basename</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;io.basename&quot;</span><span class="p">)</span>
-        <span class="p">(</span><span class="n">test_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">basename</span><span class="si">}{</span><span class="n">p</span><span class="o">.</span><span class="n">sim</span><span class="o">.</span><span class="n">n</span><span class="si">:</span><span class="s2">04d</span><span class="si">}</span><span class="s2">.h5&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">unlink</span><span class="p">()</span>
-        <span class="p">(</span><span class="n">test_dir</span> <span class="o">/</span> <span class="s2">&quot;inputs.auto&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">unlink</span><span class="p">()</span>
+        <span class="n">basename</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"io.basename"</span><span class="p">)</span>
+        <span class="p">(</span><span class="n">test_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">basename</span><span class="si">}{</span><span class="n">p</span><span class="o">.</span><span class="n">sim</span><span class="o">.</span><span class="n">n</span><span class="si">:</span><span class="s2">04d</span><span class="si">}</span><span class="s2">.h5"</span><span class="p">)</span><span class="o">.</span><span class="n">unlink</span><span class="p">()</span>
+        <span class="p">(</span><span class="n">test_dir</span> <span class="o">/</span> <span class="s2">"inputs.auto"</span><span class="p">)</span><span class="o">.</span><span class="n">unlink</span><span class="p">()</span>
         <span class="n">test_dir</span><span class="o">.</span><span class="n">rmdir</span><span class="p">()</span>
         <span class="c1"># try removing the top-level output directory</span>
         <span class="k">try</span><span class="p">:</span>
@@ -529,7 +529,7 @@
 <div class="viewcode-block" id="run_test_star">
 <a class="viewcode-back" href="../../pyro.html#pyro.test.run_test_star">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">run_test_star</span><span class="p">(</span><span class="n">args</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;multiprocessing doesn&#39;t like lambdas, so this needs to be a full function&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""multiprocessing doesn't like lambdas, so this needs to be a full function"""</span>
     <span class="k">return</span> <span class="n">run_test</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">)</span></div>
 
 
@@ -541,32 +541,32 @@
              <span class="n">multigrid_only</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
              <span class="n">single</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">solver</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-12</span><span class="p">,</span> <span class="n">nproc</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
 
-    <span class="n">opts</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;driver.verbose&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;vis.dovis&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;io.do_io&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;io.force_final_output&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">}</span>
+    <span class="n">opts</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"driver.verbose"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"vis.dovis"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"io.do_io"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"io.force_final_output"</span><span class="p">:</span> <span class="mi">1</span><span class="p">}</span>
 
     <span class="n">results</span> <span class="o">=</span> <span class="p">{}</span>
 
     <span class="n">tests</span> <span class="o">=</span> <span class="p">[]</span>
-    <span class="n">tests</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">PyroTest</span><span class="p">(</span><span class="s2">&quot;advection&quot;</span><span class="p">,</span> <span class="s2">&quot;smooth&quot;</span><span class="p">,</span> <span class="s2">&quot;inputs.smooth&quot;</span><span class="p">,</span> <span class="n">opts</span><span class="p">))</span>
-    <span class="n">tests</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">PyroTest</span><span class="p">(</span><span class="s2">&quot;advection_nonuniform&quot;</span><span class="p">,</span>
-                          <span class="s2">&quot;slotted&quot;</span><span class="p">,</span> <span class="s2">&quot;inputs.slotted&quot;</span><span class="p">,</span> <span class="n">opts</span><span class="p">))</span>
-    <span class="n">tests</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">PyroTest</span><span class="p">(</span><span class="s2">&quot;advection_rk&quot;</span><span class="p">,</span> <span class="s2">&quot;smooth&quot;</span><span class="p">,</span> <span class="s2">&quot;inputs.smooth&quot;</span><span class="p">,</span> <span class="n">opts</span><span class="p">))</span>
-    <span class="n">tests</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">PyroTest</span><span class="p">(</span><span class="s2">&quot;advection_fv4&quot;</span><span class="p">,</span>
-                          <span class="s2">&quot;smooth&quot;</span><span class="p">,</span> <span class="s2">&quot;inputs.smooth&quot;</span><span class="p">,</span> <span class="n">opts</span><span class="p">))</span>
-    <span class="n">tests</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">PyroTest</span><span class="p">(</span><span class="s2">&quot;burgers&quot;</span><span class="p">,</span> <span class="s2">&quot;test&quot;</span><span class="p">,</span> <span class="s2">&quot;inputs.test&quot;</span><span class="p">,</span> <span class="n">opts</span><span class="p">))</span>
-    <span class="n">tests</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">PyroTest</span><span class="p">(</span><span class="s2">&quot;compressible&quot;</span><span class="p">,</span> <span class="s2">&quot;quad&quot;</span><span class="p">,</span> <span class="s2">&quot;inputs.quad&quot;</span><span class="p">,</span> <span class="n">opts</span><span class="p">))</span>
-    <span class="n">tests</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">PyroTest</span><span class="p">(</span><span class="s2">&quot;compressible&quot;</span><span class="p">,</span> <span class="s2">&quot;sod&quot;</span><span class="p">,</span> <span class="s2">&quot;inputs.sod.x&quot;</span><span class="p">,</span> <span class="n">opts</span><span class="p">))</span>
-    <span class="n">tests</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">PyroTest</span><span class="p">(</span><span class="s2">&quot;compressible&quot;</span><span class="p">,</span> <span class="s2">&quot;rt&quot;</span><span class="p">,</span> <span class="s2">&quot;inputs.rt&quot;</span><span class="p">,</span> <span class="n">opts</span><span class="p">))</span>
-    <span class="n">tests</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">PyroTest</span><span class="p">(</span><span class="s2">&quot;compressible_rk&quot;</span><span class="p">,</span> <span class="s2">&quot;rt&quot;</span><span class="p">,</span> <span class="s2">&quot;inputs.rt&quot;</span><span class="p">,</span> <span class="n">opts</span><span class="p">))</span>
-    <span class="n">tests</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">PyroTest</span><span class="p">(</span><span class="s2">&quot;compressible_fv4&quot;</span><span class="p">,</span> <span class="s2">&quot;acoustic_pulse&quot;</span><span class="p">,</span>
-                          <span class="s2">&quot;inputs.acoustic_pulse&quot;</span><span class="p">,</span> <span class="n">opts</span><span class="p">))</span>
-    <span class="n">tests</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">PyroTest</span><span class="p">(</span><span class="s2">&quot;compressible_sdc&quot;</span><span class="p">,</span> <span class="s2">&quot;acoustic_pulse&quot;</span><span class="p">,</span>
-                          <span class="s2">&quot;inputs.acoustic_pulse&quot;</span><span class="p">,</span> <span class="n">opts</span><span class="p">))</span>
-    <span class="n">tests</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">PyroTest</span><span class="p">(</span><span class="s2">&quot;diffusion&quot;</span><span class="p">,</span> <span class="s2">&quot;gaussian&quot;</span><span class="p">,</span>
-                          <span class="s2">&quot;inputs.gaussian&quot;</span><span class="p">,</span> <span class="n">opts</span><span class="p">))</span>
-    <span class="n">tests</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">PyroTest</span><span class="p">(</span><span class="s2">&quot;incompressible&quot;</span><span class="p">,</span> <span class="s2">&quot;shear&quot;</span><span class="p">,</span> <span class="s2">&quot;inputs.shear&quot;</span><span class="p">,</span> <span class="n">opts</span><span class="p">))</span>
-    <span class="n">tests</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">PyroTest</span><span class="p">(</span><span class="s2">&quot;incompressible_viscous&quot;</span><span class="p">,</span> <span class="s2">&quot;cavity&quot;</span><span class="p">,</span> <span class="s2">&quot;inputs.cavity&quot;</span><span class="p">,</span> <span class="n">opts</span><span class="p">))</span>
-    <span class="n">tests</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">PyroTest</span><span class="p">(</span><span class="s2">&quot;lm_atm&quot;</span><span class="p">,</span> <span class="s2">&quot;bubble&quot;</span><span class="p">,</span> <span class="s2">&quot;inputs.bubble&quot;</span><span class="p">,</span> <span class="n">opts</span><span class="p">))</span>
-    <span class="n">tests</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">PyroTest</span><span class="p">(</span><span class="s2">&quot;swe&quot;</span><span class="p">,</span> <span class="s2">&quot;dam&quot;</span><span class="p">,</span> <span class="s2">&quot;inputs.dam.x&quot;</span><span class="p">,</span> <span class="n">opts</span><span class="p">))</span>
+    <span class="n">tests</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">PyroTest</span><span class="p">(</span><span class="s2">"advection"</span><span class="p">,</span> <span class="s2">"smooth"</span><span class="p">,</span> <span class="s2">"inputs.smooth"</span><span class="p">,</span> <span class="n">opts</span><span class="p">))</span>
+    <span class="n">tests</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">PyroTest</span><span class="p">(</span><span class="s2">"advection_nonuniform"</span><span class="p">,</span>
+                          <span class="s2">"slotted"</span><span class="p">,</span> <span class="s2">"inputs.slotted"</span><span class="p">,</span> <span class="n">opts</span><span class="p">))</span>
+    <span class="n">tests</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">PyroTest</span><span class="p">(</span><span class="s2">"advection_rk"</span><span class="p">,</span> <span class="s2">"smooth"</span><span class="p">,</span> <span class="s2">"inputs.smooth"</span><span class="p">,</span> <span class="n">opts</span><span class="p">))</span>
+    <span class="n">tests</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">PyroTest</span><span class="p">(</span><span class="s2">"advection_fv4"</span><span class="p">,</span>
+                          <span class="s2">"smooth"</span><span class="p">,</span> <span class="s2">"inputs.smooth"</span><span class="p">,</span> <span class="n">opts</span><span class="p">))</span>
+    <span class="n">tests</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">PyroTest</span><span class="p">(</span><span class="s2">"burgers"</span><span class="p">,</span> <span class="s2">"test"</span><span class="p">,</span> <span class="s2">"inputs.test"</span><span class="p">,</span> <span class="n">opts</span><span class="p">))</span>
+    <span class="n">tests</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">PyroTest</span><span class="p">(</span><span class="s2">"compressible"</span><span class="p">,</span> <span class="s2">"quad"</span><span class="p">,</span> <span class="s2">"inputs.quad"</span><span class="p">,</span> <span class="n">opts</span><span class="p">))</span>
+    <span class="n">tests</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">PyroTest</span><span class="p">(</span><span class="s2">"compressible"</span><span class="p">,</span> <span class="s2">"sod"</span><span class="p">,</span> <span class="s2">"inputs.sod.x"</span><span class="p">,</span> <span class="n">opts</span><span class="p">))</span>
+    <span class="n">tests</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">PyroTest</span><span class="p">(</span><span class="s2">"compressible"</span><span class="p">,</span> <span class="s2">"rt"</span><span class="p">,</span> <span class="s2">"inputs.rt"</span><span class="p">,</span> <span class="n">opts</span><span class="p">))</span>
+    <span class="n">tests</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">PyroTest</span><span class="p">(</span><span class="s2">"compressible_rk"</span><span class="p">,</span> <span class="s2">"rt"</span><span class="p">,</span> <span class="s2">"inputs.rt"</span><span class="p">,</span> <span class="n">opts</span><span class="p">))</span>
+    <span class="n">tests</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">PyroTest</span><span class="p">(</span><span class="s2">"compressible_fv4"</span><span class="p">,</span> <span class="s2">"acoustic_pulse"</span><span class="p">,</span>
+                          <span class="s2">"inputs.acoustic_pulse"</span><span class="p">,</span> <span class="n">opts</span><span class="p">))</span>
+    <span class="n">tests</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">PyroTest</span><span class="p">(</span><span class="s2">"compressible_sdc"</span><span class="p">,</span> <span class="s2">"acoustic_pulse"</span><span class="p">,</span>
+                          <span class="s2">"inputs.acoustic_pulse"</span><span class="p">,</span> <span class="n">opts</span><span class="p">))</span>
+    <span class="n">tests</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">PyroTest</span><span class="p">(</span><span class="s2">"diffusion"</span><span class="p">,</span> <span class="s2">"gaussian"</span><span class="p">,</span>
+                          <span class="s2">"inputs.gaussian"</span><span class="p">,</span> <span class="n">opts</span><span class="p">))</span>
+    <span class="n">tests</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">PyroTest</span><span class="p">(</span><span class="s2">"incompressible"</span><span class="p">,</span> <span class="s2">"shear"</span><span class="p">,</span> <span class="s2">"inputs.shear"</span><span class="p">,</span> <span class="n">opts</span><span class="p">))</span>
+    <span class="n">tests</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">PyroTest</span><span class="p">(</span><span class="s2">"incompressible_viscous"</span><span class="p">,</span> <span class="s2">"cavity"</span><span class="p">,</span> <span class="s2">"inputs.cavity"</span><span class="p">,</span> <span class="n">opts</span><span class="p">))</span>
+    <span class="n">tests</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">PyroTest</span><span class="p">(</span><span class="s2">"lm_atm"</span><span class="p">,</span> <span class="s2">"bubble"</span><span class="p">,</span> <span class="s2">"inputs.bubble"</span><span class="p">,</span> <span class="n">opts</span><span class="p">))</span>
+    <span class="n">tests</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">PyroTest</span><span class="p">(</span><span class="s2">"swe"</span><span class="p">,</span> <span class="s2">"dam"</span><span class="p">,</span> <span class="s2">"inputs.dam.x"</span><span class="p">,</span> <span class="n">opts</span><span class="p">))</span>
 
     <span class="k">if</span> <span class="ow">not</span> <span class="n">multigrid_only</span><span class="p">:</span>
 
@@ -579,7 +579,7 @@
 
         <span class="k">if</span> <span class="n">nproc</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="n">nproc</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">cpu_count</span><span class="p">()</span>
-        <span class="c1"># don&#39;t create more processes than needed</span>
+        <span class="c1"># don't create more processes than needed</span>
         <span class="n">nproc</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">nproc</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">tests_to_run</span><span class="p">))</span>
         <span class="k">with</span> <span class="n">Pool</span><span class="p">(</span><span class="n">processes</span><span class="o">=</span><span class="n">nproc</span><span class="p">)</span> <span class="k">as</span> <span class="n">pool</span><span class="p">:</span>
             <span class="n">tasks</span> <span class="o">=</span> <span class="p">((</span><span class="n">t</span><span class="p">,</span> <span class="n">reset_fails</span><span class="p">,</span> <span class="n">store_all_benchmarks</span><span class="p">,</span> <span class="n">rtol</span><span class="p">,</span> <span class="n">nproc</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">tests_to_run</span><span class="p">)</span>
@@ -590,46 +590,46 @@
 
     <span class="c1"># multigrid tests</span>
     <span class="k">if</span> <span class="p">(</span><span class="n">single</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">solver</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> <span class="n">multigrid_only</span><span class="p">:</span>
-        <span class="n">bench_dir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">realpath</span><span class="p">(</span><span class="vm">__file__</span><span class="p">))</span> <span class="o">+</span> <span class="s2">&quot;/multigrid/tests/&quot;</span>
+        <span class="n">bench_dir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">realpath</span><span class="p">(</span><span class="vm">__file__</span><span class="p">))</span> <span class="o">+</span> <span class="s2">"/multigrid/tests/"</span>
         <span class="n">err</span> <span class="o">=</span> <span class="n">mg_test_simple</span><span class="o">.</span><span class="n">test_poisson_dirichlet</span><span class="p">(</span><span class="mi">256</span><span class="p">,</span> <span class="n">comp_bench</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">bench_dir</span><span class="o">=</span><span class="n">bench_dir</span><span class="p">,</span>
                                                     <span class="n">store_bench</span><span class="o">=</span><span class="n">store_all_benchmarks</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-        <span class="n">results</span><span class="p">[</span><span class="s2">&quot;mg_poisson_dirichlet&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">err</span>
+        <span class="n">results</span><span class="p">[</span><span class="s2">"mg_poisson_dirichlet"</span><span class="p">]</span> <span class="o">=</span> <span class="n">err</span>
 
         <span class="n">err</span> <span class="o">=</span> <span class="n">mg_test_vc_dirichlet</span><span class="o">.</span><span class="n">test_vc_poisson_dirichlet</span><span class="p">(</span><span class="mi">512</span><span class="p">,</span>
                                                              <span class="n">comp_bench</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">bench_dir</span><span class="o">=</span><span class="n">bench_dir</span><span class="p">,</span>
                                                              <span class="n">store_bench</span><span class="o">=</span><span class="n">store_all_benchmarks</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-        <span class="n">results</span><span class="p">[</span><span class="s2">&quot;mg_vc_poisson_dirichlet&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">err</span>
+        <span class="n">results</span><span class="p">[</span><span class="s2">"mg_vc_poisson_dirichlet"</span><span class="p">]</span> <span class="o">=</span> <span class="n">err</span>
 
         <span class="n">err</span> <span class="o">=</span> <span class="n">mg_test_vc_periodic</span><span class="o">.</span><span class="n">test_vc_poisson_periodic</span><span class="p">(</span><span class="mi">512</span><span class="p">,</span> <span class="n">comp_bench</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">bench_dir</span><span class="o">=</span><span class="n">bench_dir</span><span class="p">,</span>
                                                            <span class="n">store_bench</span><span class="o">=</span><span class="n">store_all_benchmarks</span><span class="p">,</span>
                                                            <span class="n">verbose</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-        <span class="n">results</span><span class="p">[</span><span class="s2">&quot;mg_vc_poisson_periodic&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">err</span>
+        <span class="n">results</span><span class="p">[</span><span class="s2">"mg_vc_poisson_periodic"</span><span class="p">]</span> <span class="o">=</span> <span class="n">err</span>
 
         <span class="n">err</span> <span class="o">=</span> <span class="n">mg_test_general_inhomogeneous</span><span class="o">.</span><span class="n">test_general_poisson_inhomogeneous</span><span class="p">(</span><span class="mi">512</span><span class="p">,</span>
                                                                                <span class="n">comp_bench</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
                                                                                <span class="n">bench_dir</span><span class="o">=</span><span class="n">bench_dir</span><span class="p">,</span>
                                                                                <span class="n">store_bench</span><span class="o">=</span><span class="n">store_all_benchmarks</span><span class="p">,</span>
                                                                                <span class="n">verbose</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-        <span class="n">results</span><span class="p">[</span><span class="s2">&quot;mg_general_poisson_inhomogeneous&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">err</span>
+        <span class="n">results</span><span class="p">[</span><span class="s2">"mg_general_poisson_inhomogeneous"</span><span class="p">]</span> <span class="o">=</span> <span class="n">err</span>
 
     <span class="n">failed</span> <span class="o">=</span> <span class="mi">0</span>
 
     <span class="n">out</span> <span class="o">=</span> <span class="p">[</span><span class="n">sys</span><span class="o">.</span><span class="n">stdout</span><span class="p">]</span>
     <span class="k">if</span> <span class="n">out_file</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">open</span><span class="p">(</span><span class="n">out_file</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">))</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">open</span><span class="p">(</span><span class="n">out_file</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">))</span>
 
     <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">out</span><span class="p">:</span>
-        <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;pyro tests run: </span><span class="si">{}</span><span class="se">\n\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+        <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"pyro tests run: </span><span class="si">{}</span><span class="se">\n\n</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
             <span class="nb">str</span><span class="p">(</span><span class="n">datetime</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">microsecond</span><span class="o">=</span><span class="mi">0</span><span class="p">))))</span>
 
         <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">results</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">r</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-                <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">s</span><span class="si">:</span><span class="s2">42</span><span class="si">}</span><span class="s2"> failed</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">s</span><span class="si">:</span><span class="s2">42</span><span class="si">}</span><span class="s2"> failed</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
                 <span class="n">failed</span> <span class="o">+=</span> <span class="mi">1</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">s</span><span class="si">:</span><span class="s2">42</span><span class="si">}</span><span class="s2"> passed</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">s</span><span class="si">:</span><span class="s2">42</span><span class="si">}</span><span class="s2"> passed</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
 
-        <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="si">{</span><span class="n">failed</span><span class="si">}</span><span class="s2"> test(s) failed</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="si">{</span><span class="n">failed</span><span class="si">}</span><span class="s2"> test(s) failed</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">f</span> <span class="o">!=</span> <span class="n">sys</span><span class="o">.</span><span class="n">stdout</span><span class="p">:</span>
             <span class="n">f</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
@@ -643,36 +643,36 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
     <span class="n">p</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">()</span>
 
-    <span class="n">p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;--outfile&quot;</span><span class="p">,</span> <span class="s2">&quot;-o&quot;</span><span class="p">,</span>
-                   <span class="n">help</span><span class="o">=</span><span class="s2">&quot;name of file to output the report to (in addition to the screen)&quot;</span><span class="p">,</span>
+    <span class="n">p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--outfile"</span><span class="p">,</span> <span class="s2">"-o"</span><span class="p">,</span>
+                   <span class="n">help</span><span class="o">=</span><span class="s2">"name of file to output the report to (in addition to the screen)"</span><span class="p">,</span>
                    <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 
-    <span class="n">p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;--single&quot;</span><span class="p">,</span>
-                   <span class="n">help</span><span class="o">=</span><span class="s2">&quot;name of a single test (solver-problem) to run&quot;</span><span class="p">,</span>
+    <span class="n">p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--single"</span><span class="p">,</span>
+                   <span class="n">help</span><span class="o">=</span><span class="s2">"name of a single test (solver-problem) to run"</span><span class="p">,</span>
                    <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 
-    <span class="n">p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;--solver&quot;</span><span class="p">,</span>
-                   <span class="n">help</span><span class="o">=</span><span class="s2">&quot;only test the solver specified&quot;</span><span class="p">,</span>
+    <span class="n">p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--solver"</span><span class="p">,</span>
+                   <span class="n">help</span><span class="o">=</span><span class="s2">"only test the solver specified"</span><span class="p">,</span>
                    <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 
-    <span class="n">p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;--multigrid-only&quot;</span><span class="p">,</span>
-                   <span class="n">help</span><span class="o">=</span><span class="s2">&quot;only run the multigrid tests&quot;</span><span class="p">,</span>
-                   <span class="n">action</span><span class="o">=</span><span class="s2">&quot;store_true&quot;</span><span class="p">)</span>
+    <span class="n">p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--multigrid-only"</span><span class="p">,</span>
+                   <span class="n">help</span><span class="o">=</span><span class="s2">"only run the multigrid tests"</span><span class="p">,</span>
+                   <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">)</span>
 
-    <span class="n">p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;--reset-failures&quot;</span><span class="p">,</span> <span class="s2">&quot;-r&quot;</span><span class="p">,</span>
-                   <span class="n">help</span><span class="o">=</span><span class="s2">&quot;if a test fails, reset the benchmark&quot;</span><span class="p">,</span>
-                   <span class="n">action</span><span class="o">=</span><span class="s2">&quot;store_true&quot;</span><span class="p">)</span>
+    <span class="n">p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--reset-failures"</span><span class="p">,</span> <span class="s2">"-r"</span><span class="p">,</span>
+                   <span class="n">help</span><span class="o">=</span><span class="s2">"if a test fails, reset the benchmark"</span><span class="p">,</span>
+                   <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">)</span>
 
-    <span class="n">p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;--store-all-benchmarks&quot;</span><span class="p">,</span>
-                   <span class="n">help</span><span class="o">=</span><span class="s2">&quot;rewrite all the benchmarks, regardless of pass / fail&quot;</span><span class="p">,</span>
-                   <span class="n">action</span><span class="o">=</span><span class="s2">&quot;store_true&quot;</span><span class="p">)</span>
+    <span class="n">p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--store-all-benchmarks"</span><span class="p">,</span>
+                   <span class="n">help</span><span class="o">=</span><span class="s2">"rewrite all the benchmarks, regardless of pass / fail"</span><span class="p">,</span>
+                   <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">)</span>
 
-    <span class="n">p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;--rtol&quot;</span><span class="p">,</span>
-                   <span class="n">help</span><span class="o">=</span><span class="s2">&quot;relative tolerance to use when comparing data to benchmarks&quot;</span><span class="p">,</span>
+    <span class="n">p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--rtol"</span><span class="p">,</span>
+                   <span class="n">help</span><span class="o">=</span><span class="s2">"relative tolerance to use when comparing data to benchmarks"</span><span class="p">,</span>
                    <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mf">1.e-12</span><span class="p">)</span>
 
-    <span class="n">p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;--nproc&quot;</span><span class="p">,</span> <span class="s2">&quot;-n&quot;</span><span class="p">,</span>
-                   <span class="n">help</span><span class="o">=</span><span class="s2">&quot;maximum number of parallel processes to run, or 0 to use all cores&quot;</span><span class="p">,</span>
+    <span class="n">p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--nproc"</span><span class="p">,</span> <span class="s2">"-n"</span><span class="p">,</span>
+                   <span class="n">help</span><span class="o">=</span><span class="s2">"maximum number of parallel processes to run, or 0 to use all cores"</span><span class="p">,</span>
                    <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 
     <span class="n">args</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">parse_args</span><span class="p">()</span>
@@ -688,7 +688,7 @@
 
 
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">main</span><span class="p">()</span>
 </pre></div>
 

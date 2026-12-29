@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>pyro.lm_atm.simulation &#8212; pyro 4.5.0.post18+gadaf5c59b documentation</title>
+    <title>pyro.lm_atm.simulation &#8212; pyro 4.5.1.post1+g478aebfc6 documentation</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../../_static/documentation_options.js?v=f4f09803"></script>
+    <script src="../../../_static/documentation_options.js?v=a6ae5bfe"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -510,10 +510,10 @@
 <div class="viewcode-block" id="Simulation.initialize">
 <a class="viewcode-back" href="../../../pyro.lm_atm.html#pyro.lm_atm.simulation.Simulation.initialize">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">initialize</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Initialize the grid and variables for low Mach atmospheric flow</span>
 <span class="sd">        and set the initial conditions for the chosen problem.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="n">myg</span> <span class="o">=</span> <span class="n">grid_setup</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="p">,</span> <span class="n">ng</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
 
@@ -521,12 +521,12 @@
 
         <span class="n">my_data</span> <span class="o">=</span> <span class="n">patch</span><span class="o">.</span><span class="n">CellCenterData2d</span><span class="p">(</span><span class="n">myg</span><span class="p">)</span>
 
-        <span class="n">my_data</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s2">&quot;density&quot;</span><span class="p">,</span> <span class="n">bc_dens</span><span class="p">)</span>
-        <span class="n">my_data</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s2">&quot;x-velocity&quot;</span><span class="p">,</span> <span class="n">bc_xodd</span><span class="p">)</span>
-        <span class="n">my_data</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s2">&quot;y-velocity&quot;</span><span class="p">,</span> <span class="n">bc_yodd</span><span class="p">)</span>
+        <span class="n">my_data</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s2">"density"</span><span class="p">,</span> <span class="n">bc_dens</span><span class="p">)</span>
+        <span class="n">my_data</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s2">"x-velocity"</span><span class="p">,</span> <span class="n">bc_xodd</span><span class="p">)</span>
+        <span class="n">my_data</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s2">"y-velocity"</span><span class="p">,</span> <span class="n">bc_yodd</span><span class="p">)</span>
 
-        <span class="c1"># we&#39;ll keep the internal energy around just as a diagnostic</span>
-        <span class="n">my_data</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s2">&quot;eint&quot;</span><span class="p">,</span> <span class="n">bc_dens</span><span class="p">)</span>
+        <span class="c1"># we'll keep the internal energy around just as a diagnostic</span>
+        <span class="n">my_data</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s2">"eint"</span><span class="p">,</span> <span class="n">bc_dens</span><span class="p">)</span>
 
         <span class="c1"># phi -- used for the projections.  The boundary conditions</span>
         <span class="c1"># here depend on velocity.  At a wall or inflow, we already</span>
@@ -535,63 +535,63 @@
         <span class="c1"># = 0) -- this ensures that we do not introduce any tangental</span>
         <span class="c1"># acceleration.</span>
         <span class="n">bcs</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="k">for</span> <span class="n">bc</span> <span class="ow">in</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;mesh.xlboundary&quot;</span><span class="p">),</span>
-                   <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;mesh.xrboundary&quot;</span><span class="p">),</span>
-                   <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;mesh.ylboundary&quot;</span><span class="p">),</span>
-                   <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;mesh.yrboundary&quot;</span><span class="p">)]:</span>
+        <span class="k">for</span> <span class="n">bc</span> <span class="ow">in</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"mesh.xlboundary"</span><span class="p">),</span>
+                   <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"mesh.xrboundary"</span><span class="p">),</span>
+                   <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"mesh.ylboundary"</span><span class="p">),</span>
+                   <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"mesh.yrboundary"</span><span class="p">)]:</span>
             <span class="n">bctype</span> <span class="o">=</span> <span class="kc">None</span>
-            <span class="k">if</span> <span class="n">bc</span> <span class="o">==</span> <span class="s2">&quot;periodic&quot;</span><span class="p">:</span>
-                <span class="n">bctype</span> <span class="o">=</span> <span class="s2">&quot;periodic&quot;</span>
-            <span class="k">elif</span> <span class="n">bc</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;reflect&quot;</span><span class="p">,</span> <span class="s2">&quot;slipwall&quot;</span><span class="p">]:</span>
-                <span class="n">bctype</span> <span class="o">=</span> <span class="s2">&quot;neumann&quot;</span>
-            <span class="k">elif</span> <span class="n">bc</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;outflow&quot;</span><span class="p">]:</span>
-                <span class="n">bctype</span> <span class="o">=</span> <span class="s2">&quot;dirichlet&quot;</span>
+            <span class="k">if</span> <span class="n">bc</span> <span class="o">==</span> <span class="s2">"periodic"</span><span class="p">:</span>
+                <span class="n">bctype</span> <span class="o">=</span> <span class="s2">"periodic"</span>
+            <span class="k">elif</span> <span class="n">bc</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"reflect"</span><span class="p">,</span> <span class="s2">"slipwall"</span><span class="p">]:</span>
+                <span class="n">bctype</span> <span class="o">=</span> <span class="s2">"neumann"</span>
+            <span class="k">elif</span> <span class="n">bc</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"outflow"</span><span class="p">]:</span>
+                <span class="n">bctype</span> <span class="o">=</span> <span class="s2">"dirichlet"</span>
             <span class="n">bcs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">bctype</span><span class="p">)</span>
 
         <span class="n">bc_phi</span> <span class="o">=</span> <span class="n">bnd</span><span class="o">.</span><span class="n">BC</span><span class="p">(</span><span class="n">xlb</span><span class="o">=</span><span class="n">bcs</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">xrb</span><span class="o">=</span><span class="n">bcs</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">ylb</span><span class="o">=</span><span class="n">bcs</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">yrb</span><span class="o">=</span><span class="n">bcs</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span>
 
-        <span class="n">my_data</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s2">&quot;phi-MAC&quot;</span><span class="p">,</span> <span class="n">bc_phi</span><span class="p">)</span>
-        <span class="n">my_data</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s2">&quot;phi&quot;</span><span class="p">,</span> <span class="n">bc_phi</span><span class="p">)</span>
+        <span class="n">my_data</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s2">"phi-MAC"</span><span class="p">,</span> <span class="n">bc_phi</span><span class="p">)</span>
+        <span class="n">my_data</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s2">"phi"</span><span class="p">,</span> <span class="n">bc_phi</span><span class="p">)</span>
 
-        <span class="c1"># gradp -- used in the projection and interface states.  We&#39;ll do the</span>
+        <span class="c1"># gradp -- used in the projection and interface states.  We'll do the</span>
         <span class="c1"># same BCs as density</span>
-        <span class="n">my_data</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s2">&quot;gradp_x&quot;</span><span class="p">,</span> <span class="n">bc_dens</span><span class="p">)</span>
-        <span class="n">my_data</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s2">&quot;gradp_y&quot;</span><span class="p">,</span> <span class="n">bc_dens</span><span class="p">)</span>
+        <span class="n">my_data</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s2">"gradp_x"</span><span class="p">,</span> <span class="n">bc_dens</span><span class="p">)</span>
+        <span class="n">my_data</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s2">"gradp_y"</span><span class="p">,</span> <span class="n">bc_dens</span><span class="p">)</span>
 
         <span class="n">my_data</span><span class="o">.</span><span class="n">create</span><span class="p">()</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span> <span class="o">=</span> <span class="n">my_data</span>
 
-        <span class="c1"># some auxiliary data that we&#39;ll need to fill GC in, but isn&#39;t</span>
+        <span class="c1"># some auxiliary data that we'll need to fill GC in, but isn't</span>
         <span class="c1"># really part of the main solution</span>
         <span class="n">aux_data</span> <span class="o">=</span> <span class="n">patch</span><span class="o">.</span><span class="n">CellCenterData2d</span><span class="p">(</span><span class="n">myg</span><span class="p">)</span>
 
-        <span class="n">aux_data</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s2">&quot;coeff&quot;</span><span class="p">,</span> <span class="n">bc_dens</span><span class="p">)</span>
-        <span class="n">aux_data</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s2">&quot;source_y&quot;</span><span class="p">,</span> <span class="n">bc_yodd</span><span class="p">)</span>
+        <span class="n">aux_data</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s2">"coeff"</span><span class="p">,</span> <span class="n">bc_dens</span><span class="p">)</span>
+        <span class="n">aux_data</span><span class="o">.</span><span class="n">register_var</span><span class="p">(</span><span class="s2">"source_y"</span><span class="p">,</span> <span class="n">bc_yodd</span><span class="p">)</span>
 
         <span class="n">aux_data</span><span class="o">.</span><span class="n">create</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">aux_data</span> <span class="o">=</span> <span class="n">aux_data</span>
 
-        <span class="c1"># we also need storage for the 1-d base state -- we&#39;ll store this</span>
+        <span class="c1"># we also need storage for the 1-d base state -- we'll store this</span>
         <span class="c1"># in the main class directly.</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">[</span><span class="s2">&quot;rho0&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">Basestate</span><span class="p">(</span><span class="n">myg</span><span class="o">.</span><span class="n">ny</span><span class="p">,</span> <span class="n">ng</span><span class="o">=</span><span class="n">myg</span><span class="o">.</span><span class="n">ng</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">[</span><span class="s2">&quot;p0&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">Basestate</span><span class="p">(</span><span class="n">myg</span><span class="o">.</span><span class="n">ny</span><span class="p">,</span> <span class="n">ng</span><span class="o">=</span><span class="n">myg</span><span class="o">.</span><span class="n">ng</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">[</span><span class="s2">"rho0"</span><span class="p">]</span> <span class="o">=</span> <span class="n">Basestate</span><span class="p">(</span><span class="n">myg</span><span class="o">.</span><span class="n">ny</span><span class="p">,</span> <span class="n">ng</span><span class="o">=</span><span class="n">myg</span><span class="o">.</span><span class="n">ng</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">[</span><span class="s2">"p0"</span><span class="p">]</span> <span class="o">=</span> <span class="n">Basestate</span><span class="p">(</span><span class="n">myg</span><span class="o">.</span><span class="n">ny</span><span class="p">,</span> <span class="n">ng</span><span class="o">=</span><span class="n">myg</span><span class="o">.</span><span class="n">ng</span><span class="p">)</span>
 
         <span class="c1"># now set the initial conditions for the problem</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">problem_func</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="p">)</span>
 
         <span class="c1"># Construct beta_0</span>
-        <span class="n">gamma</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;eos.gamma&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">[</span><span class="s2">&quot;beta0&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">Basestate</span><span class="p">(</span><span class="n">myg</span><span class="o">.</span><span class="n">ny</span><span class="p">,</span> <span class="n">ng</span><span class="o">=</span><span class="n">myg</span><span class="o">.</span><span class="n">ng</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">[</span><span class="s2">&quot;beta0&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">d</span><span class="p">[:]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">[</span><span class="s2">&quot;p0&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">d</span><span class="o">**</span><span class="p">(</span><span class="mf">1.0</span><span class="o">/</span><span class="n">gamma</span><span class="p">)</span>
+        <span class="n">gamma</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"eos.gamma"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">[</span><span class="s2">"beta0"</span><span class="p">]</span> <span class="o">=</span> <span class="n">Basestate</span><span class="p">(</span><span class="n">myg</span><span class="o">.</span><span class="n">ny</span><span class="p">,</span> <span class="n">ng</span><span class="o">=</span><span class="n">myg</span><span class="o">.</span><span class="n">ng</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">[</span><span class="s2">"beta0"</span><span class="p">]</span><span class="o">.</span><span class="n">d</span><span class="p">[:]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">[</span><span class="s2">"p0"</span><span class="p">]</span><span class="o">.</span><span class="n">d</span><span class="o">**</span><span class="p">(</span><span class="mf">1.0</span><span class="o">/</span><span class="n">gamma</span><span class="p">)</span>
 
-        <span class="c1"># we&#39;ll also need beta_0 on vertical edges -- on the domain edges,</span>
+        <span class="c1"># we'll also need beta_0 on vertical edges -- on the domain edges,</span>
         <span class="c1"># just do piecewise constant</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">[</span><span class="s2">&quot;beta0-edges&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">Basestate</span><span class="p">(</span><span class="n">myg</span><span class="o">.</span><span class="n">ny</span><span class="p">,</span> <span class="n">ng</span><span class="o">=</span><span class="n">myg</span><span class="o">.</span><span class="n">ng</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">[</span><span class="s2">&quot;beta0-edges&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">jp</span><span class="p">(</span><span class="mi">1</span><span class="p">)[:]</span> <span class="o">=</span> \
-            <span class="mf">0.5</span><span class="o">*</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">[</span><span class="s2">&quot;beta0&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">v</span><span class="p">()</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">[</span><span class="s2">&quot;beta0&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">jp</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">[</span><span class="s2">&quot;beta0-edges&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">d</span><span class="p">[</span><span class="n">myg</span><span class="o">.</span><span class="n">jlo</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">[</span><span class="s2">&quot;beta0&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">d</span><span class="p">[</span><span class="n">myg</span><span class="o">.</span><span class="n">jlo</span><span class="p">]</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">[</span><span class="s2">&quot;beta0-edges&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">d</span><span class="p">[</span><span class="n">myg</span><span class="o">.</span><span class="n">jhi</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">[</span><span class="s2">&quot;beta0&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">d</span><span class="p">[</span><span class="n">myg</span><span class="o">.</span><span class="n">jhi</span><span class="p">]</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">[</span><span class="s2">"beta0-edges"</span><span class="p">]</span> <span class="o">=</span> <span class="n">Basestate</span><span class="p">(</span><span class="n">myg</span><span class="o">.</span><span class="n">ny</span><span class="p">,</span> <span class="n">ng</span><span class="o">=</span><span class="n">myg</span><span class="o">.</span><span class="n">ng</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">[</span><span class="s2">"beta0-edges"</span><span class="p">]</span><span class="o">.</span><span class="n">jp</span><span class="p">(</span><span class="mi">1</span><span class="p">)[:]</span> <span class="o">=</span> \
+            <span class="mf">0.5</span><span class="o">*</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">[</span><span class="s2">"beta0"</span><span class="p">]</span><span class="o">.</span><span class="n">v</span><span class="p">()</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">[</span><span class="s2">"beta0"</span><span class="p">]</span><span class="o">.</span><span class="n">jp</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">[</span><span class="s2">"beta0-edges"</span><span class="p">]</span><span class="o">.</span><span class="n">d</span><span class="p">[</span><span class="n">myg</span><span class="o">.</span><span class="n">jlo</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">[</span><span class="s2">"beta0"</span><span class="p">]</span><span class="o">.</span><span class="n">d</span><span class="p">[</span><span class="n">myg</span><span class="o">.</span><span class="n">jlo</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">[</span><span class="s2">"beta0-edges"</span><span class="p">]</span><span class="o">.</span><span class="n">d</span><span class="p">[</span><span class="n">myg</span><span class="o">.</span><span class="n">jhi</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">[</span><span class="s2">"beta0"</span><span class="p">]</span><span class="o">.</span><span class="n">d</span><span class="p">[</span><span class="n">myg</span><span class="o">.</span><span class="n">jhi</span><span class="p">]</span></div>
 
 
 <div class="viewcode-block" id="Simulation.make_prime">
@@ -603,21 +603,21 @@
 <div class="viewcode-block" id="Simulation.method_compute_timestep">
 <a class="viewcode-back" href="../../../pyro.lm_atm.html#pyro.lm_atm.simulation.Simulation.method_compute_timestep">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">method_compute_timestep</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        The timestep() function computes the advective timestep</span>
 <span class="sd">        (CFL) constraint.  The CFL constraint says that information</span>
 <span class="sd">        cannot propagate further than one zone per timestep.</span>
 
 <span class="sd">        We use the driver.cfl parameter to control what fraction of the CFL</span>
 <span class="sd">        step we actually take.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="n">myg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">grid</span>
 
-        <span class="n">cfl</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;driver.cfl&quot;</span><span class="p">)</span>
+        <span class="n">cfl</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"driver.cfl"</span><span class="p">)</span>
 
-        <span class="n">u</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;x-velocity&quot;</span><span class="p">)</span>
-        <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;y-velocity&quot;</span><span class="p">)</span>
+        <span class="n">u</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"x-velocity"</span><span class="p">)</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"y-velocity"</span><span class="p">)</span>
 
         <span class="c1"># the timestep is min(dx/|u|, dy|v|)</span>
         <span class="n">xtmp</span> <span class="o">=</span> <span class="n">ytmp</span> <span class="o">=</span> <span class="mf">1.e33</span>
@@ -630,11 +630,11 @@
 
         <span class="c1"># We need an alternate timestep that accounts for buoyancy, to</span>
         <span class="c1"># handle the case where the velocity is initially zero.</span>
-        <span class="n">rho</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;density&quot;</span><span class="p">)</span>
-        <span class="n">rho0</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">[</span><span class="s2">&quot;rho0&quot;</span><span class="p">]</span>
+        <span class="n">rho</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"density"</span><span class="p">)</span>
+        <span class="n">rho0</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">[</span><span class="s2">"rho0"</span><span class="p">]</span>
         <span class="n">rhoprime</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">make_prime</span><span class="p">(</span><span class="n">rho</span><span class="p">,</span> <span class="n">rho0</span><span class="p">)</span>
 
-        <span class="n">g</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;lm-atmosphere.grav&quot;</span><span class="p">)</span>
+        <span class="n">g</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"lm-atmosphere.grav"</span><span class="p">)</span>
 
         <span class="n">F_buoy</span> <span class="o">=</span> <span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">rhoprime</span><span class="o">*</span><span class="n">g</span><span class="p">)</span><span class="o">.</span><span class="n">v</span><span class="p">()</span><span class="o">/</span><span class="n">rho</span><span class="o">.</span><span class="n">v</span><span class="p">())</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
 
@@ -642,51 +642,51 @@
 
         <span class="bp">self</span><span class="o">.</span><span class="n">dt</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">dt</span><span class="p">,</span> <span class="n">dt_buoy</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;timestep is </span><span class="si">{</span><span class="n">dt</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span></div>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"timestep is </span><span class="si">{</span><span class="n">dt</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Simulation.preevolve">
 <a class="viewcode-back" href="../../../pyro.lm_atm.html#pyro.lm_atm.simulation.Simulation.preevolve">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">preevolve</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        preevolve is called before we being the timestepping loop.  For</span>
 <span class="sd">        the low Mach solver, this does an initial projection on the</span>
 <span class="sd">        velocity field and then goes through the full evolution to get the</span>
 <span class="sd">        value of phi.  The fluid state (rho, u, v) is then reset to values</span>
 <span class="sd">        before this evolve.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">in_preevolve</span> <span class="o">=</span> <span class="kc">True</span>
 
         <span class="n">myg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">grid</span>
 
-        <span class="n">rho</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;density&quot;</span><span class="p">)</span>
-        <span class="n">u</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;x-velocity&quot;</span><span class="p">)</span>
-        <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;y-velocity&quot;</span><span class="p">)</span>
+        <span class="n">rho</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"density"</span><span class="p">)</span>
+        <span class="n">u</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"x-velocity"</span><span class="p">)</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"y-velocity"</span><span class="p">)</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">&quot;density&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">&quot;x-velocity&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">&quot;y-velocity&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">"density"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">"x-velocity"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">"y-velocity"</span><span class="p">)</span>
 
         <span class="c1"># 1. do the initial projection.  This makes sure that our original</span>
         <span class="c1"># velocity field satisfies div U = 0</span>
 
         <span class="c1"># the coefficient for the elliptic equation is beta_0^2/rho</span>
         <span class="n">coeff</span> <span class="o">=</span> <span class="mi">1</span><span class="o">/</span><span class="n">rho</span>
-        <span class="n">beta0</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">[</span><span class="s2">&quot;beta0&quot;</span><span class="p">]</span>
+        <span class="n">beta0</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">[</span><span class="s2">"beta0"</span><span class="p">]</span>
         <span class="n">coeff</span><span class="o">.</span><span class="n">v</span><span class="p">()[:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">coeff</span><span class="o">.</span><span class="n">v</span><span class="p">()</span><span class="o">*</span><span class="n">beta0</span><span class="o">.</span><span class="n">v2d</span><span class="p">()</span><span class="o">**</span><span class="mi">2</span>
 
         <span class="c1"># next create the multigrid object.  We defined phi with</span>
         <span class="c1"># the right BCs previously</span>
         <span class="n">mg</span> <span class="o">=</span> <span class="n">vcMG</span><span class="o">.</span><span class="n">VarCoeffCCMG2d</span><span class="p">(</span><span class="n">myg</span><span class="o">.</span><span class="n">nx</span><span class="p">,</span> <span class="n">myg</span><span class="o">.</span><span class="n">ny</span><span class="p">,</span>
-                                 <span class="n">xl_BC_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">&quot;phi&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">xlb</span><span class="p">,</span>
-                                 <span class="n">xr_BC_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">&quot;phi&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">xrb</span><span class="p">,</span>
-                                 <span class="n">yl_BC_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">&quot;phi&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">ylb</span><span class="p">,</span>
-                                 <span class="n">yr_BC_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">&quot;phi&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">yrb</span><span class="p">,</span>
+                                 <span class="n">xl_BC_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">"phi"</span><span class="p">]</span><span class="o">.</span><span class="n">xlb</span><span class="p">,</span>
+                                 <span class="n">xr_BC_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">"phi"</span><span class="p">]</span><span class="o">.</span><span class="n">xrb</span><span class="p">,</span>
+                                 <span class="n">yl_BC_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">"phi"</span><span class="p">]</span><span class="o">.</span><span class="n">ylb</span><span class="p">,</span>
+                                 <span class="n">yr_BC_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">"phi"</span><span class="p">]</span><span class="o">.</span><span class="n">yrb</span><span class="p">,</span>
                                  <span class="n">xmin</span><span class="o">=</span><span class="n">myg</span><span class="o">.</span><span class="n">xmin</span><span class="p">,</span> <span class="n">xmax</span><span class="o">=</span><span class="n">myg</span><span class="o">.</span><span class="n">xmax</span><span class="p">,</span>
                                  <span class="n">ymin</span><span class="o">=</span><span class="n">myg</span><span class="o">.</span><span class="n">ymin</span><span class="p">,</span> <span class="n">ymax</span><span class="o">=</span><span class="n">myg</span><span class="o">.</span><span class="n">ymax</span><span class="p">,</span>
                                  <span class="n">coeffs</span><span class="o">=</span><span class="n">coeff</span><span class="p">,</span>
-                                 <span class="n">coeffs_bc</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">&quot;density&quot;</span><span class="p">],</span>
+                                 <span class="n">coeffs_bc</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">"density"</span><span class="p">],</span>
                                  <span class="n">verbose</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 
         <span class="c1"># first compute div{beta_0 U}</span>
@@ -705,7 +705,7 @@
 
         <span class="c1"># store the solution in our self.cc_data object -- include a single</span>
         <span class="c1"># ghostcell</span>
-        <span class="n">phi</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;phi&quot;</span><span class="p">)</span>
+        <span class="n">phi</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"phi"</span><span class="p">)</span>
         <span class="n">phi</span><span class="p">[:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">mg</span><span class="o">.</span><span class="n">get_solution</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">myg</span><span class="p">)</span>
 
         <span class="c1"># get the cell-centered gradient of phi and update the</span>
@@ -721,13 +721,13 @@
         <span class="n">v</span><span class="o">.</span><span class="n">v</span><span class="p">()[:,</span> <span class="p">:]</span> <span class="o">-=</span> <span class="n">coeff</span><span class="o">.</span><span class="n">v</span><span class="p">()</span><span class="o">*</span><span class="n">gradp_y</span><span class="o">.</span><span class="n">v</span><span class="p">()</span>
 
         <span class="c1"># fill the ghostcells</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">&quot;x-velocity&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">&quot;y-velocity&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">"x-velocity"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">"y-velocity"</span><span class="p">)</span>
 
         <span class="c1"># 2. now get an approximation to gradp at n-1/2 by going through the</span>
         <span class="c1"># evolution.</span>
 
-        <span class="c1"># store the current solution -- we&#39;ll restore it in a bit</span>
+        <span class="c1"># store the current solution -- we'll restore it in a bit</span>
         <span class="n">orig_data</span> <span class="o">=</span> <span class="n">patch</span><span class="o">.</span><span class="n">cell_center_data_clone</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="p">)</span>
 
         <span class="c1"># get the timestep</span>
@@ -737,11 +737,11 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">evolve</span><span class="p">()</span>
 
         <span class="c1"># update gradp_x and gradp_y in our main data object</span>
-        <span class="n">new_gp_x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;gradp_x&quot;</span><span class="p">)</span>
-        <span class="n">new_gp_y</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;gradp_y&quot;</span><span class="p">)</span>
+        <span class="n">new_gp_x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"gradp_x"</span><span class="p">)</span>
+        <span class="n">new_gp_y</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"gradp_y"</span><span class="p">)</span>
 
-        <span class="n">orig_gp_x</span> <span class="o">=</span> <span class="n">orig_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;gradp_x&quot;</span><span class="p">)</span>
-        <span class="n">orig_gp_y</span> <span class="o">=</span> <span class="n">orig_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;gradp_y&quot;</span><span class="p">)</span>
+        <span class="n">orig_gp_x</span> <span class="o">=</span> <span class="n">orig_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"gradp_x"</span><span class="p">)</span>
+        <span class="n">orig_gp_y</span> <span class="o">=</span> <span class="n">orig_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"gradp_y"</span><span class="p">)</span>
 
         <span class="n">orig_gp_x</span><span class="p">[:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">new_gp_x</span><span class="p">[:,</span> <span class="p">:]</span>
         <span class="n">orig_gp_y</span><span class="p">[:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">new_gp_y</span><span class="p">[:,</span> <span class="p">:]</span>
@@ -749,7 +749,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span> <span class="o">=</span> <span class="n">orig_data</span>
 
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;done with the pre-evolution&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"done with the pre-evolution"</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">in_preevolve</span> <span class="o">=</span> <span class="kc">False</span></div>
 
@@ -757,31 +757,31 @@
 <div class="viewcode-block" id="Simulation.evolve">
 <a class="viewcode-back" href="../../../pyro.lm_atm.html#pyro.lm_atm.simulation.Simulation.evolve">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">evolve</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Evolve the low Mach system through one timestep.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
-        <span class="n">rho</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;density&quot;</span><span class="p">)</span>
-        <span class="n">u</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;x-velocity&quot;</span><span class="p">)</span>
-        <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;y-velocity&quot;</span><span class="p">)</span>
+        <span class="n">rho</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"density"</span><span class="p">)</span>
+        <span class="n">u</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"x-velocity"</span><span class="p">)</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"y-velocity"</span><span class="p">)</span>
 
-        <span class="n">gradp_x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;gradp_x&quot;</span><span class="p">)</span>
-        <span class="n">gradp_y</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;gradp_y&quot;</span><span class="p">)</span>
+        <span class="n">gradp_x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"gradp_x"</span><span class="p">)</span>
+        <span class="n">gradp_y</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"gradp_y"</span><span class="p">)</span>
 
         <span class="c1"># note: the base state quantities do not have valid ghost cells</span>
-        <span class="n">beta0</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">[</span><span class="s2">&quot;beta0&quot;</span><span class="p">]</span>
-        <span class="n">beta0_edges</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">[</span><span class="s2">&quot;beta0-edges&quot;</span><span class="p">]</span>
+        <span class="n">beta0</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">[</span><span class="s2">"beta0"</span><span class="p">]</span>
+        <span class="n">beta0_edges</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">[</span><span class="s2">"beta0-edges"</span><span class="p">]</span>
 
-        <span class="n">rho0</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">[</span><span class="s2">&quot;rho0&quot;</span><span class="p">]</span>
+        <span class="n">rho0</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">[</span><span class="s2">"rho0"</span><span class="p">]</span>
 
-        <span class="n">phi</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;phi&quot;</span><span class="p">)</span>
+        <span class="n">phi</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"phi"</span><span class="p">)</span>
 
         <span class="n">myg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">grid</span>
 
         <span class="c1"># ---------------------------------------------------------------------</span>
         <span class="c1"># create the limited slopes of rho, u and v (in both directions)</span>
         <span class="c1"># ---------------------------------------------------------------------</span>
-        <span class="n">limiter</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;lm-atmosphere.limiter&quot;</span><span class="p">)</span>
+        <span class="n">limiter</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"lm-atmosphere.limiter"</span><span class="p">)</span>
 
         <span class="n">ldelta_rx</span> <span class="o">=</span> <span class="n">reconstruction</span><span class="o">.</span><span class="n">limit</span><span class="p">(</span><span class="n">rho</span><span class="p">,</span> <span class="n">myg</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">limiter</span><span class="p">)</span>
         <span class="n">ldelta_ux</span> <span class="o">=</span> <span class="n">reconstruction</span><span class="o">.</span><span class="n">limit</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">myg</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">limiter</span><span class="p">)</span>
@@ -795,7 +795,7 @@
         <span class="c1"># get the advective velocities</span>
         <span class="c1"># ---------------------------------------------------------------------</span>
 
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        the advective velocities are the normal velocity through each cell</span>
 <span class="sd">        interface, and are defined on the cell edges, in a MAC type</span>
 <span class="sd">        staggered form</span>
@@ -814,26 +814,26 @@
 <span class="sd">                        v</span>
 <span class="sd">                         i,j-1/2</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="c1"># this returns u on x-interfaces and v on y-interfaces.  These</span>
         <span class="c1"># constitute the MAC grid</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  making MAC velocities&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"  making MAC velocities"</span><span class="p">)</span>
 
         <span class="c1"># create the coefficient to the grad (pi/beta) term</span>
-        <span class="n">coeff</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">aux_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;coeff&quot;</span><span class="p">)</span>
+        <span class="n">coeff</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">aux_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"coeff"</span><span class="p">)</span>
         <span class="n">coeff</span><span class="o">.</span><span class="n">v</span><span class="p">()[:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="mf">1.0</span><span class="o">/</span><span class="n">rho</span><span class="o">.</span><span class="n">v</span><span class="p">()</span>
         <span class="n">coeff</span><span class="o">.</span><span class="n">v</span><span class="p">()[:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">coeff</span><span class="o">.</span><span class="n">v</span><span class="p">()</span><span class="o">*</span><span class="n">beta0</span><span class="o">.</span><span class="n">v2d</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">aux_data</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">&quot;coeff&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">aux_data</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">"coeff"</span><span class="p">)</span>
 
         <span class="c1"># create the source term</span>
-        <span class="n">source</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">aux_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;source_y&quot;</span><span class="p">)</span>
+        <span class="n">source</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">aux_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"source_y"</span><span class="p">)</span>
 
-        <span class="n">g</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;lm-atmosphere.grav&quot;</span><span class="p">)</span>
+        <span class="n">g</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"lm-atmosphere.grav"</span><span class="p">)</span>
         <span class="n">rhoprime</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">make_prime</span><span class="p">(</span><span class="n">rho</span><span class="p">,</span> <span class="n">rho0</span><span class="p">)</span>
         <span class="n">source</span><span class="o">.</span><span class="n">v</span><span class="p">()[:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">rhoprime</span><span class="o">.</span><span class="n">v</span><span class="p">()</span><span class="o">*</span><span class="n">g</span><span class="o">/</span><span class="n">rho</span><span class="o">.</span><span class="n">v</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">aux_data</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">&quot;source_y&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">aux_data</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">"source_y"</span><span class="p">)</span>
 
         <span class="n">_um</span><span class="p">,</span> <span class="n">_vm</span> <span class="o">=</span> <span class="n">lm_interface</span><span class="o">.</span><span class="n">mac_vels</span><span class="p">(</span><span class="n">myg</span><span class="o">.</span><span class="n">ng</span><span class="p">,</span> <span class="n">myg</span><span class="o">.</span><span class="n">dx</span><span class="p">,</span> <span class="n">myg</span><span class="o">.</span><span class="n">dy</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">dt</span><span class="p">,</span>
                                            <span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span>
@@ -855,23 +855,23 @@
         <span class="c1"># grid of the advective velocities.</span>
 
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  MAC projection&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"  MAC projection"</span><span class="p">)</span>
 
         <span class="c1"># create the coefficient array: beta0**2/rho</span>
-        <span class="c1"># MZ!!!! probably don&#39;t need the buf here</span>
+        <span class="c1"># MZ!!!! probably don't need the buf here</span>
         <span class="n">coeff</span><span class="o">.</span><span class="n">v</span><span class="p">(</span><span class="n">buf</span><span class="o">=</span><span class="mi">1</span><span class="p">)[:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="mf">1.0</span><span class="o">/</span><span class="n">rho</span><span class="o">.</span><span class="n">v</span><span class="p">(</span><span class="n">buf</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
         <span class="n">coeff</span><span class="o">.</span><span class="n">v</span><span class="p">(</span><span class="n">buf</span><span class="o">=</span><span class="mi">1</span><span class="p">)[:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">coeff</span><span class="o">.</span><span class="n">v</span><span class="p">(</span><span class="n">buf</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="n">beta0</span><span class="o">.</span><span class="n">v2d</span><span class="p">(</span><span class="n">buf</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span>
 
         <span class="c1"># create the multigrid object</span>
         <span class="n">mg</span> <span class="o">=</span> <span class="n">vcMG</span><span class="o">.</span><span class="n">VarCoeffCCMG2d</span><span class="p">(</span><span class="n">myg</span><span class="o">.</span><span class="n">nx</span><span class="p">,</span> <span class="n">myg</span><span class="o">.</span><span class="n">ny</span><span class="p">,</span>
-                                 <span class="n">xl_BC_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">&quot;phi-MAC&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">xlb</span><span class="p">,</span>
-                                 <span class="n">xr_BC_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">&quot;phi-MAC&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">xrb</span><span class="p">,</span>
-                                 <span class="n">yl_BC_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">&quot;phi-MAC&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">ylb</span><span class="p">,</span>
-                                 <span class="n">yr_BC_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">&quot;phi-MAC&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">yrb</span><span class="p">,</span>
+                                 <span class="n">xl_BC_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">"phi-MAC"</span><span class="p">]</span><span class="o">.</span><span class="n">xlb</span><span class="p">,</span>
+                                 <span class="n">xr_BC_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">"phi-MAC"</span><span class="p">]</span><span class="o">.</span><span class="n">xrb</span><span class="p">,</span>
+                                 <span class="n">yl_BC_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">"phi-MAC"</span><span class="p">]</span><span class="o">.</span><span class="n">ylb</span><span class="p">,</span>
+                                 <span class="n">yr_BC_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">"phi-MAC"</span><span class="p">]</span><span class="o">.</span><span class="n">yrb</span><span class="p">,</span>
                                  <span class="n">xmin</span><span class="o">=</span><span class="n">myg</span><span class="o">.</span><span class="n">xmin</span><span class="p">,</span> <span class="n">xmax</span><span class="o">=</span><span class="n">myg</span><span class="o">.</span><span class="n">xmax</span><span class="p">,</span>
                                  <span class="n">ymin</span><span class="o">=</span><span class="n">myg</span><span class="o">.</span><span class="n">ymin</span><span class="p">,</span> <span class="n">ymax</span><span class="o">=</span><span class="n">myg</span><span class="o">.</span><span class="n">ymax</span><span class="p">,</span>
                                  <span class="n">coeffs</span><span class="o">=</span><span class="n">coeff</span><span class="p">,</span>
-                                 <span class="n">coeffs_bc</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">&quot;density&quot;</span><span class="p">],</span>
+                                 <span class="n">coeffs_bc</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">"density"</span><span class="p">],</span>
                                  <span class="n">verbose</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 
         <span class="c1"># first compute div{beta_0 U}</span>
@@ -890,13 +890,13 @@
         <span class="c1"># update the normal velocities with the pressure gradient -- these</span>
         <span class="c1"># constitute our advective velocities.  Note that what we actually</span>
         <span class="c1"># solved for here is phi/beta_0</span>
-        <span class="n">phi_MAC</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;phi-MAC&quot;</span><span class="p">)</span>
+        <span class="n">phi_MAC</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"phi-MAC"</span><span class="p">)</span>
         <span class="n">phi_MAC</span><span class="p">[:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">mg</span><span class="o">.</span><span class="n">get_solution</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">myg</span><span class="p">)</span>
 
-        <span class="n">coeff</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">aux_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;coeff&quot;</span><span class="p">)</span>
+        <span class="n">coeff</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">aux_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"coeff"</span><span class="p">)</span>
         <span class="n">coeff</span><span class="o">.</span><span class="n">v</span><span class="p">()[:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="mf">1.0</span><span class="o">/</span><span class="n">rho</span><span class="o">.</span><span class="n">v</span><span class="p">()</span>
         <span class="n">coeff</span><span class="o">.</span><span class="n">v</span><span class="p">()[:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">coeff</span><span class="o">.</span><span class="n">v</span><span class="p">()</span><span class="o">*</span><span class="n">beta0</span><span class="o">.</span><span class="n">v2d</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">aux_data</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">&quot;coeff&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">aux_data</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">"coeff"</span><span class="p">)</span>
 
         <span class="n">coeff_x</span> <span class="o">=</span> <span class="n">myg</span><span class="o">.</span><span class="n">scratch_array</span><span class="p">()</span>
         <span class="n">b</span> <span class="o">=</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>  <span class="c1"># this seems more than we need</span>
@@ -934,24 +934,24 @@
             <span class="c1">#  (rho v)_y</span>
             <span class="p">(</span><span class="n">rho_yint</span><span class="o">.</span><span class="n">jp</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="n">v_MAC</span><span class="o">.</span><span class="n">jp</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="n">rho_yint</span><span class="o">.</span><span class="n">v</span><span class="p">()</span><span class="o">*</span><span class="n">v_MAC</span><span class="o">.</span><span class="n">v</span><span class="p">())</span><span class="o">/</span><span class="n">myg</span><span class="o">.</span><span class="n">dy</span><span class="p">)</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">&quot;density&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">"density"</span><span class="p">)</span>
 
         <span class="c1"># update eint as a diagnostic</span>
-        <span class="n">eint</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;eint&quot;</span><span class="p">)</span>
-        <span class="n">gamma</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;eos.gamma&quot;</span><span class="p">)</span>
-        <span class="n">eint</span><span class="o">.</span><span class="n">v</span><span class="p">()[:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">[</span><span class="s2">&quot;p0&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">v2d</span><span class="p">()</span><span class="o">/</span><span class="p">(</span><span class="n">gamma</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">)</span><span class="o">/</span><span class="n">rho</span><span class="o">.</span><span class="n">v</span><span class="p">()</span>
+        <span class="n">eint</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"eint"</span><span class="p">)</span>
+        <span class="n">gamma</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"eos.gamma"</span><span class="p">)</span>
+        <span class="n">eint</span><span class="o">.</span><span class="n">v</span><span class="p">()[:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">[</span><span class="s2">"p0"</span><span class="p">]</span><span class="o">.</span><span class="n">v2d</span><span class="p">()</span><span class="o">/</span><span class="p">(</span><span class="n">gamma</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">)</span><span class="o">/</span><span class="n">rho</span><span class="o">.</span><span class="n">v</span><span class="p">()</span>
 
         <span class="c1"># ---------------------------------------------------------------------</span>
         <span class="c1"># recompute the interface states, using the advective velocity</span>
         <span class="c1"># from above</span>
         <span class="c1"># ---------------------------------------------------------------------</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  making u, v edge states&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"  making u, v edge states"</span><span class="p">)</span>
 
-        <span class="n">coeff</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">aux_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;coeff&quot;</span><span class="p">)</span>
+        <span class="n">coeff</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">aux_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"coeff"</span><span class="p">)</span>
         <span class="n">coeff</span><span class="o">.</span><span class="n">v</span><span class="p">()[:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="mf">2.0</span><span class="o">/</span><span class="p">(</span><span class="n">rho</span><span class="o">.</span><span class="n">v</span><span class="p">()</span> <span class="o">+</span> <span class="n">rho_old</span><span class="o">.</span><span class="n">v</span><span class="p">())</span>
         <span class="n">coeff</span><span class="o">.</span><span class="n">v</span><span class="p">()[:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">coeff</span><span class="o">.</span><span class="n">v</span><span class="p">()</span><span class="o">*</span><span class="n">beta0</span><span class="o">.</span><span class="n">v2d</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">aux_data</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">&quot;coeff&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">aux_data</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">"coeff"</span><span class="p">)</span>
 
         <span class="n">_ux</span><span class="p">,</span> <span class="n">_vx</span><span class="p">,</span> <span class="n">_uy</span><span class="p">,</span> <span class="n">_vy</span> <span class="o">=</span> \
                <span class="n">lm_interface</span><span class="o">.</span><span class="n">states</span><span class="p">(</span><span class="n">myg</span><span class="o">.</span><span class="n">ng</span><span class="p">,</span> <span class="n">myg</span><span class="o">.</span><span class="n">dx</span><span class="p">,</span> <span class="n">myg</span><span class="o">.</span><span class="n">dy</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">dt</span><span class="p">,</span>
@@ -971,7 +971,7 @@
         <span class="c1"># update U to get the provisional velocity field</span>
         <span class="c1"># ---------------------------------------------------------------------</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  doing provisional update of u, v&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"  doing provisional update of u, v"</span><span class="p">)</span>
 
         <span class="c1"># compute (U.grad)U</span>
 
@@ -987,7 +987,7 @@
             <span class="mf">0.5</span><span class="o">*</span><span class="p">(</span><span class="n">u_MAC</span><span class="o">.</span><span class="n">v</span><span class="p">()</span> <span class="o">+</span> <span class="n">u_MAC</span><span class="o">.</span><span class="n">ip</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span><span class="o">*</span><span class="p">(</span><span class="n">v_xint</span><span class="o">.</span><span class="n">ip</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="n">v_xint</span><span class="o">.</span><span class="n">v</span><span class="p">())</span><span class="o">/</span><span class="n">myg</span><span class="o">.</span><span class="n">dx</span> <span class="o">+</span>\
             <span class="mf">0.5</span><span class="o">*</span><span class="p">(</span><span class="n">v_MAC</span><span class="o">.</span><span class="n">v</span><span class="p">()</span> <span class="o">+</span> <span class="n">v_MAC</span><span class="o">.</span><span class="n">jp</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span><span class="o">*</span><span class="p">(</span><span class="n">v_yint</span><span class="o">.</span><span class="n">jp</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="n">v_yint</span><span class="o">.</span><span class="n">v</span><span class="p">())</span><span class="o">/</span><span class="n">myg</span><span class="o">.</span><span class="n">dy</span>
 
-        <span class="n">proj_type</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;lm-atmosphere.proj_type&quot;</span><span class="p">)</span>
+        <span class="n">proj_type</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"lm-atmosphere.proj_type"</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">proj_type</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
             <span class="n">u</span><span class="o">.</span><span class="n">v</span><span class="p">()[:,</span> <span class="p">:]</span> <span class="o">-=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dt</span><span class="o">*</span><span class="n">advect_x</span><span class="o">.</span><span class="n">v</span><span class="p">()</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">dt</span><span class="o">*</span><span class="n">gradp_x</span><span class="o">.</span><span class="n">v</span><span class="p">())</span>
@@ -1001,17 +1001,17 @@
         <span class="n">rho_half</span> <span class="o">=</span> <span class="mf">0.5</span><span class="o">*</span><span class="p">(</span><span class="n">rho</span> <span class="o">+</span> <span class="n">rho_old</span><span class="p">)</span>
         <span class="n">rhoprime</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">make_prime</span><span class="p">(</span><span class="n">rho_half</span><span class="p">,</span> <span class="n">rho0</span><span class="p">)</span>
         <span class="n">source</span><span class="p">[:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">rhoprime</span><span class="o">*</span><span class="n">g</span><span class="o">/</span><span class="n">rho_half</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">aux_data</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">&quot;source_y&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">aux_data</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">"source_y"</span><span class="p">)</span>
 
         <span class="n">v</span><span class="p">[:,</span> <span class="p">:]</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dt</span><span class="o">*</span><span class="n">source</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">&quot;x-velocity&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">&quot;y-velocity&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">"x-velocity"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">"y-velocity"</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;min/max rho = </span><span class="si">{}</span><span class="s2">, </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="s2">&quot;density&quot;</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="s2">&quot;density&quot;</span><span class="p">)))</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;min/max u   = </span><span class="si">{}</span><span class="s2">, </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="s2">&quot;x-velocity&quot;</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="s2">&quot;x-velocity&quot;</span><span class="p">)))</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;min/max v   = </span><span class="si">{}</span><span class="s2">, </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="s2">&quot;y-velocity&quot;</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="s2">&quot;y-velocity&quot;</span><span class="p">)))</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"min/max rho = </span><span class="si">{}</span><span class="s2">, </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="s2">"density"</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="s2">"density"</span><span class="p">)))</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"min/max u   = </span><span class="si">{}</span><span class="s2">, </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="s2">"x-velocity"</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="s2">"x-velocity"</span><span class="p">)))</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"min/max v   = </span><span class="si">{}</span><span class="s2">, </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="s2">"y-velocity"</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="s2">"y-velocity"</span><span class="p">)))</span>
 
         <span class="c1"># ---------------------------------------------------------------------</span>
         <span class="c1"># project the final velocity</span>
@@ -1019,7 +1019,7 @@
 
         <span class="c1"># now we solve L phi = D (U* /dt)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  final projection&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"  final projection"</span><span class="p">)</span>
 
         <span class="c1"># create the coefficient array: beta0**2/rho</span>
         <span class="n">coeff</span> <span class="o">=</span> <span class="mf">1.0</span><span class="o">/</span><span class="n">rho</span>
@@ -1027,14 +1027,14 @@
 
         <span class="c1"># create the multigrid object</span>
         <span class="n">mg</span> <span class="o">=</span> <span class="n">vcMG</span><span class="o">.</span><span class="n">VarCoeffCCMG2d</span><span class="p">(</span><span class="n">myg</span><span class="o">.</span><span class="n">nx</span><span class="p">,</span> <span class="n">myg</span><span class="o">.</span><span class="n">ny</span><span class="p">,</span>
-                                 <span class="n">xl_BC_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">&quot;phi&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">xlb</span><span class="p">,</span>
-                                 <span class="n">xr_BC_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">&quot;phi&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">xrb</span><span class="p">,</span>
-                                 <span class="n">yl_BC_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">&quot;phi&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">ylb</span><span class="p">,</span>
-                                 <span class="n">yr_BC_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">&quot;phi&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">yrb</span><span class="p">,</span>
+                                 <span class="n">xl_BC_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">"phi"</span><span class="p">]</span><span class="o">.</span><span class="n">xlb</span><span class="p">,</span>
+                                 <span class="n">xr_BC_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">"phi"</span><span class="p">]</span><span class="o">.</span><span class="n">xrb</span><span class="p">,</span>
+                                 <span class="n">yl_BC_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">"phi"</span><span class="p">]</span><span class="o">.</span><span class="n">ylb</span><span class="p">,</span>
+                                 <span class="n">yr_BC_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">"phi"</span><span class="p">]</span><span class="o">.</span><span class="n">yrb</span><span class="p">,</span>
                                  <span class="n">xmin</span><span class="o">=</span><span class="n">myg</span><span class="o">.</span><span class="n">xmin</span><span class="p">,</span> <span class="n">xmax</span><span class="o">=</span><span class="n">myg</span><span class="o">.</span><span class="n">xmax</span><span class="p">,</span>
                                  <span class="n">ymin</span><span class="o">=</span><span class="n">myg</span><span class="o">.</span><span class="n">ymin</span><span class="p">,</span> <span class="n">ymax</span><span class="o">=</span><span class="n">myg</span><span class="o">.</span><span class="n">ymax</span><span class="p">,</span>
                                  <span class="n">coeffs</span><span class="o">=</span><span class="n">coeff</span><span class="p">,</span>
-                                 <span class="n">coeffs_bc</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">&quot;density&quot;</span><span class="p">],</span>
+                                 <span class="n">coeffs_bc</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">BCs</span><span class="p">[</span><span class="s2">"density"</span><span class="p">],</span>
                                  <span class="n">verbose</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 
         <span class="c1"># first compute div{beta_0 U}</span>
@@ -1079,11 +1079,11 @@
             <span class="n">gradp_x</span><span class="o">.</span><span class="n">v</span><span class="p">()[:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">gradphi_x</span><span class="o">.</span><span class="n">v</span><span class="p">()</span>
             <span class="n">gradp_y</span><span class="o">.</span><span class="n">v</span><span class="p">()[:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">gradphi_y</span><span class="o">.</span><span class="n">v</span><span class="p">()</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">&quot;x-velocity&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">&quot;y-velocity&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">"x-velocity"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">"y-velocity"</span><span class="p">)</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">&quot;gradp_x&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">&quot;gradp_y&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">"gradp_x"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">fill_BC</span><span class="p">(</span><span class="s2">"gradp_y"</span><span class="p">)</span>
 
         <span class="c1"># increment the time</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">in_preevolve</span><span class="p">:</span>
@@ -1094,19 +1094,19 @@
 <div class="viewcode-block" id="Simulation.dovis">
 <a class="viewcode-back" href="../../../pyro.lm_atm.html#pyro.lm_atm.simulation.Simulation.dovis">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">dovis</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Do runtime visualization</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">plt</span><span class="o">.</span><span class="n">clf</span><span class="p">()</span>
 
-        <span class="c1"># plt.rc(&quot;font&quot;, size=10)</span>
+        <span class="c1"># plt.rc("font", size=10)</span>
 
-        <span class="n">rho</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;density&quot;</span><span class="p">)</span>
-        <span class="n">rho0</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">[</span><span class="s2">&quot;rho0&quot;</span><span class="p">]</span>
+        <span class="n">rho</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"density"</span><span class="p">)</span>
+        <span class="n">rho0</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">[</span><span class="s2">"rho0"</span><span class="p">]</span>
         <span class="n">rhoprime</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">make_prime</span><span class="p">(</span><span class="n">rho</span><span class="p">,</span> <span class="n">rho0</span><span class="p">)</span>
 
-        <span class="n">u</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;x-velocity&quot;</span><span class="p">)</span>
-        <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;y-velocity&quot;</span><span class="p">)</span>
+        <span class="n">u</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"x-velocity"</span><span class="p">)</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"y-velocity"</span><span class="p">)</span>
 
         <span class="n">myg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">grid</span>
 
@@ -1123,22 +1123,22 @@
         <span class="n">plt</span><span class="o">.</span><span class="n">subplots_adjust</span><span class="p">(</span><span class="n">hspace</span><span class="o">=</span><span class="mf">0.25</span><span class="p">)</span>
 
         <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span><span class="n">rho</span><span class="p">,</span> <span class="n">magvel</span><span class="p">,</span> <span class="n">vort</span><span class="p">,</span> <span class="n">rhoprime</span><span class="p">]</span>
-        <span class="n">field_names</span> <span class="o">=</span> <span class="p">[</span><span class="sa">r</span><span class="s2">&quot;$\rho$&quot;</span><span class="p">,</span> <span class="sa">r</span><span class="s2">&quot;|U|&quot;</span><span class="p">,</span> <span class="sa">r</span><span class="s2">&quot;$\nabla \times U$&quot;</span><span class="p">,</span> <span class="sa">r</span><span class="s2">&quot;$\rho&#39;$&quot;</span><span class="p">]</span>
+        <span class="n">field_names</span> <span class="o">=</span> <span class="p">[</span><span class="sa">r</span><span class="s2">"$\rho$"</span><span class="p">,</span> <span class="sa">r</span><span class="s2">"|U|"</span><span class="p">,</span> <span class="sa">r</span><span class="s2">"$\nabla \times U$"</span><span class="p">,</span> <span class="sa">r</span><span class="s2">"$\rho'$"</span><span class="p">]</span>
 
         <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">f</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">fields</span><span class="p">):</span>
             <span class="n">ax</span> <span class="o">=</span> <span class="n">axes</span><span class="o">.</span><span class="n">flat</span><span class="p">[</span><span class="n">n</span><span class="p">]</span>
 
             <span class="n">img</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">v</span><span class="p">()),</span>
-                            <span class="n">interpolation</span><span class="o">=</span><span class="s2">&quot;nearest&quot;</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s2">&quot;lower&quot;</span><span class="p">,</span>
+                            <span class="n">interpolation</span><span class="o">=</span><span class="s2">"nearest"</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s2">"lower"</span><span class="p">,</span>
                             <span class="n">extent</span><span class="o">=</span><span class="p">[</span><span class="n">myg</span><span class="o">.</span><span class="n">xmin</span><span class="p">,</span> <span class="n">myg</span><span class="o">.</span><span class="n">xmax</span><span class="p">,</span> <span class="n">myg</span><span class="o">.</span><span class="n">ymin</span><span class="p">,</span> <span class="n">myg</span><span class="o">.</span><span class="n">ymax</span><span class="p">],</span> <span class="n">cmap</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cm</span><span class="p">)</span>
 
-            <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;x&quot;</span><span class="p">)</span>
-            <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;y&quot;</span><span class="p">)</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"x"</span><span class="p">)</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"y"</span><span class="p">)</span>
             <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">field_names</span><span class="p">[</span><span class="n">n</span><span class="p">])</span>
 
             <span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
 
-        <span class="n">plt</span><span class="o">.</span><span class="n">figtext</span><span class="p">(</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.0125</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;t = </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">t</span><span class="si">:</span><span class="s2">10.5f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">figtext</span><span class="p">(</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.0125</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"t = </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">t</span><span class="si">:</span><span class="s2">10.5f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="n">plt</span><span class="o">.</span><span class="n">pause</span><span class="p">(</span><span class="mf">0.001</span><span class="p">)</span>
         <span class="n">plt</span><span class="o">.</span><span class="n">draw</span><span class="p">()</span></div>
@@ -1147,14 +1147,14 @@
 <div class="viewcode-block" id="Simulation.write_extras">
 <a class="viewcode-back" href="../../../pyro.lm_atm.html#pyro.lm_atm.simulation.Simulation.write_extras">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">write_extras</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">f</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Output simulation-specific data to the h5py file f</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="c1"># we implement our own version to allow us to store the base</span>
         <span class="c1"># state</span>
 
-        <span class="n">gb</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">create_group</span><span class="p">(</span><span class="s2">&quot;base state&quot;</span><span class="p">)</span>
+        <span class="n">gb</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">create_group</span><span class="p">(</span><span class="s2">"base state"</span><span class="p">)</span>
 
         <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">state</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
             <span class="n">gb</span><span class="o">.</span><span class="n">create_dataset</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">state</span><span class="o">.</span><span class="n">d</span><span class="p">)</span></div>
@@ -1163,11 +1163,11 @@
 <div class="viewcode-block" id="Simulation.read_extras">
 <a class="viewcode-back" href="../../../pyro.lm_atm.html#pyro.lm_atm.simulation.Simulation.read_extras">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">read_extras</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">f</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        read in any simulation-specific data from an h5py file object f</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
-        <span class="n">gb</span> <span class="o">=</span> <span class="n">f</span><span class="p">[</span><span class="s2">&quot;base state&quot;</span><span class="p">]</span>
+        <span class="n">gb</span> <span class="o">=</span> <span class="n">f</span><span class="p">[</span><span class="s2">"base state"</span><span class="p">]</span>
         <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">gb</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">Basestate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">ny</span><span class="p">,</span> <span class="n">ng</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cc_data</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">ng</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">d</span><span class="p">[:]</span> <span class="o">=</span> <span class="n">gb</span><span class="p">[</span><span class="n">name</span><span class="p">]</span></div>

@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>pyro.util.msg &#8212; pyro 4.5.0.post18+gadaf5c59b documentation</title>
+    <title>pyro.util.msg &#8212; pyro 4.5.1.post1+g478aebfc6 documentation</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../../_static/documentation_options.js?v=f4f09803"></script>
+    <script src="../../../_static/documentation_options.js?v=a6ae5bfe"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -440,9 +440,9 @@
                 <article class="bd-article">
                   
   <h1>Source code for pyro.util.msg</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""</span>
 <span class="sd">support output in highlighted colors</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">traceback</span>
@@ -452,26 +452,26 @@
 <span class="c1"># http://stackoverflow.com/questions/287871/print-in-terminal-with-colors-using-python</span>
 <span class="c1"># which in-turn cites the blender build scripts</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">_TermColors</span><span class="p">:</span>
-    <span class="n">WARNING</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="se">\033</span><span class="s1">[33m&#39;</span>
-    <span class="n">SUCCESS</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="se">\033</span><span class="s1">[32m&#39;</span>
-    <span class="n">FAIL</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="se">\033</span><span class="s1">[31m&#39;</span>
-    <span class="n">BOLD</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="se">\033</span><span class="s1">[1m&#39;</span>
-    <span class="n">ENDC</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="se">\033</span><span class="s1">[0m&#39;</span>
+    <span class="n">WARNING</span> <span class="o">=</span> <span class="s1">'</span><span class="se">\033</span><span class="s1">[33m'</span>
+    <span class="n">SUCCESS</span> <span class="o">=</span> <span class="s1">'</span><span class="se">\033</span><span class="s1">[32m'</span>
+    <span class="n">FAIL</span> <span class="o">=</span> <span class="s1">'</span><span class="se">\033</span><span class="s1">[31m'</span>
+    <span class="n">BOLD</span> <span class="o">=</span> <span class="s1">'</span><span class="se">\033</span><span class="s1">[1m'</span>
+    <span class="n">ENDC</span> <span class="o">=</span> <span class="s1">'</span><span class="se">\033</span><span class="s1">[0m'</span>
 
 
 <div class="viewcode-block" id="fail">
 <a class="viewcode-back" href="../../../pyro.util.html#pyro.util.msg.fail">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">fail</span><span class="p">(</span><span class="n">string</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Output a string to the terminal and abort if we are running</span>
 <span class="sd">    non-interactively.  The string is colored red to indicate a</span>
 <span class="sd">    failure</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">_TermColors</span><span class="o">.</span><span class="n">FAIL</span> <span class="o">+</span> <span class="n">string</span> <span class="o">+</span> <span class="n">_TermColors</span><span class="o">.</span><span class="n">ENDC</span><span class="p">)</span>
     <span class="n">traceback</span><span class="o">.</span><span class="n">print_stack</span><span class="p">()</span>
     <span class="c1"># only exit if we are not running in interactive mode.  sys.ps1 is</span>
     <span class="c1"># only defined in interactive mode.</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">sys</span><span class="p">,</span> <span class="s1">&#39;ps1&#39;</span><span class="p">):</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">sys</span><span class="p">,</span> <span class="s1">'ps1'</span><span class="p">):</span>
         <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span></div>
 
 
@@ -479,10 +479,10 @@
 <div class="viewcode-block" id="warning">
 <a class="viewcode-back" href="../../../pyro.util.html#pyro.util.msg.warning">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">warning</span><span class="p">(</span><span class="n">string</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Output a string to the terminal colored orange to indicate a</span>
 <span class="sd">    warning</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">_TermColors</span><span class="o">.</span><span class="n">WARNING</span> <span class="o">+</span> <span class="n">string</span> <span class="o">+</span> <span class="n">_TermColors</span><span class="o">.</span><span class="n">ENDC</span><span class="p">)</span></div>
 
 
@@ -490,10 +490,10 @@
 <div class="viewcode-block" id="success">
 <a class="viewcode-back" href="../../../pyro.util.html#pyro.util.msg.success">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">success</span><span class="p">(</span><span class="n">string</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Output a string to the terminal colored green to indicate</span>
 <span class="sd">    success</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">_TermColors</span><span class="o">.</span><span class="n">SUCCESS</span> <span class="o">+</span> <span class="n">string</span> <span class="o">+</span> <span class="n">_TermColors</span><span class="o">.</span><span class="n">ENDC</span><span class="p">)</span></div>
 
 
@@ -501,7 +501,7 @@
 <div class="viewcode-block" id="bold">
 <a class="viewcode-back" href="../../../pyro.util.html#pyro.util.msg.bold">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">bold</span><span class="p">(</span><span class="n">string</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot; Output a string in a bold weight&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">""" Output a string in a bold weight"""</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">_TermColors</span><span class="o">.</span><span class="n">BOLD</span> <span class="o">+</span> <span class="n">string</span> <span class="o">+</span> <span class="n">_TermColors</span><span class="o">.</span><span class="n">ENDC</span><span class="p">)</span></div>
 
 </pre></div>

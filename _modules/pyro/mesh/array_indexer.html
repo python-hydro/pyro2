@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>pyro.mesh.array_indexer &#8212; pyro 4.5.0.post18+gadaf5c59b documentation</title>
+    <title>pyro.mesh.array_indexer &#8212; pyro 4.5.1.post1+g478aebfc6 documentation</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../../_static/documentation_options.js?v=f4f09803"></script>
+    <script src="../../../_static/documentation_options.js?v=a6ae5bfe"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -440,10 +440,10 @@
                 <article class="bd-article">
                   
   <h1>Source code for pyro.mesh.array_indexer</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;An array class that has methods supporting the type of stencil</span>
+<span></span><span class="sd">"""An array class that has methods supporting the type of stencil</span>
 <span class="sd">operations we see in finite-difference methods, like i+1, i-1, etc.</span>
 
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numbers</span>
@@ -452,9 +452,9 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_buf_split</span><span class="p">(</span><span class="n">b</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot; take an integer or iterable and break it into a -x, +x, -y, +y</span>
+<span class="w">    </span><span class="sd">""" take an integer or iterable and break it into a -x, +x, -y, +y</span>
 <span class="sd">    value representing a ghost cell buffer</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="n">bxlo</span><span class="p">,</span> <span class="n">bxhi</span><span class="p">,</span> <span class="n">bylo</span><span class="p">,</span> <span class="n">byhi</span> <span class="o">=</span> <span class="n">b</span>
     <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">):</span>
@@ -471,11 +471,11 @@
 <div class="viewcode-block" id="ArrayIndexer">
 <a class="viewcode-back" href="../../../pyro.mesh.html#pyro.mesh.array_indexer.ArrayIndexer">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ArrayIndexer</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;a class that wraps the data region of a single cell-centered data</span>
+<span class="w">    </span><span class="sd">"""a class that wraps the data region of a single cell-centered data</span>
 <span class="sd">        array (d) and allows us to easily do array operations like</span>
 <span class="sd">        d[i+1,j] using the ip() method.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">grid</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="n">obj</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">d</span><span class="p">)</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
@@ -487,53 +487,53 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">__array_finalize__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj</span><span class="p">):</span>
         <span class="k">if</span> <span class="n">obj</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">g</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="s2">&quot;g&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">c</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="s2">&quot;c&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">g</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="s2">"g"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">c</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
 
 <div class="viewcode-block" id="ArrayIndexer.v">
 <a class="viewcode-back" href="../../../pyro.mesh.html#pyro.mesh.array_indexer.ArrayIndexer.v">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">v</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">buf</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;return a view of the valid data region for component n, with stride</span>
+<span class="w">        </span><span class="sd">"""return a view of the valid data region for component n, with stride</span>
 <span class="sd">        s, and a buffer of ghost cells given by buf</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">ip_jp</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">buf</span><span class="o">=</span><span class="n">buf</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="n">n</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="n">s</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="ArrayIndexer.ip">
 <a class="viewcode-back" href="../../../pyro.mesh.html#pyro.mesh.array_indexer.ArrayIndexer.ip">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">ip</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">shift</span><span class="p">,</span> <span class="n">buf</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;return a view of the data shifted by shift in the x direction.  By</span>
+<span class="w">        </span><span class="sd">"""return a view of the data shifted by shift in the x direction.  By</span>
 <span class="sd">        default the view is the same size as the valid region, but the</span>
 <span class="sd">        buf can specify how many ghost cells on each side to include.</span>
 <span class="sd">        The component is n and s is the stride</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">ip_jp</span><span class="p">(</span><span class="n">shift</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">buf</span><span class="o">=</span><span class="n">buf</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="n">n</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="n">s</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="ArrayIndexer.jp">
 <a class="viewcode-back" href="../../../pyro.mesh.html#pyro.mesh.array_indexer.ArrayIndexer.jp">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">jp</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">shift</span><span class="p">,</span> <span class="n">buf</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;return a view of the data shifted by shift in the y direction.  By</span>
+<span class="w">        </span><span class="sd">"""return a view of the data shifted by shift in the y direction.  By</span>
 <span class="sd">        default the view is the same size as the valid region, but the</span>
 <span class="sd">        buf can specify how many ghost cells on each side to include.</span>
 <span class="sd">        The component is n and s is the stride</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">ip_jp</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">shift</span><span class="p">,</span> <span class="n">buf</span><span class="o">=</span><span class="n">buf</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="n">n</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="n">s</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="ArrayIndexer.ip_jp">
 <a class="viewcode-back" href="../../../pyro.mesh.html#pyro.mesh.array_indexer.ArrayIndexer.ip_jp">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">ip_jp</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ishift</span><span class="p">,</span> <span class="n">jshift</span><span class="p">,</span> <span class="n">buf</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;return a view of the data shifted by ishift in the x direction and</span>
+<span class="w">        </span><span class="sd">"""return a view of the data shifted by ishift in the x direction and</span>
 <span class="sd">        jshift in the y direction.  By default the view is the same</span>
 <span class="sd">        size as the valid region, but the buf can specify how many</span>
 <span class="sd">        ghost cells on each side to include.  The component is n and s</span>
 <span class="sd">        is the stride</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">bxlo</span><span class="p">,</span> <span class="n">bxhi</span><span class="p">,</span> <span class="n">bylo</span><span class="p">,</span> <span class="n">byhi</span> <span class="o">=</span> <span class="n">_buf_split</span><span class="p">(</span><span class="n">buf</span><span class="p">)</span>
         <span class="n">c</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
 
@@ -548,7 +548,7 @@
 <div class="viewcode-block" id="ArrayIndexer.lap">
 <a class="viewcode-back" href="../../../pyro.mesh.html#pyro.mesh.array_indexer.ArrayIndexer.lap">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">lap</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">buf</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;return the 5-point Laplacian&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""return the 5-point Laplacian"""</span>
         <span class="n">l</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ip</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="n">n</span><span class="p">,</span> <span class="n">buf</span><span class="o">=</span><span class="n">buf</span><span class="p">)</span> <span class="o">-</span> <span class="mi">2</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">v</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="n">n</span><span class="p">,</span> <span class="n">buf</span><span class="o">=</span><span class="n">buf</span><span class="p">)</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">ip</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="n">n</span><span class="p">,</span> <span class="n">buf</span><span class="o">=</span><span class="n">buf</span><span class="p">))</span><span class="o">/</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">dx</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> \
             <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">jp</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="n">n</span><span class="p">,</span> <span class="n">buf</span><span class="o">=</span><span class="n">buf</span><span class="p">)</span> <span class="o">-</span> <span class="mi">2</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">v</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="n">n</span><span class="p">,</span> <span class="n">buf</span><span class="o">=</span><span class="n">buf</span><span class="p">)</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">jp</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="n">n</span><span class="p">,</span> <span class="n">buf</span><span class="o">=</span><span class="n">buf</span><span class="p">))</span><span class="o">/</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">dy</span><span class="o">**</span><span class="mi">2</span>
         <span class="k">return</span> <span class="n">l</span></div>
@@ -557,11 +557,11 @@
 <div class="viewcode-block" id="ArrayIndexer.norm">
 <a class="viewcode-back" href="../../../pyro.mesh.html#pyro.mesh.array_indexer.ArrayIndexer.norm">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">norm</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        find the norm of the quantity (index n) defined on the same grid,</span>
-<span class="sd">        in the domain&#39;s valid region</span>
+<span class="sd">        in the domain's valid region</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">c</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">c</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">dx</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">dy</span> <span class="o">*</span>
@@ -574,18 +574,18 @@
 
 <div class="viewcode-block" id="ArrayIndexer.copy">
 <a class="viewcode-back" href="../../../pyro.mesh.html#pyro.mesh.array_indexer.ArrayIndexer.copy">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">copy</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="s1">&#39;C&#39;</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;make a copy of the array, defined on the same grid&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">copy</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="s1">'C'</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""make a copy of the array, defined on the same grid"""</span>
         <span class="k">return</span> <span class="n">ArrayIndexer</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">order</span><span class="o">=</span><span class="n">order</span><span class="p">),</span> <span class="n">grid</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="ArrayIndexer.is_symmetric">
 <a class="viewcode-back" href="../../../pyro.mesh.html#pyro.mesh.array_indexer.ArrayIndexer.is_symmetric">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">is_symmetric</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nodal</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">1.e-14</span><span class="p">,</span> <span class="n">asymmetric</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;return True is the data is left-right symmetric (to the tolerance</span>
+<span class="w">        </span><span class="sd">"""return True is the data is left-right symmetric (to the tolerance</span>
 <span class="sd">        tol) For node-centered data, set nodal=True</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="c1"># prefactor to convert from symmetric to asymmetric test</span>
         <span class="n">s</span> <span class="o">=</span> <span class="mi">1</span>
@@ -611,21 +611,21 @@
 <div class="viewcode-block" id="ArrayIndexer.is_asymmetric">
 <a class="viewcode-back" href="../../../pyro.mesh.html#pyro.mesh.array_indexer.ArrayIndexer.is_asymmetric">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">is_asymmetric</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nodal</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">1.e-14</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;return True is the data is left-right asymmetric (to the tolerance</span>
+<span class="w">        </span><span class="sd">"""return True is the data is left-right asymmetric (to the tolerance</span>
 <span class="sd">        tol)---e.g, the sign flips. For node-centered data, set nodal=True</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_symmetric</span><span class="p">(</span><span class="n">nodal</span><span class="o">=</span><span class="n">nodal</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="n">tol</span><span class="p">,</span> <span class="n">asymmetric</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="ArrayIndexer.fill_ghost">
 <a class="viewcode-back" href="../../../pyro.mesh.html#pyro.mesh.array_indexer.ArrayIndexer.fill_ghost">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">fill_ghost</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">bc</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Fill the boundary conditions.  This operates on a single component,</span>
+<span class="w">        </span><span class="sd">"""Fill the boundary conditions.  This operates on a single component,</span>
 <span class="sd">        n. We do periodic, reflect-even, reflect-odd, and outflow</span>
 
 <span class="sd">        We need a BC object to tell us what BC type on each boundary.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="c1"># there is only a single grid, so every boundary is on</span>
         <span class="c1"># a physical boundary (except if we are periodic)</span>
@@ -635,7 +635,7 @@
         <span class="c1"># this only works for a single ghost cell</span>
 
         <span class="c1"># -x boundary</span>
-        <span class="k">if</span> <span class="n">bc</span><span class="o">.</span><span class="n">xlb</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;outflow&quot;</span><span class="p">,</span> <span class="s2">&quot;neumann&quot;</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="n">bc</span><span class="o">.</span><span class="n">xlb</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"outflow"</span><span class="p">,</span> <span class="s2">"neumann"</span><span class="p">]:</span>
             <span class="k">if</span> <span class="n">bc</span><span class="o">.</span><span class="n">xl_value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ilo</span><span class="p">):</span>
                     <span class="bp">self</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="p">:,</span> <span class="n">n</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ilo</span><span class="p">,</span> <span class="p">:,</span> <span class="n">n</span><span class="p">]</span>
@@ -643,11 +643,11 @@
                 <span class="bp">self</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ilo</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="p">:,</span> <span class="n">n</span><span class="p">]</span> <span class="o">=</span> \
                     <span class="bp">self</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ilo</span><span class="p">,</span> <span class="p">:,</span> <span class="n">n</span><span class="p">]</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">dx</span><span class="o">*</span><span class="n">bc</span><span class="o">.</span><span class="n">xl_value</span><span class="p">[:]</span>
 
-        <span class="k">elif</span> <span class="n">bc</span><span class="o">.</span><span class="n">xlb</span> <span class="o">==</span> <span class="s2">&quot;reflect-even&quot;</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">bc</span><span class="o">.</span><span class="n">xlb</span> <span class="o">==</span> <span class="s2">"reflect-even"</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ilo</span><span class="p">):</span>
                 <span class="bp">self</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="p">:,</span> <span class="n">n</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="mi">2</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ng</span><span class="o">-</span><span class="n">i</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="p">:,</span> <span class="n">n</span><span class="p">]</span>
 
-        <span class="k">elif</span> <span class="n">bc</span><span class="o">.</span><span class="n">xlb</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;reflect-odd&quot;</span><span class="p">,</span> <span class="s2">&quot;dirichlet&quot;</span><span class="p">]:</span>
+        <span class="k">elif</span> <span class="n">bc</span><span class="o">.</span><span class="n">xlb</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"reflect-odd"</span><span class="p">,</span> <span class="s2">"dirichlet"</span><span class="p">]:</span>
             <span class="k">if</span> <span class="n">bc</span><span class="o">.</span><span class="n">xl_value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ilo</span><span class="p">):</span>
                     <span class="bp">self</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="p">:,</span> <span class="n">n</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="bp">self</span><span class="p">[</span><span class="mi">2</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ng</span><span class="o">-</span><span class="n">i</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="p">:,</span> <span class="n">n</span><span class="p">]</span>
@@ -655,12 +655,12 @@
                 <span class="bp">self</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ilo</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="p">:,</span> <span class="n">n</span><span class="p">]</span> <span class="o">=</span> \
                     <span class="mi">2</span><span class="o">*</span><span class="n">bc</span><span class="o">.</span><span class="n">xl_value</span><span class="p">[:]</span> <span class="o">-</span> <span class="bp">self</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ilo</span><span class="p">,</span> <span class="p">:,</span> <span class="n">n</span><span class="p">]</span>
 
-        <span class="k">elif</span> <span class="n">bc</span><span class="o">.</span><span class="n">xlb</span> <span class="o">==</span> <span class="s2">&quot;periodic&quot;</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">bc</span><span class="o">.</span><span class="n">xlb</span> <span class="o">==</span> <span class="s2">"periodic"</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ilo</span><span class="p">):</span>
                 <span class="bp">self</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="p">:,</span> <span class="n">n</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ihi</span><span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ng</span><span class="o">+</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="p">:,</span> <span class="n">n</span><span class="p">]</span>
 
         <span class="c1"># +x boundary</span>
-        <span class="k">if</span> <span class="n">bc</span><span class="o">.</span><span class="n">xrb</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;outflow&quot;</span><span class="p">,</span> <span class="s2">&quot;neumann&quot;</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="n">bc</span><span class="o">.</span><span class="n">xrb</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"outflow"</span><span class="p">,</span> <span class="s2">"neumann"</span><span class="p">]:</span>
             <span class="k">if</span> <span class="n">bc</span><span class="o">.</span><span class="n">xr_value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ihi</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">nx</span><span class="o">+</span><span class="mi">2</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ng</span><span class="p">):</span>
                     <span class="bp">self</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="p">:,</span> <span class="n">n</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ihi</span><span class="p">,</span> <span class="p">:,</span> <span class="n">n</span><span class="p">]</span>
@@ -668,14 +668,14 @@
                 <span class="bp">self</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ihi</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="p">:,</span> <span class="n">n</span><span class="p">]</span> <span class="o">=</span> \
                     <span class="bp">self</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ihi</span><span class="p">,</span> <span class="p">:,</span> <span class="n">n</span><span class="p">]</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">dx</span><span class="o">*</span><span class="n">bc</span><span class="o">.</span><span class="n">xr_value</span><span class="p">[:]</span>
 
-        <span class="k">elif</span> <span class="n">bc</span><span class="o">.</span><span class="n">xrb</span> <span class="o">==</span> <span class="s2">&quot;reflect-even&quot;</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">bc</span><span class="o">.</span><span class="n">xrb</span> <span class="o">==</span> <span class="s2">"reflect-even"</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ng</span><span class="p">):</span>
                 <span class="n">i_bnd</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ihi</span><span class="o">+</span><span class="mi">1</span><span class="o">+</span><span class="n">i</span>
                 <span class="n">i_src</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ihi</span><span class="o">-</span><span class="n">i</span>
 
                 <span class="bp">self</span><span class="p">[</span><span class="n">i_bnd</span><span class="p">,</span> <span class="p">:,</span> <span class="n">n</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="n">i_src</span><span class="p">,</span> <span class="p">:,</span> <span class="n">n</span><span class="p">]</span>
 
-        <span class="k">elif</span> <span class="n">bc</span><span class="o">.</span><span class="n">xrb</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;reflect-odd&quot;</span><span class="p">,</span> <span class="s2">&quot;dirichlet&quot;</span><span class="p">]:</span>
+        <span class="k">elif</span> <span class="n">bc</span><span class="o">.</span><span class="n">xrb</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"reflect-odd"</span><span class="p">,</span> <span class="s2">"dirichlet"</span><span class="p">]:</span>
             <span class="k">if</span> <span class="n">bc</span><span class="o">.</span><span class="n">xr_value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ng</span><span class="p">):</span>
                     <span class="n">i_bnd</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ihi</span><span class="o">+</span><span class="mi">1</span><span class="o">+</span><span class="n">i</span>
@@ -686,12 +686,12 @@
                 <span class="bp">self</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ihi</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="p">:,</span> <span class="n">n</span><span class="p">]</span> <span class="o">=</span> \
                     <span class="mi">2</span><span class="o">*</span><span class="n">bc</span><span class="o">.</span><span class="n">xr_value</span><span class="p">[:]</span> <span class="o">-</span> <span class="bp">self</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ihi</span><span class="p">,</span> <span class="p">:,</span> <span class="n">n</span><span class="p">]</span>
 
-        <span class="k">elif</span> <span class="n">bc</span><span class="o">.</span><span class="n">xrb</span> <span class="o">==</span> <span class="s2">&quot;periodic&quot;</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">bc</span><span class="o">.</span><span class="n">xrb</span> <span class="o">==</span> <span class="s2">"periodic"</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ihi</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ng</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">nx</span><span class="p">):</span>
                 <span class="bp">self</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="p">:,</span> <span class="n">n</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="n">i</span><span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ihi</span><span class="o">-</span><span class="mi">1</span><span class="o">+</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ng</span><span class="p">,</span> <span class="p">:,</span> <span class="n">n</span><span class="p">]</span>
 
         <span class="c1"># -y boundary</span>
-        <span class="k">if</span> <span class="n">bc</span><span class="o">.</span><span class="n">ylb</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;outflow&quot;</span><span class="p">,</span> <span class="s2">&quot;neumann&quot;</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="n">bc</span><span class="o">.</span><span class="n">ylb</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"outflow"</span><span class="p">,</span> <span class="s2">"neumann"</span><span class="p">]:</span>
             <span class="k">if</span> <span class="n">bc</span><span class="o">.</span><span class="n">yl_value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">jlo</span><span class="p">):</span>
                     <span class="bp">self</span><span class="p">[:,</span> <span class="n">j</span><span class="p">,</span> <span class="n">n</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[:,</span> <span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">jlo</span><span class="p">,</span> <span class="n">n</span><span class="p">]</span>
@@ -699,11 +699,11 @@
                 <span class="bp">self</span><span class="p">[:,</span> <span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">jlo</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">]</span> <span class="o">=</span> \
                     <span class="bp">self</span><span class="p">[:,</span> <span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">jlo</span><span class="p">,</span> <span class="n">n</span><span class="p">]</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">dy</span><span class="o">*</span><span class="n">bc</span><span class="o">.</span><span class="n">yl_value</span><span class="p">[:]</span>
 
-        <span class="k">elif</span> <span class="n">bc</span><span class="o">.</span><span class="n">ylb</span> <span class="o">==</span> <span class="s2">&quot;reflect-even&quot;</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">bc</span><span class="o">.</span><span class="n">ylb</span> <span class="o">==</span> <span class="s2">"reflect-even"</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">jlo</span><span class="p">):</span>
                 <span class="bp">self</span><span class="p">[:,</span> <span class="n">j</span><span class="p">,</span> <span class="n">n</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[:,</span> <span class="mi">2</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ng</span><span class="o">-</span><span class="n">j</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">]</span>
 
-        <span class="k">elif</span> <span class="n">bc</span><span class="o">.</span><span class="n">ylb</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;reflect-odd&quot;</span><span class="p">,</span> <span class="s2">&quot;dirichlet&quot;</span><span class="p">]:</span>
+        <span class="k">elif</span> <span class="n">bc</span><span class="o">.</span><span class="n">ylb</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"reflect-odd"</span><span class="p">,</span> <span class="s2">"dirichlet"</span><span class="p">]:</span>
             <span class="k">if</span> <span class="n">bc</span><span class="o">.</span><span class="n">yl_value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">jlo</span><span class="p">):</span>
                     <span class="bp">self</span><span class="p">[:,</span> <span class="n">j</span><span class="p">,</span> <span class="n">n</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="bp">self</span><span class="p">[:,</span> <span class="mi">2</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ng</span><span class="o">-</span><span class="n">j</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">]</span>
@@ -711,12 +711,12 @@
                 <span class="bp">self</span><span class="p">[:,</span> <span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">jlo</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">]</span> <span class="o">=</span> \
                     <span class="mi">2</span><span class="o">*</span><span class="n">bc</span><span class="o">.</span><span class="n">yl_value</span><span class="p">[:]</span> <span class="o">-</span> <span class="bp">self</span><span class="p">[:,</span> <span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">jlo</span><span class="p">,</span> <span class="n">n</span><span class="p">]</span>
 
-        <span class="k">elif</span> <span class="n">bc</span><span class="o">.</span><span class="n">ylb</span> <span class="o">==</span> <span class="s2">&quot;periodic&quot;</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">bc</span><span class="o">.</span><span class="n">ylb</span> <span class="o">==</span> <span class="s2">"periodic"</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">jlo</span><span class="p">):</span>
                 <span class="bp">self</span><span class="p">[:,</span> <span class="n">j</span><span class="p">,</span> <span class="n">n</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[:,</span> <span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">jhi</span><span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ng</span><span class="o">+</span><span class="n">j</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">]</span>
 
         <span class="c1"># +y boundary</span>
-        <span class="k">if</span> <span class="n">bc</span><span class="o">.</span><span class="n">yrb</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;outflow&quot;</span><span class="p">,</span> <span class="s2">&quot;neumann&quot;</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="n">bc</span><span class="o">.</span><span class="n">yrb</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"outflow"</span><span class="p">,</span> <span class="s2">"neumann"</span><span class="p">]:</span>
             <span class="k">if</span> <span class="n">bc</span><span class="o">.</span><span class="n">yr_value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">jhi</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ny</span><span class="o">+</span><span class="mi">2</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ng</span><span class="p">):</span>
                     <span class="bp">self</span><span class="p">[:,</span> <span class="n">j</span><span class="p">,</span> <span class="n">n</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[:,</span> <span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">jhi</span><span class="p">,</span> <span class="n">n</span><span class="p">]</span>
@@ -724,14 +724,14 @@
                 <span class="bp">self</span><span class="p">[:,</span> <span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">jhi</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">]</span> <span class="o">=</span> \
                     <span class="bp">self</span><span class="p">[:,</span> <span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">jhi</span><span class="p">,</span> <span class="n">n</span><span class="p">]</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">dy</span><span class="o">*</span><span class="n">bc</span><span class="o">.</span><span class="n">yr_value</span><span class="p">[:]</span>
 
-        <span class="k">elif</span> <span class="n">bc</span><span class="o">.</span><span class="n">yrb</span> <span class="o">==</span> <span class="s2">&quot;reflect-even&quot;</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">bc</span><span class="o">.</span><span class="n">yrb</span> <span class="o">==</span> <span class="s2">"reflect-even"</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ng</span><span class="p">):</span>
                 <span class="n">j_bnd</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">jhi</span><span class="o">+</span><span class="mi">1</span><span class="o">+</span><span class="n">j</span>
                 <span class="n">j_src</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">jhi</span><span class="o">-</span><span class="n">j</span>
 
                 <span class="bp">self</span><span class="p">[:,</span> <span class="n">j_bnd</span><span class="p">,</span> <span class="n">n</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[:,</span> <span class="n">j_src</span><span class="p">,</span> <span class="n">n</span><span class="p">]</span>
 
-        <span class="k">elif</span> <span class="n">bc</span><span class="o">.</span><span class="n">yrb</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;reflect-odd&quot;</span><span class="p">,</span> <span class="s2">&quot;dirichlet&quot;</span><span class="p">]:</span>
+        <span class="k">elif</span> <span class="n">bc</span><span class="o">.</span><span class="n">yrb</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"reflect-odd"</span><span class="p">,</span> <span class="s2">"dirichlet"</span><span class="p">]:</span>
             <span class="k">if</span> <span class="n">bc</span><span class="o">.</span><span class="n">yr_value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ng</span><span class="p">):</span>
                     <span class="n">j_bnd</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">jhi</span><span class="o">+</span><span class="mi">1</span><span class="o">+</span><span class="n">j</span>
@@ -742,7 +742,7 @@
                 <span class="bp">self</span><span class="p">[:,</span> <span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">jhi</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">]</span> <span class="o">=</span> \
                     <span class="mi">2</span><span class="o">*</span><span class="n">bc</span><span class="o">.</span><span class="n">yr_value</span><span class="p">[:]</span> <span class="o">-</span> <span class="bp">self</span><span class="p">[:,</span> <span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">jhi</span><span class="p">,</span> <span class="n">n</span><span class="p">]</span>
 
-        <span class="k">elif</span> <span class="n">bc</span><span class="o">.</span><span class="n">yrb</span> <span class="o">==</span> <span class="s2">&quot;periodic&quot;</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">bc</span><span class="o">.</span><span class="n">yrb</span> <span class="o">==</span> <span class="s2">"periodic"</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">jhi</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ng</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ny</span><span class="p">):</span>
                 <span class="bp">self</span><span class="p">[:,</span> <span class="n">j</span><span class="p">,</span> <span class="n">n</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[:,</span> <span class="n">j</span><span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">jhi</span><span class="o">-</span><span class="mi">1</span><span class="o">+</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ng</span><span class="p">,</span> <span class="n">n</span><span class="p">]</span></div>
 
@@ -750,18 +750,18 @@
 <div class="viewcode-block" id="ArrayIndexer.pretty_print">
 <a class="viewcode-back" href="../../../pyro.mesh.html#pyro.mesh.array_indexer.ArrayIndexer.pretty_print">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">pretty_print</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">show_ghost</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Print out a small dataset to the screen with the ghost cells</span>
 <span class="sd">        a different color, to make things stand out</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="k">if</span> <span class="n">fmt</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">if</span> <span class="nb">issubclass</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">type</span><span class="p">,</span> <span class="n">numbers</span><span class="o">.</span><span class="n">Integral</span><span class="p">):</span>
-                <span class="n">fmt</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="si">%4d</span><span class="s2">&quot;</span>
+                <span class="n">fmt</span> <span class="o">=</span> <span class="s2">"</span><span class="si">%4d</span><span class="s2">"</span>
             <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">dtype</span> <span class="o">==</span> <span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">:</span>
-                <span class="n">fmt</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="si">%10.5g</span><span class="s2">&quot;</span>
+                <span class="n">fmt</span> <span class="o">=</span> <span class="s2">"</span><span class="si">%10.5g</span><span class="s2">"</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;ERROR: dtype not supported&quot;</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"ERROR: dtype not supported"</span><span class="p">)</span>
 
         <span class="c1"># print j descending, so it looks like a grid (y increasing</span>
         <span class="c1"># with height)</span>
@@ -794,17 +794,17 @@
                         <span class="n">val</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span>
 
                 <span class="k">if</span> <span class="n">gc</span><span class="p">:</span>
-                    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\033</span><span class="s2">[31m&quot;</span> <span class="o">+</span> <span class="n">fmt</span> <span class="o">%</span> <span class="p">(</span><span class="n">val</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\033</span><span class="s2">[0m&quot;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\033</span><span class="s2">[31m"</span> <span class="o">+</span> <span class="n">fmt</span> <span class="o">%</span> <span class="p">(</span><span class="n">val</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\033</span><span class="s2">[0m"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span>
                 <span class="k">else</span><span class="p">:</span>
-                    <span class="nb">print</span><span class="p">(</span><span class="n">fmt</span> <span class="o">%</span> <span class="p">(</span><span class="n">val</span><span class="p">),</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="n">fmt</span> <span class="o">%</span> <span class="p">(</span><span class="n">val</span><span class="p">),</span> <span class="n">end</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span>
 
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">" "</span><span class="p">)</span>
 
-        <span class="n">leg</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span>
+        <span class="n">leg</span> <span class="o">=</span> <span class="s2">"""</span>
 <span class="s2">         ^ y</span>
 <span class="s2">         |</span>
 <span class="s2">         +---&gt; x</span>
-<span class="s2">        &quot;&quot;&quot;</span>
+<span class="s2">        """</span>
         <span class="nb">print</span><span class="p">(</span><span class="n">leg</span><span class="p">)</span></div>
 </div>
 
@@ -813,11 +813,11 @@
 <div class="viewcode-block" id="ArrayIndexerFC">
 <a class="viewcode-back" href="../../../pyro.mesh.html#pyro.mesh.array_indexer.ArrayIndexerFC">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ArrayIndexerFC</span><span class="p">(</span><span class="n">ArrayIndexer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;a class that wraps the data region of a single face-centered data</span>
+<span class="w">    </span><span class="sd">"""a class that wraps the data region of a single face-centered data</span>
 <span class="sd">        array (d) and allows us to easily do array operations like</span>
 <span class="sd">        d[i+1,j] using the ip() method.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">idir</span><span class="p">,</span> <span class="n">grid</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="n">obj</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">d</span><span class="p">)</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
@@ -830,20 +830,20 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">__array_finalize__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj</span><span class="p">):</span>
         <span class="k">if</span> <span class="n">obj</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">g</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="s2">&quot;g&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">idir</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="s2">&quot;idir&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">c</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="s2">&quot;c&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">g</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="s2">"g"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">idir</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="s2">"idir"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">c</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
 
 <div class="viewcode-block" id="ArrayIndexerFC.ip_jp">
 <a class="viewcode-back" href="../../../pyro.mesh.html#pyro.mesh.array_indexer.ArrayIndexerFC.ip_jp">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">ip_jp</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ishift</span><span class="p">,</span> <span class="n">jshift</span><span class="p">,</span> <span class="n">buf</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;return a view of the data shifted by ishift in the x direction and</span>
+<span class="w">        </span><span class="sd">"""return a view of the data shifted by ishift in the x direction and</span>
 <span class="sd">        jshift in the y direction.  By default the view is the same</span>
 <span class="sd">        size as the valid region, but the buf can specify how many</span>
 <span class="sd">        ghost cells on each side to include.  The component is n and s</span>
 <span class="sd">        is the stride</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">bxlo</span><span class="p">,</span> <span class="n">bxhi</span><span class="p">,</span> <span class="n">bylo</span><span class="p">,</span> <span class="n">byhi</span> <span class="o">=</span> <span class="n">_buf_split</span><span class="p">(</span><span class="n">buf</span><span class="p">)</span>
         <span class="n">c</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
 
@@ -866,17 +866,17 @@
 <div class="viewcode-block" id="ArrayIndexerFC.lap">
 <a class="viewcode-back" href="../../../pyro.mesh.html#pyro.mesh.array_indexer.ArrayIndexerFC.lap">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">lap</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">buf</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">&quot;lap not implemented for ArrayIndexerFC&quot;</span><span class="p">)</span></div>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">"lap not implemented for ArrayIndexerFC"</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="ArrayIndexerFC.norm">
 <a class="viewcode-back" href="../../../pyro.mesh.html#pyro.mesh.array_indexer.ArrayIndexerFC.norm">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">norm</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        find the norm of the quantity (index n) defined on the same grid,</span>
-<span class="sd">        in the domain&#39;s valid region</span>
+<span class="sd">        in the domain's valid region</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">c</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">idir</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">c</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
@@ -899,39 +899,39 @@
 
 <div class="viewcode-block" id="ArrayIndexerFC.copy">
 <a class="viewcode-back" href="../../../pyro.mesh.html#pyro.mesh.array_indexer.ArrayIndexerFC.copy">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">copy</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="s1">&#39;C&#39;</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;make a copy of the array, defined on the same grid&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">copy</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="s1">'C'</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""make a copy of the array, defined on the same grid"""</span>
         <span class="k">return</span> <span class="n">ArrayIndexerFC</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">order</span><span class="o">=</span><span class="n">order</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">idir</span><span class="p">,</span> <span class="n">grid</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="ArrayIndexerFC.is_symmetric">
 <a class="viewcode-back" href="../../../pyro.mesh.html#pyro.mesh.array_indexer.ArrayIndexerFC.is_symmetric">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">is_symmetric</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nodal</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">1.e-14</span><span class="p">,</span> <span class="n">asymmetric</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;return True is the data is left-right symmetric (to the tolerance</span>
+<span class="w">        </span><span class="sd">"""return True is the data is left-right symmetric (to the tolerance</span>
 <span class="sd">        tol) For node-centered data, set nodal=True</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">()</span></div>
 
 
 <div class="viewcode-block" id="ArrayIndexerFC.is_asymmetric">
 <a class="viewcode-back" href="../../../pyro.mesh.html#pyro.mesh.array_indexer.ArrayIndexerFC.is_asymmetric">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">is_asymmetric</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nodal</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">1.e-14</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;return True is the data is left-right asymmetric (to the tolerance</span>
+<span class="w">        </span><span class="sd">"""return True is the data is left-right asymmetric (to the tolerance</span>
 <span class="sd">        tol)---e.g, the sign flips. For node-centered data, set nodal=True</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">()</span></div>
 
 
 <div class="viewcode-block" id="ArrayIndexerFC.fill_ghost">
 <a class="viewcode-back" href="../../../pyro.mesh.html#pyro.mesh.array_indexer.ArrayIndexerFC.fill_ghost">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">fill_ghost</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">bc</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Fill the boundary conditions.  This operates on a single component,</span>
+<span class="w">        </span><span class="sd">"""Fill the boundary conditions.  This operates on a single component,</span>
 <span class="sd">        n. We do periodic, reflect-even, reflect-odd, and outflow</span>
 
 <span class="sd">        We need a BC object to tell us what BC type on each boundary.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="c1"># there is only a single grid, so every boundary is on</span>
         <span class="c1"># a physical boundary (except if we are periodic)</span>
@@ -941,9 +941,9 @@
         <span class="c1"># this only works for a single ghost cell</span>
 
         <span class="c1"># -x boundary</span>
-        <span class="k">if</span> <span class="n">bc</span><span class="o">.</span><span class="n">xlb</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;outflow&quot;</span><span class="p">,</span> <span class="s2">&quot;neumann&quot;</span><span class="p">,</span> <span class="s2">&quot;reflect-even&quot;</span><span class="p">,</span> <span class="s2">&quot;reflect-odd&quot;</span><span class="p">,</span> <span class="s2">&quot;dirichlet&quot;</span><span class="p">]:</span>
-            <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">&quot;boundary condition not implemented for -x&quot;</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">bc</span><span class="o">.</span><span class="n">xlb</span> <span class="o">==</span> <span class="s2">&quot;periodic&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">bc</span><span class="o">.</span><span class="n">xlb</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"outflow"</span><span class="p">,</span> <span class="s2">"neumann"</span><span class="p">,</span> <span class="s2">"reflect-even"</span><span class="p">,</span> <span class="s2">"reflect-odd"</span><span class="p">,</span> <span class="s2">"dirichlet"</span><span class="p">]:</span>
+            <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">"boundary condition not implemented for -x"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">bc</span><span class="o">.</span><span class="n">xlb</span> <span class="o">==</span> <span class="s2">"periodic"</span><span class="p">:</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">idir</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
                 <span class="c1"># face-centered in x</span>
                 <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ilo</span><span class="p">):</span>
@@ -954,9 +954,9 @@
                     <span class="bp">self</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="p">:,</span> <span class="n">n</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ihi</span><span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ng</span><span class="o">+</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="p">:,</span> <span class="n">n</span><span class="p">]</span>
 
         <span class="c1"># +x boundary</span>
-        <span class="k">if</span> <span class="n">bc</span><span class="o">.</span><span class="n">xrb</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;outflow&quot;</span><span class="p">,</span> <span class="s2">&quot;neumann&quot;</span><span class="p">,</span> <span class="s2">&quot;reflect-even&quot;</span><span class="p">,</span> <span class="s2">&quot;reflect-odd&quot;</span><span class="p">,</span> <span class="s2">&quot;dirichlet&quot;</span><span class="p">]:</span>
-            <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">&quot;boundary condition not implemented for +x&quot;</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">bc</span><span class="o">.</span><span class="n">xrb</span> <span class="o">==</span> <span class="s2">&quot;periodic&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">bc</span><span class="o">.</span><span class="n">xrb</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"outflow"</span><span class="p">,</span> <span class="s2">"neumann"</span><span class="p">,</span> <span class="s2">"reflect-even"</span><span class="p">,</span> <span class="s2">"reflect-odd"</span><span class="p">,</span> <span class="s2">"dirichlet"</span><span class="p">]:</span>
+            <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">"boundary condition not implemented for +x"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">bc</span><span class="o">.</span><span class="n">xrb</span> <span class="o">==</span> <span class="s2">"periodic"</span><span class="p">:</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">idir</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
                 <span class="c1"># face-centered in x</span>
                 <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ihi</span><span class="o">+</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ng</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">nx</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
@@ -967,9 +967,9 @@
                     <span class="bp">self</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="p">:,</span> <span class="n">n</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="n">i</span><span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ihi</span><span class="o">-</span><span class="mi">1</span><span class="o">+</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ng</span><span class="p">,</span> <span class="p">:,</span> <span class="n">n</span><span class="p">]</span>
 
         <span class="c1"># -y boundary</span>
-        <span class="k">if</span> <span class="n">bc</span><span class="o">.</span><span class="n">ylb</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;outflow&quot;</span><span class="p">,</span> <span class="s2">&quot;neumann&quot;</span><span class="p">,</span> <span class="s2">&quot;reflect-even&quot;</span><span class="p">,</span> <span class="s2">&quot;reflect-odd&quot;</span><span class="p">,</span> <span class="s2">&quot;dirichlet&quot;</span><span class="p">]:</span>
-            <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">&quot;boundary condition not implemented for -y&quot;</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">bc</span><span class="o">.</span><span class="n">ylb</span> <span class="o">==</span> <span class="s2">&quot;periodic&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">bc</span><span class="o">.</span><span class="n">ylb</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"outflow"</span><span class="p">,</span> <span class="s2">"neumann"</span><span class="p">,</span> <span class="s2">"reflect-even"</span><span class="p">,</span> <span class="s2">"reflect-odd"</span><span class="p">,</span> <span class="s2">"dirichlet"</span><span class="p">]:</span>
+            <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">"boundary condition not implemented for -y"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">bc</span><span class="o">.</span><span class="n">ylb</span> <span class="o">==</span> <span class="s2">"periodic"</span><span class="p">:</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">idir</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
                 <span class="c1"># face-centered in x</span>
                 <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">jlo</span><span class="p">):</span>
@@ -980,9 +980,9 @@
                     <span class="bp">self</span><span class="p">[:,</span> <span class="n">j</span><span class="p">,</span> <span class="n">n</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[:,</span> <span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">jhi</span><span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ng</span><span class="o">+</span><span class="n">j</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">]</span>
 
         <span class="c1"># +y boundary</span>
-        <span class="k">if</span> <span class="n">bc</span><span class="o">.</span><span class="n">yrb</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;outflow&quot;</span><span class="p">,</span> <span class="s2">&quot;neumann&quot;</span><span class="p">,</span> <span class="s2">&quot;reflect-even&quot;</span><span class="p">,</span> <span class="s2">&quot;reflect-odd&quot;</span><span class="p">,</span> <span class="s2">&quot;dirichlet&quot;</span><span class="p">]:</span>
-            <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">&quot;boundary condition not implemented for +y&quot;</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">bc</span><span class="o">.</span><span class="n">yrb</span> <span class="o">==</span> <span class="s2">&quot;periodic&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">bc</span><span class="o">.</span><span class="n">yrb</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"outflow"</span><span class="p">,</span> <span class="s2">"neumann"</span><span class="p">,</span> <span class="s2">"reflect-even"</span><span class="p">,</span> <span class="s2">"reflect-odd"</span><span class="p">,</span> <span class="s2">"dirichlet"</span><span class="p">]:</span>
+            <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">"boundary condition not implemented for +y"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">bc</span><span class="o">.</span><span class="n">yrb</span> <span class="o">==</span> <span class="s2">"periodic"</span><span class="p">:</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">idir</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
                 <span class="c1"># face-centered in x</span>
                 <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">jhi</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ng</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">ny</span><span class="p">):</span>
@@ -995,18 +995,18 @@
 <div class="viewcode-block" id="ArrayIndexerFC.pretty_print">
 <a class="viewcode-back" href="../../../pyro.mesh.html#pyro.mesh.array_indexer.ArrayIndexerFC.pretty_print">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">pretty_print</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">show_ghost</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Print out a small dataset to the screen with the ghost cells</span>
 <span class="sd">        a different color, to make things stand out</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="k">if</span> <span class="n">fmt</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">if</span> <span class="nb">issubclass</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">type</span><span class="p">,</span> <span class="n">numbers</span><span class="o">.</span><span class="n">Integral</span><span class="p">):</span>
-                <span class="n">fmt</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="si">%4d</span><span class="s2">&quot;</span>
+                <span class="n">fmt</span> <span class="o">=</span> <span class="s2">"</span><span class="si">%4d</span><span class="s2">"</span>
             <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">dtype</span> <span class="o">==</span> <span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">:</span>
-                <span class="n">fmt</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="si">%10.5g</span><span class="s2">&quot;</span>
+                <span class="n">fmt</span> <span class="o">=</span> <span class="s2">"</span><span class="si">%10.5g</span><span class="s2">"</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;ERROR: dtype not supported&quot;</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"ERROR: dtype not supported"</span><span class="p">)</span>
 
         <span class="c1"># print j descending, so it looks like a grid (y increasing</span>
         <span class="c1"># with height)</span>
@@ -1059,17 +1059,17 @@
                     <span class="n">val</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">n</span><span class="p">]</span>
 
                 <span class="k">if</span> <span class="n">gc</span><span class="p">:</span>
-                    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\033</span><span class="s2">[31m&quot;</span> <span class="o">+</span> <span class="n">fmt</span> <span class="o">%</span> <span class="p">(</span><span class="n">val</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\033</span><span class="s2">[0m&quot;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\033</span><span class="s2">[31m"</span> <span class="o">+</span> <span class="n">fmt</span> <span class="o">%</span> <span class="p">(</span><span class="n">val</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\033</span><span class="s2">[0m"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span>
                 <span class="k">else</span><span class="p">:</span>
-                    <span class="nb">print</span><span class="p">(</span><span class="n">fmt</span> <span class="o">%</span> <span class="p">(</span><span class="n">val</span><span class="p">),</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="n">fmt</span> <span class="o">%</span> <span class="p">(</span><span class="n">val</span><span class="p">),</span> <span class="n">end</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span>
 
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">" "</span><span class="p">)</span>
 
-        <span class="n">leg</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span>
+        <span class="n">leg</span> <span class="o">=</span> <span class="s2">"""</span>
 <span class="s2">         ^ y</span>
 <span class="s2">         |</span>
 <span class="s2">         +---&gt; x</span>
-<span class="s2">        &quot;&quot;&quot;</span>
+<span class="s2">        """</span>
         <span class="nb">print</span><span class="p">(</span><span class="n">leg</span><span class="p">)</span></div>
 </div>
 

@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>pyro.util package &#8212; pyro 4.5.0.post18+gadaf5c59b documentation</title>
+    <title>pyro.util package &#8212; pyro 4.5.1.post1+g478aebfc6 documentation</title>
   
   
   
@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="_static/documentation_options.js?v=f4f09803"></script>
+    <script src="_static/documentation_options.js?v=a6ae5bfe"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -711,7 +711,7 @@ start and stop them.  Nesting of timers is tracked so we can
 pretty print the profiling information.</p>
 <p>To define a timer:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">tc</span> <span class="o">=</span> <span class="n">TimerCollection</span><span class="p">()</span>
-<span class="n">a</span> <span class="o">=</span> <span class="n">tc</span><span class="o">.</span><span class="n">timer</span><span class="p">(</span><span class="s1">&#39;my timer&#39;</span><span class="p">)</span>
+<span class="n">a</span> <span class="o">=</span> <span class="n">tc</span><span class="o">.</span><span class="n">timer</span><span class="p">(</span><span class="s1">'my timer'</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>This will add ‘my timer’ to the list of Timers managed by the
@@ -781,8 +781,8 @@ can override these defaults at runtime through an inputs file.  These
 two files have the same format.</p>
 <p>The calling sequence would then be:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">rp</span> <span class="o">=</span> <span class="n">RuntimeParameters</span><span class="p">()</span>
-<span class="n">rp</span><span class="o">.</span><span class="n">load_params</span><span class="p">(</span><span class="s2">&quot;_defaults&quot;</span><span class="p">)</span>
-<span class="n">rp</span><span class="o">.</span><span class="n">load_params</span><span class="p">(</span><span class="s2">&quot;inputs&quot;</span><span class="p">)</span>
+<span class="n">rp</span><span class="o">.</span><span class="n">load_params</span><span class="p">(</span><span class="s2">"_defaults"</span><span class="p">)</span>
+<span class="n">rp</span><span class="o">.</span><span class="n">load_params</span><span class="p">(</span><span class="s2">"inputs"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>The parser will determine what datatype the parameter is (string,
@@ -792,7 +792,7 @@ there is a default value in _defaults and the user specifies a new
 value in inputs), then the second instance replaces the first.</p>
 <p>Runtime parameters can then be accessed via any module through the
 get_param method:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">tol</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s1">&#39;riemann.tol&#39;</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">tol</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s1">'riemann.tol'</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>If the optional flag no_new=1 is set, then the load_params function

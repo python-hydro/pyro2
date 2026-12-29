@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>pyro.advection.problems.smooth &#8212; pyro 4.5.0.post18+gadaf5c59b documentation</title>
+    <title>pyro.advection.problems.smooth &#8212; pyro 4.5.1.post1+g478aebfc6 documentation</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../../../_static/documentation_options.js?v=f4f09803"></script>
+    <script src="../../../../_static/documentation_options.js?v=a6ae5bfe"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -440,15 +440,15 @@
                 <article class="bd-article">
                   
   <h1>Source code for pyro.advection.problems.smooth</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Initialize a Gaussian profile (shifted so the minimum value is 1.0).  This</span>
+<span></span><span class="sd">"""Initialize a Gaussian profile (shifted so the minimum value is 1.0).  This</span>
 <span class="sd">is smooth and the limiters should not kick in too much, so this can be used</span>
-<span class="sd">for testing convergence.&quot;&quot;&quot;</span>
+<span class="sd">for testing convergence."""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyro.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">msg</span>
 
-<span class="n">DEFAULT_INPUTS</span> <span class="o">=</span> <span class="s2">&quot;inputs.smooth&quot;</span>
+<span class="n">DEFAULT_INPUTS</span> <span class="o">=</span> <span class="s2">"inputs.smooth"</span>
 
 <span class="n">PROBLEM_PARAMS</span> <span class="o">=</span> <span class="p">{}</span>
 
@@ -456,12 +456,12 @@
 <div class="viewcode-block" id="init_data">
 <a class="viewcode-back" href="../../../../pyro.advection.problems.html#pyro.advection.problems.smooth.init_data">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">init_data</span><span class="p">(</span><span class="n">my_data</span><span class="p">,</span> <span class="n">rp</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot; initialize the smooth advection problem &quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">""" initialize the smooth advection problem """</span>
 
-    <span class="k">if</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;driver.verbose&quot;</span><span class="p">):</span>
-        <span class="n">msg</span><span class="o">.</span><span class="n">bold</span><span class="p">(</span><span class="s2">&quot;initializing the smooth advection problem...&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"driver.verbose"</span><span class="p">):</span>
+        <span class="n">msg</span><span class="o">.</span><span class="n">bold</span><span class="p">(</span><span class="s2">"initializing the smooth advection problem..."</span><span class="p">)</span>
 
-    <span class="n">dens</span> <span class="o">=</span> <span class="n">my_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;density&quot;</span><span class="p">)</span>
+    <span class="n">dens</span> <span class="o">=</span> <span class="n">my_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"density"</span><span class="p">)</span>
 
     <span class="n">xmin</span> <span class="o">=</span> <span class="n">my_data</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">xmin</span>
     <span class="n">xmax</span> <span class="o">=</span> <span class="n">my_data</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">xmax</span>
@@ -480,7 +480,7 @@
 <div class="viewcode-block" id="finalize">
 <a class="viewcode-back" href="../../../../pyro.advection.problems.html#pyro.advection.problems.smooth.finalize">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">finalize</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot; print out any information to the user at the end of the run &quot;&quot;&quot;</span></div>
+<span class="w">    </span><span class="sd">""" print out any information to the user at the end of the run """</span></div>
 
 </pre></div>
 

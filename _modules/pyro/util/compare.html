@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>pyro.util.compare &#8212; pyro 4.5.0.post18+gadaf5c59b documentation</title>
+    <title>pyro.util.compare &#8212; pyro 4.5.1.post1+g478aebfc6 documentation</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../../_static/documentation_options.js?v=f4f09803"></script>
+    <script src="../../../_static/documentation_options.js?v=a6ae5bfe"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -449,22 +449,22 @@
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">pyro.util.io_pyro</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">io</span>
 
-<span class="n">usage</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span>
+<span class="n">usage</span> <span class="o">=</span> <span class="s2">"""</span>
 <span class="s2">      usage: ./compare.py file1 file2 (rtol)</span>
 
 <span class="s2">      where rtol is an (optional) relative tolerance parameter to use when</span>
 <span class="s2">      comparing the data</span>
-<span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">"""</span>
 
-<span class="n">errors</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;gridbad&quot;</span><span class="p">:</span> <span class="s2">&quot;grids don&#39;t agree&quot;</span><span class="p">,</span>
-          <span class="s2">&quot;namesbad&quot;</span><span class="p">:</span> <span class="s2">&quot;variable lists don&#39;t agree&quot;</span><span class="p">,</span>
-          <span class="s2">&quot;varerr&quot;</span><span class="p">:</span> <span class="s2">&quot;one or more variables don&#39;t agree&quot;</span><span class="p">}</span>
+<span class="n">errors</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"gridbad"</span><span class="p">:</span> <span class="s2">"grids don't agree"</span><span class="p">,</span>
+          <span class="s2">"namesbad"</span><span class="p">:</span> <span class="s2">"variable lists don't agree"</span><span class="p">,</span>
+          <span class="s2">"varerr"</span><span class="p">:</span> <span class="s2">"one or more variables don't agree"</span><span class="p">}</span>
 
 
 <div class="viewcode-block" id="compare">
 <a class="viewcode-back" href="../../../pyro.util.html#pyro.util.compare.compare">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">compare</span><span class="p">(</span><span class="n">data1</span><span class="p">,</span> <span class="n">data2</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1.e-12</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    given two CellCenterData2d objects, compare the data, zone-by-zone</span>
 <span class="sd">    and output any errors</span>
 
@@ -475,18 +475,18 @@
 <span class="sd">    rtol : float</span>
 <span class="sd">        relative tolerance to use to compare grids</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="c1"># compare the grids</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">data1</span><span class="o">.</span><span class="n">grid</span> <span class="o">==</span> <span class="n">data2</span><span class="o">.</span><span class="n">grid</span><span class="p">:</span>
-        <span class="k">return</span> <span class="s2">&quot;gridbad&quot;</span>
+        <span class="k">return</span> <span class="s2">"gridbad"</span>
 
     <span class="c1"># compare the data</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">data1</span><span class="o">.</span><span class="n">names</span><span class="p">)</span> <span class="o">==</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">data2</span><span class="o">.</span><span class="n">names</span><span class="p">):</span>
-        <span class="k">return</span> <span class="s2">&quot;namesbad&quot;</span>
+        <span class="k">return</span> <span class="s2">"namesbad"</span>
 
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;variable comparisons:&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">" "</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"variable comparisons:"</span><span class="p">)</span>
 
     <span class="n">result</span> <span class="o">=</span> <span class="mi">0</span>
 
@@ -499,12 +499,12 @@
 
         <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">d2</span><span class="o">.</span><span class="n">v</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">):</span>
             <span class="n">rel_err</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">d1</span><span class="o">.</span><span class="n">v</span><span class="p">()</span> <span class="o">-</span> <span class="n">d2</span><span class="o">.</span><span class="n">v</span><span class="p">())</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">d2</span><span class="o">.</span><span class="n">v</span><span class="p">()))</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">20s</span><span class="si">}</span><span class="s2"> absolute error = </span><span class="si">{</span><span class="n">abs_err</span><span class="si">:</span><span class="s2">10.10g</span><span class="si">}</span><span class="s2">, relative error = </span><span class="si">{</span><span class="n">rel_err</span><span class="si">:</span><span class="s2">10.10g</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">20s</span><span class="si">}</span><span class="s2"> absolute error = </span><span class="si">{</span><span class="n">abs_err</span><span class="si">:</span><span class="s2">10.10g</span><span class="si">}</span><span class="s2">, relative error = </span><span class="si">{</span><span class="n">rel_err</span><span class="si">:</span><span class="s2">10.10g</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">20s</span><span class="si">}</span><span class="s2"> absolute error = </span><span class="si">{</span><span class="n">abs_err</span><span class="si">:</span><span class="s2">10.10g</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">20s</span><span class="si">}</span><span class="s2"> absolute error = </span><span class="si">{</span><span class="n">abs_err</span><span class="si">:</span><span class="s2">10.10g</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">d1</span><span class="o">.</span><span class="n">v</span><span class="p">(),</span> <span class="n">d2</span><span class="o">.</span><span class="n">v</span><span class="p">(),</span> <span class="n">rtol</span><span class="o">=</span><span class="n">rtol</span><span class="p">):</span>
-            <span class="n">result</span> <span class="o">=</span> <span class="s2">&quot;varerr&quot;</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="s2">"varerr"</span>
 
     <span class="k">return</span> <span class="n">result</span></div>
 
@@ -529,13 +529,13 @@
         <span class="n">result</span> <span class="o">=</span> <span class="n">compare</span><span class="p">(</span><span class="n">s1</span><span class="o">.</span><span class="n">cc_data</span><span class="p">,</span> <span class="n">s2</span><span class="o">.</span><span class="n">cc_data</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">3</span><span class="p">]))</span>
 
     <span class="k">if</span> <span class="n">result</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;SUCCESS: files agree&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"SUCCESS: files agree"</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;ERROR: &quot;</span><span class="p">,</span> <span class="n">errors</span><span class="p">[</span><span class="n">result</span><span class="p">])</span></div>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"ERROR: "</span><span class="p">,</span> <span class="n">errors</span><span class="p">[</span><span class="n">result</span><span class="p">])</span></div>
 
 
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">main</span><span class="p">()</span>
 </pre></div>
 

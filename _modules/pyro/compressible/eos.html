@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>pyro.compressible.eos &#8212; pyro 4.5.0.post18+gadaf5c59b documentation</title>
+    <title>pyro.compressible.eos &#8212; pyro 4.5.1.post1+g478aebfc6 documentation</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../../_static/documentation_options.js?v=f4f09803"></script>
+    <script src="../../../_static/documentation_options.js?v=a6ae5bfe"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -440,16 +440,16 @@
                 <article class="bd-article">
                   
   <h1>Source code for pyro.compressible.eos</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""</span>
 <span class="sd">This is a gamma-law equation of state: p = rho e (gamma - 1), where</span>
 <span class="sd">gamma is the constant ratio of specific heats.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 
 <div class="viewcode-block" id="pres">
 <a class="viewcode-back" href="../../../pyro.compressible.html#pyro.compressible.eos.pres">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">pres</span><span class="p">(</span><span class="n">gamma</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">eint</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Given the density and the specific internal energy, return the</span>
 <span class="sd">    pressure</span>
 
@@ -467,7 +467,7 @@
 <span class="sd">    out : float</span>
 <span class="sd">       The pressure</span>
 
-<span class="sd">     &quot;&quot;&quot;</span>
+<span class="sd">     """</span>
     <span class="n">p</span> <span class="o">=</span> <span class="n">rho</span> <span class="o">*</span> <span class="n">eint</span> <span class="o">*</span> <span class="p">(</span><span class="n">gamma</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">p</span></div>
 
@@ -476,7 +476,7 @@
 <div class="viewcode-block" id="dens">
 <a class="viewcode-back" href="../../../pyro.compressible.html#pyro.compressible.eos.dens">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">dens</span><span class="p">(</span><span class="n">gamma</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">eint</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Given the pressure and the specific internal energy, return</span>
 <span class="sd">    the density</span>
 
@@ -494,7 +494,7 @@
 <span class="sd">    out : float</span>
 <span class="sd">       The density</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">rho</span> <span class="o">=</span> <span class="n">p</span> <span class="o">/</span> <span class="p">(</span><span class="n">eint</span> <span class="o">*</span> <span class="p">(</span><span class="n">gamma</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">))</span>
     <span class="k">return</span> <span class="n">rho</span></div>
 
@@ -503,7 +503,7 @@
 <div class="viewcode-block" id="rhoe">
 <a class="viewcode-back" href="../../../pyro.compressible.html#pyro.compressible.eos.rhoe">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">rhoe</span><span class="p">(</span><span class="n">gamma</span><span class="p">,</span> <span class="n">p</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Given the pressure, return (rho * e)</span>
 
 <span class="sd">    Parameters</span>
@@ -518,7 +518,7 @@
 <span class="sd">    out : float</span>
 <span class="sd">       The internal energy density, rho e</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">return</span> <span class="n">p</span> <span class="o">/</span> <span class="p">(</span><span class="n">gamma</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">)</span></div>
 
 </pre></div>

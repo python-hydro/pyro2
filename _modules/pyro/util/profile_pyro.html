@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>pyro.util.profile_pyro &#8212; pyro 4.5.0.post18+gadaf5c59b documentation</title>
+    <title>pyro.util.profile_pyro &#8212; pyro 4.5.1.post1+g478aebfc6 documentation</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../../_static/documentation_options.js?v=f4f09803"></script>
+    <script src="../../../_static/documentation_options.js?v=a6ae5bfe"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -440,7 +440,7 @@
                 <article class="bd-article">
                   
   <h1>Source code for pyro.util.profile_pyro</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""</span>
 <span class="sd">A very simple profiling class, to use to determine where</span>
 <span class="sd">most of the time is spent in a code.  This supports nested</span>
 <span class="sd">timers and outputs a report at the end.</span>
@@ -448,7 +448,7 @@
 <span class="sd">Warning: At present, no enforcement is done to ensure proper</span>
 <span class="sd">nesting.</span>
 
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
@@ -457,16 +457,16 @@
 <div class="viewcode-block" id="TimerCollection">
 <a class="viewcode-back" href="../../../pyro.util.html#pyro.util.profile_pyro.TimerCollection">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">TimerCollection</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;A timer collection---this manages the timers and has methods to</span>
+<span class="w">    </span><span class="sd">"""A timer collection---this manages the timers and has methods to</span>
 <span class="sd">    start and stop them.  Nesting of timers is tracked so we can</span>
 <span class="sd">    pretty print the profiling information.</span>
 
 <span class="sd">    To define a timer::</span>
 
 <span class="sd">       tc = TimerCollection()</span>
-<span class="sd">       a = tc.timer(&#39;my timer&#39;)</span>
+<span class="sd">       a = tc.timer('my timer')</span>
 
-<span class="sd">    This will add &#39;my timer&#39; to the list of Timers managed by the</span>
+<span class="sd">    This will add 'my timer' to the list of Timers managed by the</span>
 <span class="sd">    TimerCollection.  Subsequent calls to timer() will return the same</span>
 <span class="sd">    Timer object.</span>
 
@@ -482,19 +482,19 @@
 <span class="sd">    to offset the overhead of the timer class method calls.</span>
 
 <span class="sd">    tc.report() prints out a summary of the timing.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Initialize the collection of timers</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">timers</span> <span class="o">=</span> <span class="p">[]</span>
 
 <div class="viewcode-block" id="TimerCollection.timer">
 <a class="viewcode-back" href="../../../pyro.util.html#pyro.util.profile_pyro.TimerCollection.timer">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">timer</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Create a timer with the given name.  If one with that name already</span>
 <span class="sd">        exists, then we return that timer.</span>
 
@@ -508,7 +508,7 @@
 <span class="sd">        out : Timer object</span>
 <span class="sd">            A timer object corresponding to the name.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="c1"># check if any existing timer has this name, if so, return that</span>
         <span class="c1"># object</span>
@@ -516,7 +516,7 @@
             <span class="k">if</span> <span class="n">t</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="n">name</span><span class="p">:</span>
                 <span class="k">return</span> <span class="n">t</span>
 
-        <span class="c1"># if we&#39;re here, we didn&#39;t find one, so create a new one</span>
+        <span class="c1"># if we're here, we didn't find one, so create a new one</span>
 
         <span class="c1"># find out how nested we are (the stack count), for pretty printing</span>
         <span class="n">stack_count</span> <span class="o">=</span> <span class="mi">0</span>
@@ -534,13 +534,13 @@
 <div class="viewcode-block" id="TimerCollection.report">
 <a class="viewcode-back" href="../../../pyro.util.html#pyro.util.profile_pyro.TimerCollection.report">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">report</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Generate a timing summary report</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
-        <span class="n">spacing</span> <span class="o">=</span> <span class="s1">&#39;   &#39;</span>
+        <span class="n">spacing</span> <span class="o">=</span> <span class="s1">'   '</span>
         <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">timers</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">stack_count</span><span class="o">*</span><span class="n">spacing</span> <span class="o">+</span> <span class="n">t</span><span class="o">.</span><span class="n">name</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span><span class="p">,</span> <span class="n">t</span><span class="o">.</span><span class="n">elapsed_time</span><span class="p">)</span></div>
+            <span class="nb">print</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">stack_count</span><span class="o">*</span><span class="n">spacing</span> <span class="o">+</span> <span class="n">t</span><span class="o">.</span><span class="n">name</span> <span class="o">+</span> <span class="s1">': '</span><span class="p">,</span> <span class="n">t</span><span class="o">.</span><span class="n">elapsed_time</span><span class="p">)</span></div>
 </div>
 
 
@@ -548,11 +548,11 @@
 <div class="viewcode-block" id="Timer">
 <a class="viewcode-back" href="../../../pyro.util.html#pyro.util.profile_pyro.Timer">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Timer</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;A single timer -- this simply stores the accumulated time for</span>
-<span class="sd">    a single named region&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""A single timer -- this simply stores the accumulated time for</span>
+<span class="sd">    a single named region"""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">stack_count</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Initialize a timer with the given name.</span>
 
 <span class="sd">        Parameters</span>
@@ -563,7 +563,7 @@
 <span class="sd">            The depth of the timer (i.e. how many timers is this nested</span>
 <span class="sd">            in).  This is used for printing purposes.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">stack_count</span> <span class="o">=</span> <span class="n">stack_count</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">is_running</span> <span class="o">=</span> <span class="kc">False</span>
@@ -574,9 +574,9 @@
 <div class="viewcode-block" id="Timer.begin">
 <a class="viewcode-back" href="../../../pyro.util.html#pyro.util.profile_pyro.Timer.begin">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">begin</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Start timing</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">start_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">is_running</span> <span class="o">=</span> <span class="kc">True</span></div>
 
@@ -584,10 +584,10 @@
 <div class="viewcode-block" id="Timer.end">
 <a class="viewcode-back" href="../../../pyro.util.html#pyro.util.profile_pyro.Timer.end">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">end</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Stop timing.  This does not destroy the timer, it simply</span>
 <span class="sd">        stops it from counting time.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">elapsed_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">start_time</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">elapsed_time</span> <span class="o">+=</span> <span class="n">elapsed_time</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">is_running</span> <span class="o">=</span> <span class="kc">False</span></div>
@@ -595,24 +595,24 @@
 
 
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">tc</span> <span class="o">=</span> <span class="n">TimerCollection</span><span class="p">()</span>
 
-    <span class="n">a</span> <span class="o">=</span> <span class="n">tc</span><span class="o">.</span><span class="n">timer</span><span class="p">(</span><span class="s1">&#39;a&#39;</span><span class="p">)</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">tc</span><span class="o">.</span><span class="n">timer</span><span class="p">(</span><span class="s1">'a'</span><span class="p">)</span>
     <span class="n">a</span><span class="o">.</span><span class="n">begin</span><span class="p">()</span>
     <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">10.</span><span class="p">)</span>
     <span class="n">a</span><span class="o">.</span><span class="n">end</span><span class="p">()</span>
 
-    <span class="n">b</span> <span class="o">=</span> <span class="n">tc</span><span class="o">.</span><span class="n">timer</span><span class="p">(</span><span class="s1">&#39;b&#39;</span><span class="p">)</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="n">tc</span><span class="o">.</span><span class="n">timer</span><span class="p">(</span><span class="s1">'b'</span><span class="p">)</span>
     <span class="n">b</span><span class="o">.</span><span class="n">begin</span><span class="p">()</span>
     <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">5.</span><span class="p">)</span>
 
-    <span class="n">c</span> <span class="o">=</span> <span class="n">tc</span><span class="o">.</span><span class="n">timer</span><span class="p">(</span><span class="s1">&#39;c&#39;</span><span class="p">)</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">tc</span><span class="o">.</span><span class="n">timer</span><span class="p">(</span><span class="s1">'c'</span><span class="p">)</span>
     <span class="n">c</span><span class="o">.</span><span class="n">begin</span><span class="p">()</span>
     <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">10.</span><span class="p">)</span>
     <span class="n">c</span><span class="o">.</span><span class="n">end</span><span class="p">()</span>
 
-    <span class="n">c</span> <span class="o">=</span> <span class="n">tc</span><span class="o">.</span><span class="n">timer</span><span class="p">(</span><span class="s1">&#39;c&#39;</span><span class="p">)</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">tc</span><span class="o">.</span><span class="n">timer</span><span class="p">(</span><span class="s1">'c'</span><span class="p">)</span>
     <span class="n">c</span><span class="o">.</span><span class="n">begin</span><span class="p">()</span>
     <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">10.</span><span class="p">)</span>
     <span class="n">c</span><span class="o">.</span><span class="n">end</span><span class="p">()</span>

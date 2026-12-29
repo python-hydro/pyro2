@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>pyro.swe.problems.quad &#8212; pyro 4.5.0.post18+gadaf5c59b documentation</title>
+    <title>pyro.swe.problems.quad &#8212; pyro 4.5.1.post1+g478aebfc6 documentation</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../../../_static/documentation_options.js?v=f4f09803"></script>
+    <script src="../../../../_static/documentation_options.js?v=a6ae5bfe"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -444,59 +444,59 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyro.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">msg</span>
 
-<span class="n">DEFAULT_INPUTS</span> <span class="o">=</span> <span class="s2">&quot;inputs.quad&quot;</span>
+<span class="n">DEFAULT_INPUTS</span> <span class="o">=</span> <span class="s2">"inputs.quad"</span>
 
-<span class="n">PROBLEM_PARAMS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;quadrant.h1&quot;</span><span class="p">:</span> <span class="mf">1.5</span><span class="p">,</span>  <span class="c1"># quadrant 1 initial density</span>
-                  <span class="s2">&quot;quadrant.u1&quot;</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span>  <span class="c1"># quadrant 1 initial x-velocity</span>
-                  <span class="s2">&quot;quadrant.v1&quot;</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span>  <span class="c1"># quadrant 1 initial y-velocity</span>
-                  <span class="s2">&quot;quadrant.h2&quot;</span><span class="p">:</span> <span class="mf">0.532258064516129</span><span class="p">,</span>  <span class="c1"># quadrant 2 initial density</span>
-                  <span class="s2">&quot;quadrant.u2&quot;</span><span class="p">:</span> <span class="mf">1.206045378311055</span><span class="p">,</span>  <span class="c1"># quadrant 2 initial x-velocity</span>
-                  <span class="s2">&quot;quadrant.v2&quot;</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span>  <span class="c1"># quadrant 2 initial y-velocity</span>
-                  <span class="s2">&quot;quadrant.h3&quot;</span><span class="p">:</span> <span class="mf">0.137992831541219</span><span class="p">,</span>  <span class="c1"># quadrant 3 initial density</span>
-                  <span class="s2">&quot;quadrant.u3&quot;</span><span class="p">:</span> <span class="mf">1.206045378311055</span><span class="p">,</span>  <span class="c1"># quadrant 3 initial x-velocity</span>
-                  <span class="s2">&quot;quadrant.v3&quot;</span><span class="p">:</span> <span class="mf">1.206045378311055</span><span class="p">,</span>  <span class="c1"># quadrant 3 initial y-velocity</span>
-                  <span class="s2">&quot;quadrant.h4&quot;</span><span class="p">:</span> <span class="mf">0.532258064516129</span><span class="p">,</span>  <span class="c1"># quadrant 4 initial density</span>
-                  <span class="s2">&quot;quadrant.u4&quot;</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span>  <span class="c1"># quadrant 4 initial x-velocity</span>
-                  <span class="s2">&quot;quadrant.v4&quot;</span><span class="p">:</span> <span class="mf">1.206045378311055</span><span class="p">,</span>  <span class="c1"># quadrant 4 initial y-velocity</span>
-                  <span class="s2">&quot;quadrant.cx&quot;</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">,</span>  <span class="c1"># corner x position</span>
-                  <span class="s2">&quot;quadrant.cy&quot;</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">}</span>  <span class="c1"># corner y position</span>
+<span class="n">PROBLEM_PARAMS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"quadrant.h1"</span><span class="p">:</span> <span class="mf">1.5</span><span class="p">,</span>  <span class="c1"># quadrant 1 initial density</span>
+                  <span class="s2">"quadrant.u1"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span>  <span class="c1"># quadrant 1 initial x-velocity</span>
+                  <span class="s2">"quadrant.v1"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span>  <span class="c1"># quadrant 1 initial y-velocity</span>
+                  <span class="s2">"quadrant.h2"</span><span class="p">:</span> <span class="mf">0.532258064516129</span><span class="p">,</span>  <span class="c1"># quadrant 2 initial density</span>
+                  <span class="s2">"quadrant.u2"</span><span class="p">:</span> <span class="mf">1.206045378311055</span><span class="p">,</span>  <span class="c1"># quadrant 2 initial x-velocity</span>
+                  <span class="s2">"quadrant.v2"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span>  <span class="c1"># quadrant 2 initial y-velocity</span>
+                  <span class="s2">"quadrant.h3"</span><span class="p">:</span> <span class="mf">0.137992831541219</span><span class="p">,</span>  <span class="c1"># quadrant 3 initial density</span>
+                  <span class="s2">"quadrant.u3"</span><span class="p">:</span> <span class="mf">1.206045378311055</span><span class="p">,</span>  <span class="c1"># quadrant 3 initial x-velocity</span>
+                  <span class="s2">"quadrant.v3"</span><span class="p">:</span> <span class="mf">1.206045378311055</span><span class="p">,</span>  <span class="c1"># quadrant 3 initial y-velocity</span>
+                  <span class="s2">"quadrant.h4"</span><span class="p">:</span> <span class="mf">0.532258064516129</span><span class="p">,</span>  <span class="c1"># quadrant 4 initial density</span>
+                  <span class="s2">"quadrant.u4"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span>  <span class="c1"># quadrant 4 initial x-velocity</span>
+                  <span class="s2">"quadrant.v4"</span><span class="p">:</span> <span class="mf">1.206045378311055</span><span class="p">,</span>  <span class="c1"># quadrant 4 initial y-velocity</span>
+                  <span class="s2">"quadrant.cx"</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">,</span>  <span class="c1"># corner x position</span>
+                  <span class="s2">"quadrant.cy"</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">}</span>  <span class="c1"># corner y position</span>
 
 
 <div class="viewcode-block" id="init_data">
 <a class="viewcode-back" href="../../../../pyro.swe.problems.html#pyro.swe.problems.quad.init_data">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">init_data</span><span class="p">(</span><span class="n">my_data</span><span class="p">,</span> <span class="n">rp</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot; initialize the quadrant problem &quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">""" initialize the quadrant problem """</span>
 
-    <span class="k">if</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;driver.verbose&quot;</span><span class="p">):</span>
-        <span class="n">msg</span><span class="o">.</span><span class="n">bold</span><span class="p">(</span><span class="s2">&quot;initializing the quadrant problem...&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"driver.verbose"</span><span class="p">):</span>
+        <span class="n">msg</span><span class="o">.</span><span class="n">bold</span><span class="p">(</span><span class="s2">"initializing the quadrant problem..."</span><span class="p">)</span>
 
     <span class="c1"># get the height, momenta, and energy as separate variables</span>
-    <span class="n">h</span> <span class="o">=</span> <span class="n">my_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;height&quot;</span><span class="p">)</span>
-    <span class="n">xmom</span> <span class="o">=</span> <span class="n">my_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;x-momentum&quot;</span><span class="p">)</span>
-    <span class="n">ymom</span> <span class="o">=</span> <span class="n">my_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;y-momentum&quot;</span><span class="p">)</span>
-    <span class="n">X</span> <span class="o">=</span> <span class="n">my_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">&quot;fuel&quot;</span><span class="p">)</span>
+    <span class="n">h</span> <span class="o">=</span> <span class="n">my_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"height"</span><span class="p">)</span>
+    <span class="n">xmom</span> <span class="o">=</span> <span class="n">my_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"x-momentum"</span><span class="p">)</span>
+    <span class="n">ymom</span> <span class="o">=</span> <span class="n">my_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"y-momentum"</span><span class="p">)</span>
+    <span class="n">X</span> <span class="o">=</span> <span class="n">my_data</span><span class="o">.</span><span class="n">get_var</span><span class="p">(</span><span class="s2">"fuel"</span><span class="p">)</span>
 
     <span class="c1"># initialize the components, remember, that ener here is</span>
     <span class="c1"># h*eint + 0.5*h*v**2, where eint is the specific</span>
     <span class="c1"># internal energy (erg/g)</span>
-    <span class="n">r1</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;quadrant.h1&quot;</span><span class="p">)</span>
-    <span class="n">u1</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;quadrant.u1&quot;</span><span class="p">)</span>
-    <span class="n">v1</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;quadrant.v1&quot;</span><span class="p">)</span>
+    <span class="n">r1</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"quadrant.h1"</span><span class="p">)</span>
+    <span class="n">u1</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"quadrant.u1"</span><span class="p">)</span>
+    <span class="n">v1</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"quadrant.v1"</span><span class="p">)</span>
 
-    <span class="n">r2</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;quadrant.h2&quot;</span><span class="p">)</span>
-    <span class="n">u2</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;quadrant.u2&quot;</span><span class="p">)</span>
-    <span class="n">v2</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;quadrant.v2&quot;</span><span class="p">)</span>
+    <span class="n">r2</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"quadrant.h2"</span><span class="p">)</span>
+    <span class="n">u2</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"quadrant.u2"</span><span class="p">)</span>
+    <span class="n">v2</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"quadrant.v2"</span><span class="p">)</span>
 
-    <span class="n">r3</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;quadrant.h3&quot;</span><span class="p">)</span>
-    <span class="n">u3</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;quadrant.u3&quot;</span><span class="p">)</span>
-    <span class="n">v3</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;quadrant.v3&quot;</span><span class="p">)</span>
+    <span class="n">r3</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"quadrant.h3"</span><span class="p">)</span>
+    <span class="n">u3</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"quadrant.u3"</span><span class="p">)</span>
+    <span class="n">v3</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"quadrant.v3"</span><span class="p">)</span>
 
-    <span class="n">r4</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;quadrant.h4&quot;</span><span class="p">)</span>
-    <span class="n">u4</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;quadrant.u4&quot;</span><span class="p">)</span>
-    <span class="n">v4</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;quadrant.v4&quot;</span><span class="p">)</span>
+    <span class="n">r4</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"quadrant.h4"</span><span class="p">)</span>
+    <span class="n">u4</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"quadrant.u4"</span><span class="p">)</span>
+    <span class="n">v4</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"quadrant.v4"</span><span class="p">)</span>
 
-    <span class="n">cx</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;quadrant.cx&quot;</span><span class="p">)</span>
-    <span class="n">cy</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">&quot;quadrant.cy&quot;</span><span class="p">)</span>
+    <span class="n">cx</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"quadrant.cx"</span><span class="p">)</span>
+    <span class="n">cy</span> <span class="o">=</span> <span class="n">rp</span><span class="o">.</span><span class="n">get_param</span><span class="p">(</span><span class="s2">"quadrant.cy"</span><span class="p">)</span>
 
     <span class="c1"># there is probably an easier way to do this, but for now, we</span>
     <span class="c1"># will just do an explicit loop.  Also, we really want to set</span>
@@ -542,7 +542,7 @@
 <div class="viewcode-block" id="finalize">
 <a class="viewcode-back" href="../../../../pyro.swe.problems.html#pyro.swe.problems.quad.finalize">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">finalize</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot; print out any information to the user at the end of the run &quot;&quot;&quot;</span></div>
+<span class="w">    </span><span class="sd">""" print out any information to the user at the end of the run """</span></div>
 
 </pre></div>
 
