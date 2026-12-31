@@ -363,8 +363,8 @@ def artificial_viscosity(ng, dx, dy, Lx, Ly,
                 divU[i, j] = ux + vy
 
     # Compute divergence at the face by averaging over divergence at vertex
-    for i in range(ilo, ihi):
-        for j in range(jlo, jhi):
+    for i in range(ilo, ihi + 1):
+        for j in range(jlo, jhi + 1):
 
             # div(U)_{i-1/2, j} = 0.5 (div(U)_{i-1/2, j-1/2} + div(U)_{i-1/2, j+1/2})
             divU_x = 0.5 * (divU[i, j] + divU[i, j + 1])
